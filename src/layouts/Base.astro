@@ -11,8 +11,8 @@ import frauncesLatin from '@fontsource-variable/fraunces/files/fraunces-latin-fu
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 
-interface Props { titolo: string; descrizione: string }
-const { titolo, descrizione } = Astro.props;
+interface Props { titolo: string; descrizione: string; heroHeader?: boolean }
+const { titolo, descrizione, heroHeader = false } = Astro.props;
 const completo = titolo === 'Ribellula' ? titolo : `${titolo} · Ribellula`;
 const url = new URL(Astro.url.pathname, Astro.site);
 ---
@@ -33,8 +33,9 @@ const url = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:title" content={completo} />
     <meta property="og:description" content={descrizione} />
     <script is:inline>document.documentElement.classList.add('js');</script>
+    <slot name="head" />
   </head>
-  <body>
+  <body data-home={heroHeader ? '' : undefined}>
     <a class="salta" href="#contenuto">Vai al contenuto</a>
     <Header />
     <main id="contenuto"><slot /></main>

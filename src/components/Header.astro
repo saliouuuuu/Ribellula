@@ -8,7 +8,7 @@ const voci = [
 ];
 const corrente = Astro.url.pathname.replace(/\/$/, '') || '/';
 ---
-<header class="testata">
+<header class="testata" data-testata>
   <div class="wrap barra">
     <a class="logo" href="/" aria-label="Ribellula, home">Ribellula</a>
     <button class="burger" type="button" aria-expanded="false" aria-controls="menu" data-burger>
@@ -32,6 +32,9 @@ const corrente = Astro.url.pathname.replace(/\/$/, '') || '/';
     b.addEventListener('click', function () { set(b.getAttribute('aria-expanded') !== 'true'); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && b.getAttribute('aria-expanded') === 'true') { set(false); b.focus(); } });
     m.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+    var t = document.querySelector('[data-testata]'), tick = false;
+    function sc() { tick = false; t.classList.toggle('solido', window.scrollY > 24); }
+    addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(sc); } }, { passive: true }); sc();
     window.matchMedia('(min-width: 60rem)').addEventListener('change', function () { set(false); });
   })();
 </script>
@@ -45,6 +48,12 @@ const corrente = Astro.url.pathname.replace(/\/$/, '') || '/';
   .menu a.cta { background: var(--ambra); color: var(--inchiostro); padding: .55rem 1.2rem; border-radius: 999px; font-weight: 700; text-decoration: none; }
   .menu a.cta:hover { background: var(--ocra); }
   .burger { display: none; }
+  /* sulla hero: trasparente, chiaro allo scroll */
+  .js body[data-home] .testata { position: fixed; left: 0; right: 0; transition: background .4s var(--ease), border-color .4s var(--ease); }
+  .js body[data-home] .testata:not(.solido) { background: transparent; border-bottom-color: transparent; }
+  .js body[data-home] .testata:not(.solido) .logo, .js body[data-home] .testata:not(.solido) .menu a:not(.cta) { color: var(--carta); }
+  .js body[data-home] .testata:not(.solido) .menu a:not(.cta):hover { color: var(--ambra); }
+  .js body[data-home] .testata:not(.solido) .linee, .js body[data-home] .testata:not(.solido) .linee::before { background: var(--carta); }
   @media (max-width: 59.99rem) {
     .js .burger { display: inline-grid; place-items: center; width: 3rem; height: 3rem; background: none; border: 0; cursor: pointer; border-radius: 50%; }
     .linee, .linee::before { content: ''; display: block; width: 1.6rem; height: 2px; background: var(--bosco); transition: transform .35s var(--ease); }
