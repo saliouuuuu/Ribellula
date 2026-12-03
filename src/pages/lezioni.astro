@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import PaginaTesta from '../components/PaginaTesta.astro';
+import Bottone from '../components/Bottone.astro';
+import lezioni from '../data/lezioni.json';
+import { contatti } from '../config/contatti';
+---
+<Base titolo="Lezioni" descrizione="Lezioni di yoga ad Alba e online con Chiara Cortese: Ashtanga, Yoga 360, Aerial yoga.">
+  <PaginaTesta etichetta="Lezioni" titolo="Pratica con me." intro="Dal vivo ad Alba, da Lyra Benessere & Saune." />
+  <section class="sezione beige">
+    <div class="wrap">
+      <ul class="elenco">
+        {lezioni.map((l) => (
+          <li>
+            <h2>{l.nome}</h2>
+            <p class="quando">{l.giorno} · {l.orario ? l.orario : <span class="da-cliente">[DA CLIENTE: orario]</span>}</p>
+            <p>{l.descrizione}</p>
+            <p class="luogo">{l.luogo} · <span class="da-cliente">[DA CLIENTE: indirizzo completo]</span></p>
+          </li>
+        ))}
+      </ul>
+      <p>Prezzi e prenotazione: <span class="da-cliente">[DA CLIENTE: prezzi e modalità]</span>. Per ora scrivimi su WhatsApp.</p>
+      <Bottone href={contatti.whatsapp.url} esterno>Scrivimi su WhatsApp</Bottone>
+    </div>
+  </section>
+  <section class="sezione">
+    <div class="wrap">
+      <p class="etichetta">Online</p>
+      <h2>Lezioni online</h2>
+      <p><span class="da-cliente">[DA CLIENTE: lezioni online dal vivo — esistono? giorni, orari, piattaforma, prenotazione]</span></p>
+    </div>
+  </section>
+</Base>
+<style>
+  .elenco { list-style: none; padding: 0; margin: 0 0 3rem; display: grid; gap: 2.5rem; }
+  @media (min-width: 56rem) { .elenco { grid-template-columns: repeat(3, 1fr); } }
+  .elenco li { border-top: 1px solid color-mix(in srgb, var(--bosco) 30%, transparent); padding-top: 1.25rem; }
+  .elenco h2 { font-size: var(--t-h3); }
+  .quando { font-weight: 700; color: var(--terra); margin-bottom: .5rem; }
+  .luogo { font-size: .95rem; }
+</style>

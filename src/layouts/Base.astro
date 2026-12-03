@@ -1,0 +1,57 @@
+---
+import '@fontsource-variable/fraunces/full.css';
+import '@fontsource-variable/fraunces/full-italic.css';
+import '@fontsource/alegreya-sans/400.css';
+import '@fontsource/alegreya-sans/500.css';
+import '@fontsource/alegreya-sans/700.css';
+import '@fontsource/alegreya-sans/400-italic.css';
+import '../styles/token.css';
+import '../styles/base.css';
+import frauncesLatin from '@fontsource-variable/fraunces/files/fraunces-latin-full-normal.woff2?url';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props { titolo: string; descrizione: string }
+const { titolo, descrizione } = Astro.props;
+const completo = titolo === 'Ribellula' ? titolo : `${titolo} · Ribellula`;
+const url = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{completo}</title>
+    <meta name="description" content={descrizione} />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#1F3326" />
+    <link rel="canonical" href={url} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={frauncesLatin} as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="it_IT" />
+    <meta property="og:title" content={completo} />
+    <meta property="og:description" content={descrizione} />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </head>
+  <body>
+    <a class="salta" href="#contenuto">Vai al contenuto</a>
+    <Header />
+    <main id="contenuto"><slot /></main>
+    <Footer />
+    <script is:inline>
+      (function () {
+        var els = document.querySelectorAll('.rivela');
+        if (!els.length) return;
+        if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          els.forEach(function (e) { e.classList.add('visto'); }); return;
+        }
+        var io = new IntersectionObserver(function (en) {
+          en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('visto'); io.unobserve(x.target); } });
+        }, { rootMargin: '0px 0px -8% 0px' });
+        els.forEach(function (e) { io.observe(e); });
+        setTimeout(function () { els.forEach(function (e) { e.classList.add('visto'); }); }, 4000);
+      })();
+    </script>
+  </body>
+</html>

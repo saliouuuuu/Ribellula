@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import PaginaTesta from '../components/PaginaTesta.astro';
+import Segnaposto from '../components/Segnaposto.astro';
+---
+<Base titolo="Chi sono" descrizione="Chiara Cortese: yoga, movimento e somatica ad Alba e online.">
+  <PaginaTesta etichetta="Chi sono" titolo="Ciao, sono Chiara." />
+  <section class="sezione beige">
+    <div class="wrap griglia">
+      <div class="foto"><Segnaposto etichetta="ritratto di Chiara" /></div>
+      <div>
+        <p>Insegno yoga e movimento ad Alba, dal vivo e online. Unisco la pratica all'anatomia, alle neuroscienze e all'ayurveda, per capire come sentiamo, come rispondiamo e dove lasciare andare la tensione che non serve.</p>
+        <p><span class="da-cliente">[DA CLIENTE: storia di Chiara, percorso]</span></p>
+        <p><span class="da-cliente">[DA CLIENTE: formazione e certificazioni reali]</span></p>
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .griglia { display: grid; gap: 2.5rem 4rem; }
+  @media (min-width: 56rem) { .griglia { grid-template-columns: 5fr 6fr; align-items: start; } }
+  .foto { max-width: 26rem; }
+</style>

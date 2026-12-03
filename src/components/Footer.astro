@@ -1,0 +1,38 @@
+---
+import { contatti } from '../config/contatti';
+---
+<footer class="scuro foot">
+  <div class="wrap">
+    <div class="riga">
+      <div>
+        <p class="marchio">Ribellula</p>
+        <p class="sotto">Yoga, movimento e somatica con Chiara Cortese.<br />{contatti.citta}.</p>
+      </div>
+      <nav aria-label="Contatti e social">
+        <ul>
+          <li><a href={contatti.whatsapp.url} rel="noopener">WhatsApp {contatti.whatsapp.testo}</a></li>
+          <li><a href={contatti.instagram.url} rel="noopener">Instagram {contatti.instagram.testo}</a></li>
+          <li>{contatti.email ? <a href={`mailto:${contatti.email}`}>{contatti.email}</a> : <span class="da-cliente">[DA CLIENTE: email]</span>}</li>
+        </ul>
+      </nav>
+      <nav aria-label="Link legali">
+        <ul>
+          <li><a href="/privacy">Privacy</a></li>
+          <li><a href="/cookie">Cookie</a></li>
+        </ul>
+      </nav>
+    </div>
+    <p class="legale">© 2026 Ribellula · Chiara Cortese · <span class="da-cliente">[DA CLIENTE: P.IVA e dati legali]</span></p>
+  </div>
+</footer>
+<style>
+  .foot { padding-block: clamp(3rem, 7vw, 5rem) 2rem; }
+  .riga { display: grid; gap: 2.5rem; }
+  @media (min-width: 48rem) { .riga { grid-template-columns: 1.4fr 1fr .6fr; } }
+  .marchio { font: 400 2.6rem/1 var(--font-titoli); font-variation-settings: 'SOFT' 100, 'WONK' 1; margin: 0 0 1rem; }
+  .sotto { color: color-mix(in srgb, var(--carta) 80%, transparent); }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
+  a { color: var(--carta); }
+  a:hover { color: var(--ambra); }
+  .legale { margin: 3rem 0 0; padding-top: 1.5rem; border-top: 1px solid color-mix(in srgb, var(--carta) 20%, transparent); font-size: .95rem; max-width: none; color: color-mix(in srgb, var(--carta) 75%, transparent); }
+</style>

@@ -1,0 +1,23 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PaginaTesta from '../../components/PaginaTesta.astro';
+const articoli = (await getCollection('appunti', (a) => !a.data.bozza)).sort((a, b) => +b.data.data - +a.data.data);
+const fmt = (d: Date) => new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 'long', year: 'numeric' }).format(d);
+---
+<Base titolo="Appunti" descrizione="Appunti di Chiara Cortese su yoga, movimento e somatica.">
+  <PaginaTesta etichetta="Appunti" titolo="Appunti dal corpo." />
+  <section class="sezione beige">
+    <div class="wrap">
+      {articoli.length ? (
+        <ul class="lista">{articoli.map((a) => <li><a href={`/appunti/${a.id}`}><h2>{a.data.titolo}</h2></a><p class="data">{fmt(a.data.data)}</p><p>{a.data.descrizione}</p></li>)}</ul>
+      ) : <p><span class="da-cliente">[DA CLIENTE: primi articoli — titolo, data, testo, immagine]</span></p>}
+    </div>
+  </section>
+</Base>
+<style>
+  .lista { list-style: none; padding: 0; display: grid; gap: 2.5rem; }
+  .lista h2 { font-size: var(--t-h3); }
+  .lista a { text-decoration: none; }
+  .data { font-weight: 700; color: var(--terra); margin-bottom: .4rem; }
+</style>

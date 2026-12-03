@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.astro/
+.wrangler/
+.dev.vars
+foto-originali/
+public/img/foto/
+docs/screenshot/
