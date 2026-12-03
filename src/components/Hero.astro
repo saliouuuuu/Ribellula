@@ -1,0 +1,235 @@
+---
+import Bottone from './Bottone.astro';
+import { link } from '../config/payhip';
+
+const liv = (nome: string) => {
+  const b = `/img/hero/hero-${nome}`;
+  return {
+    avif: [800, 1600, 2400].map((w) => `${b}-${w}.avif ${w}w`).join(', '),
+    webp: [800, 1600, 2400].map((w) => `${b}-${w}.webp ${w}w`).join(', '),
+    src: `${b}-1600.webp`,
+  };
+};
+const sfondo = liv('sfondo'), medio = liv('medio'), primo = liv('primo-piano');
+
+// Fogliame del sipario d'apertura: generato a codice, stesso risultato a ogni build.
+let seme = 11;
+const r = () => ((seme = (seme * 1664525 + 1013904223) >>> 0) / 4294967296);
+const verdi = ['#0b1710', '#10231a', '#16301f', '#1d3b28', '#254a31'];
+const foglie = Array.from({ length: 70 }, () => {
+  const bordo = Math.pow(r(), 0.55);          // più fitte verso il bordo interno (destra del pannello)
+  const x = 40 + bordo * 560, y = r() * 1000;
+  const len = 90 + r() * 170, ang = 20 + r() * 140 - 70 + (r() > 0.5 ? 0 : 180);
+  const w = len * 0.3;
+  return { x, y, d: `M0 0C${w} ${-len * 0.25} ${w} ${-len * 0.75} 0 ${-len}C${-w} ${-len * 0.75} ${-w} ${-len * 0.25} 0 0Z`, ang, c: verdi[(r() * verdi.length) | 0] };
+});
+const aperti = ['sx', 'dx'] as const;
+---
+<section class="hero" data-hero aria-labelledby="t-hero">
+  <div class="scena" aria-hidden="true">
+    <div class="liv l-sfondo" data-px="0.25">
+      <picture>
+        <source type="image/avif" srcset={sfondo.avif} sizes="100vw" />
+        <source type="image/webp" srcset={sfondo.webp} sizes="100vw" />
+        <img src={sfondo.src} alt="" width="2400" height="1350" fetchpriority="high" decoding="async" data-sfondo />
+      </picture>
+    </div>
+    <div class="nebbia"><i></i><i></i></div>
+    <div class="raggi"><i></i><i></i><i></i><i></i></div>
+    <div class="liv l-medio" data-px="0.6">
+      <picture>
+        <source type="image/avif" srcset={medio.avif} sizes="100vw" />
+        <source type="image/webp" srcset={medio.webp} sizes="100vw" />
+        <img src={medio.src} alt="" width="2400" height="1350" decoding="async" />
+      </picture>
+    </div>
+    <canvas class="lucciole" data-lucciole></canvas>
+    <div class="liv l-primo" data-px="1.2">
+      <picture>
+        <source type="image/avif" srcset={primo.avif} sizes="100vw" />
+        <source type="image/webp" srcset={primo.webp} sizes="100vw" />
+        <img src={primo.src} alt="" width="2400" height="1350" decoding="async" />
+      </picture>
+    </div>
+    <div class="velo"></div>
+  </div>
+
+  <div class="wrap contenuto">
+    <p class="etichetta">Movement · Somatics · Yoga</p>
+    <h1 id="t-hero"><span class="da-cliente">[DA CLIENTE: claim]</span></h1>
+    <p class="sub">Yoga, movimento e somatica con Chiara. Ad Alba e online.</p>
+    <div class="azioni">
+      <Bottone href={link('negozio')} segnaposto="[DA CLIENTE: link Payhip]" esterno>Entra nella videoteca</Bottone>
+      <Bottone href="/lezioni" tipo="secondario">Pratica con me</Bottone>
+    </div>
+  </div>
+</section>
+
+<div class="sipario" data-sipario aria-hidden="true">
+  {aperti.map((lato) => (
+    <div class={`anta ${lato}`}>
+      <svg viewBox="0 0 600 1000" preserveAspectRatio="xMaxYMid slice" focusable="false">
+        <defs><linearGradient id={`fs-${lato}`} x1="0" x2="1"><stop offset="0" stop-color="#0a140e" /><stop offset="1" stop-color="#152a1d" /></linearGradient></defs>
+        <rect width="600" height="1000" fill={`url(#fs-${lato})`} />
+        {foglie.map((f) => <path d={f.d} fill={f.c} transform={`translate(${f.x.toFixed(1)} ${f.y.toFixed(1)}) rotate(${f.ang.toFixed(1)})`} />)}
+      </svg>
+    </div>
+  ))}
+</div>
+
+<style>
+  .hero { position: relative; isolation: isolate; min-height: 100svh; display: grid; align-content: end; overflow: clip; color: var(--carta); background: #0d1b13; padding-block: 8rem clamp(3rem, 8vw, 6rem); }
+  .scena { position: absolute; inset: 0; z-index: -1; }
+  .liv { position: absolute; inset: -4%; transform: translate3d(var(--px, 0px), var(--py, 0px), 0); will-change: transform; }
+  .liv picture, .liv img { display: block; width: 100%; height: 100%; }
+  .liv img { object-fit: cover; object-position: 50% 70%; }
+  .l-primo img { transform-origin: 50% 100%; animation: brezza 9s ease-in-out infinite alternate; }
+  @keyframes brezza { from { transform: rotate(-.7deg) translateX(-.4%); } to { transform: rotate(.7deg) translateX(.4%); } }
+
+  .nebbia { position: absolute; inset: 35% 0 0 0; overflow: hidden; pointer-events: none; }
+  .nebbia i { position: absolute; inset: 0; width: 200%; background: radial-gradient(ellipse 28% 60% at 50% 60%, rgb(190 208 182 / .2), transparent 70%) repeat-x; background-size: 25% 100%; animation: scorri 110s linear infinite; }
+  .nebbia i + i { opacity: .7; background-size: 20% 100%; animation-duration: 160s; animation-direction: reverse; top: 12%; }
+  @keyframes scorri { to { transform: translate3d(-50%, 0, 0); } }
+
+  .raggi { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen; overflow: hidden; }
+  .raggi i { position: absolute; top: -20%; height: 150%; width: 16vw; transform-origin: 50% 0; background: linear-gradient(to bottom, rgb(255 214 140 / .5), rgb(255 214 140 / .12) 55%, transparent 85%); -webkit-mask-image: linear-gradient(90deg, transparent, #000 50%, transparent); mask-image: linear-gradient(90deg, transparent, #000 50%, transparent); opacity: .5; animation: luce 11s ease-in-out infinite alternate; }
+  .raggi i:nth-child(1) { left: 48%; transform: rotate(22deg); }
+  .raggi i:nth-child(2) { left: 60%; width: 10vw; transform: rotate(26deg); animation-duration: 14s; animation-delay: -4s; }
+  .raggi i:nth-child(3) { left: 72%; width: 22vw; transform: rotate(18deg); animation-duration: 9s; animation-delay: -2s; }
+  .raggi i:nth-child(4) { left: 84%; width: 12vw; transform: rotate(23deg); animation-duration: 13s; animation-delay: -7s; }
+  @keyframes luce { from { opacity: .22; margin-left: -1.5vw; } to { opacity: .62; margin-left: 1.5vw; } }
+
+  .lucciole { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .velo { position: absolute; inset: 0; background: linear-gradient(90deg, rgb(8 16 11 / .72), rgb(8 16 11 / .35) 55%, transparent 85%), linear-gradient(to top, rgb(8 16 11 / .72), transparent 55%); }
+
+  .contenuto { position: relative; }
+  .hero h1 { font-size: var(--t-hero); max-width: 14ch; color: var(--carta); }
+  .etichetta { color: var(--ambra); }
+  .sub { font-size: clamp(1.25rem, 1.1rem + .8vw, 1.7rem); max-width: 34ch; color: color-mix(in srgb, var(--carta) 92%, transparent); }
+  .azioni { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2rem; }
+
+  /* fuori dallo schermo le animazioni CSS si fermano */
+  .hero.fuori .scena *, .hero.fuori .scena { animation-play-state: paused; }
+
+  /* telefono: versione semplificata */
+  @media (max-width: 47.99rem) {
+    .raggi i:nth-child(n+3) { display: none; }
+    .raggi i { width: 34vw !important; }
+    .nebbia i + i { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .scena *, .scena { animation: none !important; }
+    .lucciole { display: none; }
+    .raggi i { opacity: .38; }
+  }
+
+  /* sipario d'apertura: visibile solo se <html class="intro"> (prima visita) */
+  .sipario { display: none; }
+  :global(html.intro) .sipario { display: block; position: fixed; inset: 0; z-index: 300; cursor: pointer; }
+  .anta { position: absolute; top: 0; bottom: 0; width: 52%; overflow: hidden; }
+  .anta svg { width: 100%; height: 100%; }
+  .sx { left: 0; transform: translateX(0); }
+  .dx { right: 0; transform: translateX(0); }
+  .dx svg { transform: scaleX(-1); }
+  :global(html.intro.apri) .sx { transform: translateX(-104%); transition: transform var(--dur, 1.5s) cubic-bezier(.7, 0, .2, 1) .12s; }
+  :global(html.intro.apri) .dx { transform: translateX(104%); transition: transform var(--dur, 1.5s) cubic-bezier(.7, 0, .2, 1) .12s; }
+  :global(html.intro.apri.veloce) { --dur: .45s; }
+  :global(html.intro.apri) .sipario { pointer-events: none; }
+</style>
+
+<script>
+  const hero = document.querySelector<HTMLElement>('section[data-hero]')!;
+  const root = document.documentElement;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- intro: il bosco che si apre ---------- */
+  const sip = document.querySelector<HTMLElement>('[data-sipario]');
+  const fineIntro = () => {
+    root.classList.remove('intro', 'apri', 'veloce');
+    try { sessionStorage.setItem('rib-intro', '1'); } catch {}
+  };
+  if (root.classList.contains('intro') && sip) {
+    let aperto = false;
+    const apri = (veloce = false) => {
+      if (aperto) return; aperto = true;
+      if (veloce) root.classList.add('veloce');
+      root.classList.add('apri');
+      setTimeout(fineIntro, veloce ? 700 : 1900);
+    };
+    sip.addEventListener('click', () => apri(true));
+    addEventListener('keydown', () => { if (root.classList.contains('intro')) apri(true); }, { once: true });
+    const img = document.querySelector<HTMLImageElement>('[data-sfondo]');
+    Promise.race([img ? img.decode().catch(() => {}) : Promise.resolve(), new Promise((ok) => setTimeout(ok, 1200))])
+      .then(() => requestAnimationFrame(() => requestAnimationFrame(() => apri())));
+  }
+
+  /* ---------- parallax + lucciole e polvere (un solo canvas) ---------- */
+  const canvas = hero.querySelector<HTMLCanvasElement>('[data-lucciole]')!;
+  const ctx = canvas.getContext('2d');
+  const livelli = [...hero.querySelectorAll<HTMLElement>('[data-px]')].map((el) => ({ el, k: parseFloat(el.dataset.px!) }));
+  const piccolo = matchMedia('(max-width: 47.99rem)').matches;
+  const mouseOk = matchMedia('(hover: hover) and (pointer: fine)').matches && !piccolo && !reduced;
+
+  let w = 0, h = 0, dpr = 1;
+  const resize = () => {
+    const r = hero.getBoundingClientRect();
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    w = r.width; h = r.height;
+    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+    ctx?.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+  new ResizeObserver(resize).observe(hero); resize();
+
+  // sprite luminoso preparato una volta sola
+  const sprite = document.createElement('canvas'); sprite.width = sprite.height = 64;
+  const sc = sprite.getContext('2d')!;
+  const g = sc.createRadialGradient(32, 32, 0, 32, 32, 32);
+  g.addColorStop(0, 'rgba(255,236,170,1)'); g.addColorStop(.25, 'rgba(255,205,110,.55)'); g.addColorStop(1, 'rgba(255,190,80,0)');
+  sc.fillStyle = g; sc.fillRect(0, 0, 64, 64);
+
+  const nL = piccolo ? 15 : 40, nP = piccolo ? 10 : 34;
+  const rnd = (a: number, b: number) => a + Math.random() * (b - a);
+  const lucciole = Array.from({ length: nL }, () => ({ bx: rnd(0, 1), by: rnd(.35, 1), ax: rnd(.01, .04), ay: rnd(.01, .05), fx: rnd(.15, .4), fy: rnd(.12, .35), ph: rnd(0, 6.3), bl: rnd(.4, 1.1), s: rnd(14, 30), vx: rnd(-.004, .004) }));
+  const polvere = Array.from({ length: nP }, () => ({ x: rnd(.35, 1), y: rnd(0, .9), vy: rnd(-.012, -.004), vx: rnd(-.006, .002), ph: rnd(0, 6.3), s: rnd(5, 11), tw: rnd(.3, .9) }));
+
+  let mx = 0, my = 0, cx = 0, cy = 0;
+  if (mouseOk) addEventListener('pointermove', (e) => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, { passive: true });
+
+  let inView = true, running = false, last = 0, t = 0;
+  const frame = (now: number) => {
+    if (!running) return;
+    const dt = Math.min((now - last) / 1000, .05); last = now; t += dt;
+    const sy = Math.min(scrollY, h);
+    cx += (mx - cx) * .06; cy += (my - cy) * .06;
+    for (const { el, k } of livelli) el.style.setProperty('--px', `${(cx * 10 * k).toFixed(2)}px`), el.style.setProperty('--py', `${(sy * .06 * k + cy * 6 * k).toFixed(2)}px`);
+    if (ctx) {
+      ctx.clearRect(0, 0, w, h);
+      ctx.globalCompositeOperation = 'lighter';
+      for (const p of polvere) {
+        p.x += p.vx * dt; p.y += p.vy * dt;
+        if (p.y < -.05) { p.y = 1.05; p.x = rnd(.35, 1); } if (p.x < .3) p.x = 1.02;
+        ctx.globalAlpha = (.18 + .22 * Math.sin(t * p.tw + p.ph)) * .8;
+        ctx.drawImage(sprite, p.x * w - p.s / 2, p.y * h - p.s / 2, p.s, p.s);
+      }
+      for (const f of lucciole) {
+        f.bx += f.vx * dt; if (f.bx < -.05) f.bx = 1.05; if (f.bx > 1.05) f.bx = -.05;
+        const x = (f.bx + Math.sin(t * f.fx + f.ph) * f.ax) * w, y = (f.by + Math.cos(t * f.fy + f.ph) * f.ay) * h;
+        const a = Math.pow(Math.max(0, Math.sin(t * f.bl + f.ph * 2)), 2);
+        ctx.globalAlpha = a * .95;
+        ctx.drawImage(sprite, x - f.s / 2, y - f.s / 2, f.s, f.s);
+      }
+      ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+    }
+    requestAnimationFrame(frame);
+  };
+  const aggiorna = () => {
+    const vai = inView && !document.hidden && !reduced;
+    hero.classList.toggle('fuori', !inView || document.hidden);
+    if (vai && !running) { running = true; last = performance.now(); requestAnimationFrame(frame); }
+    else if (!vai) running = false;
+  };
+  new IntersectionObserver(([e]) => { inView = e.isIntersecting; aggiorna(); }).observe(hero);
+  document.addEventListener('visibilitychange', aggiorna);
+  aggiorna();
+  (window as any).__hero = { stato: () => ({ running, nL, nP, dpr, w, h }) };
+</script>

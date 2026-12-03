@@ -11,6 +11,7 @@ const { proporzione = '4 / 5', etichetta = 'foto', scuro = false } = Astro.props
 <style>
   .seg { margin: 0; position: relative; display: grid; place-items: center; align-content: center; gap: .75rem; background: color-mix(in srgb, var(--muschio) 22%, var(--beige)); color: var(--muschio); border-radius: 42% 58% 46% 54% / 38% 44% 56% 62%; overflow: hidden; padding: 1.5rem; text-align: center; }
   .seg.scuro { background: color-mix(in srgb, var(--muschio) 55%, var(--bosco)); color: var(--beige); }
+  .seg.scuro figcaption { color: var(--beige); }
   svg { width: 28%; opacity: .55; }
-  figcaption { font: 700 .75rem/1.3 var(--font-testo); letter-spacing: .12em; text-transform: uppercase; }
+  figcaption { color: var(--bosco); font: 700 .75rem/1.3 var(--font-testo); letter-spacing: .12em; text-transform: uppercase; }
 </style>
