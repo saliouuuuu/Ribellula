@@ -1,0 +1,65 @@
+---
+const voci = [
+  { href: '/chi-sono', testo: 'Chi sono' },
+  { href: '/lezioni', testo: 'Lezioni' },
+  { href: '/esperienze', testo: 'Esperienze' },
+  { href: '/appunti', testo: 'Appunti' },
+  { href: '/contatti', testo: 'Contatti' },
+];
+const corrente = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+<header class="testata">
+  <div class="wrap barra">
+    <a class="logo" href="/" aria-label="Ribellula, home">Ribellula</a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="menu" data-burger>
+      <span class="solo-sr">Menu</span><span class="linee" aria-hidden="true"></span>
+    </button>
+    <nav id="menu" class="menu" aria-label="Principale" data-menu>
+      <ul>
+        {voci.map((v) => (
+          <li><a href={v.href} aria-current={corrente === v.href || corrente.startsWith(v.href + '/') ? 'page' : undefined}>{v.testo}</a></li>
+        ))}
+        <li><a class="cta" href="/videoteca" aria-current={corrente === '/videoteca' ? 'page' : undefined}>Videoteca</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<script is:inline>
+  (function () {
+    var b = document.querySelector('[data-burger]'), m = document.querySelector('[data-menu]'), h = document.documentElement;
+    if (!b || !m) return;
+    function set(o) { b.setAttribute('aria-expanded', o); h.classList.toggle('menu-aperto', o); }
+    b.addEventListener('click', function () { set(b.getAttribute('aria-expanded') !== 'true'); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && b.getAttribute('aria-expanded') === 'true') { set(false); b.focus(); } });
+    m.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+    window.matchMedia('(min-width: 60rem)').addEventListener('change', function () { set(false); });
+  })();
+</script>
+<style is:global>
+  .testata { position: sticky; top: 0; z-index: 50; background: var(--carta); border-bottom: 1px solid color-mix(in srgb, var(--bosco) 14%, transparent); }
+  .barra { display: flex; align-items: center; justify-content: space-between; min-height: 4.25rem; }
+  .logo { font: 400 1.7rem/1 var(--font-titoli); font-variation-settings: 'SOFT' 100, 'WONK' 1; color: var(--bosco); text-decoration: none; }
+  .menu ul { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: 1.75rem; }
+  .menu a { color: var(--inchiostro); text-decoration: none; font-weight: 500; }
+  .menu a:hover, .menu a[aria-current='page'] { color: var(--bosco); text-decoration: underline; text-underline-offset: .35em; }
+  .menu a.cta { background: var(--ambra); color: var(--inchiostro); padding: .55rem 1.2rem; border-radius: 999px; font-weight: 700; text-decoration: none; }
+  .menu a.cta:hover { background: var(--ocra); }
+  .burger { display: none; }
+  @media (max-width: 59.99rem) {
+    .js .burger { display: inline-grid; place-items: center; width: 3rem; height: 3rem; background: none; border: 0; cursor: pointer; border-radius: 50%; }
+    .linee, .linee::before { content: ''; display: block; width: 1.6rem; height: 2px; background: var(--bosco); transition: transform .35s var(--ease); }
+    .linee { position: relative; transform: translateY(-4px); }
+    .linee::before { position: absolute; top: 8px; }
+    .menu-aperto .linee { transform: rotate(45deg); }
+    .menu-aperto .linee::before { transform: translateY(-8px) rotate(-90deg); }
+    .menu ul { flex-wrap: wrap; gap: .5rem 1.25rem; }
+    .menu { position: absolute; left: 0; right: 0; top: 100%; padding: 0 var(--gutter) 1rem; }
+    .js .menu { position: fixed; inset: 4.25rem 0 0 0; padding: 2rem var(--gutter); background: var(--bosco); clip-path: inset(0 0 0 100%); visibility: hidden; transition: clip-path .45s var(--ease), visibility 0s .45s; overflow-y: auto; }
+    .js.menu-aperto .menu { clip-path: inset(0); visibility: visible; transition: clip-path .45s var(--ease); }
+    .js .menu ul { flex-direction: column; align-items: flex-start; gap: 1.1rem; }
+    .js .menu a { color: var(--carta); font: 400 2.2rem/1.1 var(--font-titoli); font-variation-settings: 'SOFT' 100, 'WONK' 1; }
+    .js .menu a.cta { background: none; padding: 0; color: var(--ambra); }
+    .js .menu a:hover, .js .menu a[aria-current='page'] { color: var(--ambra); }
+    .js.menu-aperto body { overflow: hidden; }
+  }
+</style>

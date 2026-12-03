@@ -1,0 +1,16 @@
+---
+interface Props { etichetta: string; titolo: string; intro?: string }
+const { etichetta, titolo, intro } = Astro.props;
+---
+<section class="testa sezione">
+  <div class="wrap">
+    <p class="etichetta">{etichetta}</p>
+    <h1>{titolo}</h1>
+    {intro && <p class="intro">{intro}</p>}
+    <slot />
+  </div>
+</section>
+<style>
+  .testa { padding-bottom: clamp(2rem, 5vw, 4rem); }
+  .intro { font-size: clamp(1.25rem, 1.1rem + .6vw, 1.5rem); max-width: 40ch; color: var(--terra); }
+</style>

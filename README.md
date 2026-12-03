@@ -1,11 +1,19 @@
-# Ribellula Yoga · sito di Chiara
+# Ribellula
 
-Sito di Ribellula Yoga (Chiara), a cura di Marea Creative. Al momento è una demo: pagamento, area riservata e catalogo sono simulati e i prezzi sono "da definire". Le pagine sono `noindex`.
+Sito di Ribellula (yoga, movimento e somatica). Astro statico, pubblicato come asset di un Cloudflare Worker.
 
-## Com'è fatto
-- **Radice del repository:** il sito pronto da pubblicare (`index.html`, `404.html`, `assets/`, `_headers`, `wrangler.jsonc`). È statico, nessuna build.
-- **`sorgenti/`:** i file da cui nasce la pagina (`site/index.src.html`, CSS e JS in `site/assets/`, `build.py` e le firme in `script-*.json`).
+Repository pubblico: qui non vanno foto, brief, prezzi o dati della cliente. I contenuti mancanti sono segnati nel sito come `[DA CLIENTE: …]`.
 
-## Pubblicazione
-Cloudflare Workers con file statici: `wrangler deploy` dalla radice, oppure collegando questo repository dal pannello di Cloudflare.
-Demo attuale: https://ribellula-yoga.mareacreative.workers.dev/
+## Comandi
+- `npm run dev` anteprima di sviluppo
+- `npm run build` genera `dist/`
+- `npm run preview` serve `dist/` con Wrangler (stesso comportamento del deploy)
+
+## Dove si cambiano le cose
+- Link Payhip: `src/config/payhip.ts` (vuoto = il bottone mostra il segnaposto)
+- Contatti: `src/config/contatti.ts`; newsletter: `src/config/newsletter.ts`
+- Lezioni ed esperienze: `src/data/*.json`
+- Articoli: file Markdown in `content/appunti/`
+- Livelli della hero (Fase 3): `public/img/hero/`
+
+`archivio/demo-2026-11/` contiene la demo precedente, non più pubblicata da questo ramo.

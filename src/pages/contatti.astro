@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import PaginaTesta from '../components/PaginaTesta.astro';
+import Bottone from '../components/Bottone.astro';
+import { contatti } from '../config/contatti';
+---
+<Base titolo="Contatti" descrizione="Contatta Chiara Cortese su WhatsApp o Instagram. Alba (CN) e online.">
+  <PaginaTesta etichetta="Contatti" titolo="Scrivimi, ti rispondo io." />
+  <section class="sezione beige">
+    <div class="wrap">
+      <ul>
+        <li><a href={contatti.whatsapp.url} rel="noopener">WhatsApp {contatti.whatsapp.testo}</a></li>
+        <li><a href={contatti.instagram.url} rel="noopener">Instagram {contatti.instagram.testo}</a></li>
+        <li>{contatti.email ? <a href={`mailto:${contatti.email}`}>{contatti.email}</a> : <span class="da-cliente">[DA CLIENTE: email]</span>}</li>
+        <li>{contatti.citta}</li>
+      </ul>
+      <Bottone href={contatti.whatsapp.url} esterno>Scrivimi su WhatsApp</Bottone>
+    </div>
+  </section>
+</Base>
+<style>
+  ul { list-style: none; padding: 0; margin: 0 0 2rem; display: grid; gap: .75rem; font-size: 1.3rem; }
+</style>

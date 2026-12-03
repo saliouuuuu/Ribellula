@@ -1,0 +1,27 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+export async function getStaticPaths() {
+  const articoli = await getCollection('appunti', (a) => !a.data.bozza);
+  return articoli.map((a) => ({ params: { slug: a.id }, props: { a } }));
+}
+const { a } = Astro.props;
+const { Content, remarkPluginFrontmatter } = await render(a);
+const parole = a.body ? a.body.split(/\s+/).length : 0;
+const minuti = Math.max(1, Math.round(parole / 200));
+const data = new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 'long', year: 'numeric' }).format(a.data.data);
+---
+<Base titolo={a.data.titolo} descrizione={a.data.descrizione}>
+  <article class="sezione">
+    <div class="wrap testo">
+      <p class="etichetta">Appunti · {data} · {minuti} min di lettura</p>
+      <h1>{a.data.titolo}</h1>
+      <Content />
+      <p class="fine"><a href="/appunti">← Tutti gli appunti</a></p>
+    </div>
+  </article>
+</Base>
+<style>
+  .testo { max-width: 46rem; }
+  .fine { margin-top: 3rem; }
+</style>

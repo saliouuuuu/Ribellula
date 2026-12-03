@@ -1,0 +1,28 @@
+:root {
+  --bosco: #1F3326;
+  --muschio: #4F5D2F;
+  --terra: #5A3E2B;
+  --legno: #8A5A3B;
+  --ocra: #C08A2E;
+  --ambra: #D9A441;
+  --beige: #EFE4D0;
+  --carta: #F6EFE3;
+  --inchiostro: #1B1A16;
+  --salmone: #CF9A7D; /* solo piccolo accento, da valutare a schermo */
+  --ala: linear-gradient(120deg, #3E8C84, #6B4E8C 45%, #D9A441);
+
+  --font-titoli: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+  --font-testo: 'Alegreya Sans', 'Segoe UI', system-ui, sans-serif;
+
+  --t-hero: clamp(3.2rem, 1.2rem + 9vw, 9rem);
+  --t-h1: clamp(2.6rem, 1.4rem + 5vw, 5.5rem);
+  --t-h2: clamp(2rem, 1.3rem + 3vw, 3.75rem);
+  --t-h3: clamp(1.4rem, 1.15rem + 1vw, 1.9rem);
+  --t-testo: clamp(1.125rem, 1.08rem + 0.2vw, 1.1875rem);
+  --t-label: 0.8125rem;
+
+  --gutter: clamp(1.25rem, 5vw, 4rem);
+  --spazio: clamp(4.5rem, 10vw, 9rem);
+  --misura: 68ch;
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}

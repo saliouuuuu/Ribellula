@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import PaginaTesta from '../components/PaginaTesta.astro';
+import esperienze from '../data/esperienze.json';
+const fmt = (d: string) => new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(d));
+const passate = esperienze.filter((e) => e.passato);
+const prossime = esperienze.filter((e) => !e.passato);
+---
+<Base titolo="Esperienze" descrizione="Workshop ed esperienze dal vivo con Chiara Cortese ad Alba.">
+  <PaginaTesta etichetta="Esperienze dal vivo" titolo="Workshop ed eventi." />
+  <section class="sezione beige">
+    <div class="wrap">
+      <p class="etichetta">Prossimo appuntamento</p>
+      {prossime.length ? prossime.map((e) => <article><h2>{e.titolo}</h2><p>{fmt(e.data)} · {e.luogo}</p></article>) : <p><span class="da-cliente">[DA CLIENTE: prossimo evento — titolo, data, orari, luogo, quota, prenotazione, foto]</span></p>}
+    </div>
+  </section>
+  <section class="sezione">
+    <div class="wrap">
+      <p class="etichetta">Archivio</p>
+      {passate.map((e) => <article><h2>{e.titolo}</h2><p>{e.sottotitolo}<br />{fmt(e.data)} · {e.luogo}</p></article>)}
+    </div>
+  </section>
+</Base>

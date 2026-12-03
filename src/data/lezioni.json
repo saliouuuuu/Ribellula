@@ -1,0 +1,5 @@
+[
+  { "nome": "Ashtanga", "giorno": "Lunedì", "orario": "20:15–21:45", "luogo": "Lyra Benessere & Saune, Alba", "descrizione": "Una sequenza dinamica guidata dal respiro: forza, concentrazione, continuità." },
+  { "nome": "Yoga 360", "giorno": "Mercoledì", "orario": "18:00–19:30", "luogo": "Lyra Benessere & Saune, Alba", "descrizione": "Una pratica completa, a 360 gradi: movimento, respiro e ascolto." },
+  { "nome": "Aerial yoga", "giorno": "Giovedì", "orario": "", "luogo": "Lyra Benessere & Saune, Alba", "descrizione": "Con l'amaca sospesa la schiena si alleggerisce e le inversioni diventano più accessibili." }
+]
