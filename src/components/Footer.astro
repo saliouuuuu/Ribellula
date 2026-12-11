@@ -5,6 +5,7 @@ import { contatti } from '../config/contatti';
   <div class="wrap">
     <div class="riga">
       <div>
+        <img class="logo-foot" src="/img/logo/libellula-chiaro-600.webp" srcset="/img/logo/libellula-chiaro-600.webp 600w, /img/logo/libellula-chiaro-1200.webp 1200w" sizes="168px" width="168" height="168" alt="Ribellula: libellula nel cerchio" loading="lazy" decoding="async" />
         <p class="marchio">Ribellula</p>
         <p class="sotto">Yoga, movimento e somatica con Chiara Cortese.<br />{contatti.citta}.</p>
       </div>
@@ -29,6 +30,7 @@ import { contatti } from '../config/contatti';
   .foot { padding-block: clamp(3rem, 7vw, 5rem) 2rem; }
   .riga { display: grid; gap: 2.5rem; }
   @media (min-width: 48rem) { .riga { grid-template-columns: 1.4fr 1fr .6fr; } }
+  .logo-foot { width: 10.5rem; height: auto; margin: 0 0 1.25rem -.4rem; }
   .marchio { font: 400 2.6rem/1 var(--font-titoli); font-variation-settings: 'SOFT' 100, 'WONK' 1; margin: 0 0 1rem; }
   .sotto { color: color-mix(in srgb, var(--carta) 80%, transparent); }
   ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }

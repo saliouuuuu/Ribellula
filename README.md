@@ -17,3 +17,6 @@ Repository pubblico: qui non vanno foto, brief, prezzi o dati della cliente. I c
 - Livelli della hero (Fase 3): `public/img/hero/`
 
 `archivio/demo-2026-11/` contiene la demo precedente, non più pubblicata da questo ramo.
+
+## Logo
+Il logo completo (incisione) sta in `foto-originali/logo-libellula.png` (fuori da git). `node scripts/logo.mjs` ricava le versioni trasparenti per fondi chiari e scuri in `public/img/logo/`. Il marchio semplificato (header, favicon, divisori) è `src/components/Libellula.astro`. Per cambiare logo: sostituire il PNG e rilanciare lo script.
