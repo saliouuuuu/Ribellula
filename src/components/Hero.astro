@@ -6,7 +6,7 @@ const imm = (base: string, larghezze: number[]) => ({
   avif: larghezze.map((w) => `${base}-${w}.avif ${w}w`).join(', '),
   webp: larghezze.map((w) => `${base}-${w}.webp ${w}w`).join(', '),
 });
-const scena = { ...imm('/img/scena/hero-scena', [800, 1600, 1920]), src: '/img/scena/hero-scena-1600.webp' };
+const scena = { ...imm('/img/scena/hero-scena', [800, 1600, 2400]), src: '/img/scena/hero-scena-1600.webp' };
 const fogliame = { ...imm('/img/hero/hero-primo-piano', [800, 1600]), src: '/img/hero/hero-primo-piano-1600.webp' };
 
 // Fogliame del sipario d'apertura: generato a codice, stesso risultato a ogni build.
@@ -29,11 +29,12 @@ const aperti = ['sx', 'dx'] as const;
         <picture>
           <source type="image/avif" srcset={scena.avif} sizes="100vw" />
           <source type="image/webp" srcset={scena.webp} sizes="100vw" />
-          <img src={scena.src} alt="" width="1920" height="1080" fetchpriority="high" decoding="async" data-sfondo />
+          <img src={scena.src} alt="" width="2400" height="1350" fetchpriority="high" decoding="async" data-sfondo />
         </picture>
-        <video class="film" data-film muted loop playsinline preload="none" disablepictureinpicture tabindex="-1"></video>
+        <div class="raggi"><i></i><i></i><i></i><i></i></div>
       </div>
       <div class="foschia"></div>
+      <canvas class="lucciole" data-lucciole></canvas>
       <div class="luce" data-luce></div>
       <div class="sfila" data-sfila>
         <picture>
@@ -79,23 +80,21 @@ const aperti = ['sx', 'dx'] as const;
   .scena { position: absolute; inset: 0; z-index: -1; overflow: clip; }
 
   /* la "camera": si avvicina con lo scroll, come se si camminasse dentro il bosco */
-  .cam { position: absolute; inset: 0; transform-origin: 64% 54%; transform: scale(var(--zoom, 1)); will-change: transform; }
+  .cam { position: absolute; inset: 0; transform-origin: 50% 47%; transform: scale(var(--zoom, 1)); will-change: transform; }
   .cam picture, .cam img { display: block; width: 100%; height: 100%; }
-  .cam img, .film { object-fit: cover; object-position: 50% 60%; }
-  .film { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1.4s ease; pointer-events: none; }
-  .film.pronto { opacity: 1; }
+  .cam img { object-fit: cover; object-position: 50% 58%; }
 
   /* foschia che scorre e luce che cresce verso l'interno */
   .foschia { position: absolute; inset: 30% 0 0; overflow: hidden; pointer-events: none; opacity: calc(.45 + var(--p, 0) * .55); }
   .foschia::before { content: ''; position: absolute; inset: 0; width: 200%; background: radial-gradient(ellipse 30% 55% at 50% 60%, rgb(236 214 170 / .22), transparent 70%) repeat-x; background-size: 25% 100%; animation: scorri 120s linear infinite; }
   @keyframes scorri { to { transform: translate3d(-50%, 0, 0); } }
-  .luce { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen; opacity: calc(var(--p, 0) * .85); background: radial-gradient(ellipse 40% 48% at 64% 46%, rgb(255 214 140 / .8), transparent 72%); }
+  .luce { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen; opacity: calc(var(--p, 0) * .85); background: radial-gradient(ellipse 42% 50% at 68% 24%, rgb(255 214 140 / .8), transparent 72%); }
 
   /* fogliame che sfila ai bordi mentre si avanza (compare solo durante lo scroll) */
   .sfila { position: absolute; inset: 0; transform-origin: 50% 100%; transform: scale(var(--sfila-s, 1.1)); opacity: var(--sfila-o, 0); pointer-events: none; will-change: transform, opacity; filter: brightness(.9) saturate(.95); }
   .sfila picture, .sfila img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
 
-  .velo { position: absolute; inset: 0; opacity: calc(1 - var(--p, 0) * .7); background: linear-gradient(to bottom, rgb(10 12 8 / .6), transparent 22%), linear-gradient(90deg, rgb(10 12 8 / .78), rgb(10 12 8 / .42) 52%, transparent 85%), linear-gradient(to top, rgb(10 12 8 / .7), transparent 55%); }
+  .velo { position: absolute; inset: 0; opacity: calc(1 - var(--p, 0) * .7); background: linear-gradient(to bottom, rgb(10 12 8 / .6), transparent 22%), linear-gradient(90deg, rgb(10 12 8 / .66), rgb(10 12 8 / .34) 52%, transparent 85%), linear-gradient(to top, rgb(10 12 8 / .6), transparent 55%); }
 
   .contenuto { position: relative; opacity: var(--testo-o, 1); transform: translate3d(0, var(--testo-y, 0px), 0); }
   .hero h1 { font-size: var(--t-hero); max-width: 14ch; color: var(--carta); }
@@ -106,9 +105,19 @@ const aperti = ['sx', 'dx'] as const;
   .cue { position: absolute; left: 50%; bottom: 1.25rem; translate: -50% 0; margin: 0; display: grid; justify-items: center; gap: .4rem; font: 700 .72rem/1 var(--font-testo); letter-spacing: .2em; text-transform: uppercase; opacity: var(--cue-o, 1); pointer-events: none; }
   .cue i { width: 1px; height: 2.2rem; background: linear-gradient(var(--ambra), transparent); animation: cue 2.2s ease-in-out infinite; transform-origin: top; }
   @keyframes cue { 0%, 100% { transform: scaleY(.3); opacity: .5; } 50% { transform: scaleY(1); opacity: 1; } }
-  @media (prefers-reduced-motion: reduce) { .cue { display: none; } .foschia::before, .cue i { animation: none; } .sfila { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .cue { display: none; } .foschia::before, .cue i, .raggi i { animation: none; } .sfila, .lucciole { display: none; } .raggi i { opacity: .3; } }
   .hero.fuori .scena *, .hero.fuori .cue i { animation-play-state: paused; }
-  @media (max-width: 47.99rem) { .film { display: none; } }
+  @media (max-width: 47.99rem) { .raggi i:nth-child(n+3) { display: none; } .raggi i { width: 34vw !important; } }
+
+  /* raggi di luce dall'alto a destra: respirano piano */
+  .raggi { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen; overflow: hidden; }
+  .raggi i { position: absolute; top: -25%; height: 160%; width: 15vw; transform-origin: 50% 0; background: linear-gradient(to bottom, rgb(255 218 150 / .5), rgb(255 218 150 / .12) 55%, transparent 85%); -webkit-mask-image: linear-gradient(90deg, transparent, #000 50%, transparent); mask-image: linear-gradient(90deg, transparent, #000 50%, transparent); opacity: .4; animation: luce 12s ease-in-out infinite alternate; }
+  .raggi i:nth-child(1) { left: 52%; transform: rotate(20deg); }
+  .raggi i:nth-child(2) { left: 63%; width: 9vw; transform: rotate(24deg); animation-duration: 15s; animation-delay: -4s; }
+  .raggi i:nth-child(3) { left: 73%; width: 20vw; transform: rotate(17deg); animation-duration: 10s; animation-delay: -2s; }
+  .raggi i:nth-child(4) { left: 84%; width: 11vw; transform: rotate(22deg); animation-duration: 14s; animation-delay: -7s; }
+  @keyframes luce { from { opacity: .16; margin-left: -1.5vw; } to { opacity: .5; margin-left: 1.5vw; } }
+  .lucciole { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 
   /* sipario d'apertura: visibile solo se <html class="intro"> (prima visita) */
   .sipario { display: none; }
@@ -157,7 +166,7 @@ const aperti = ['sx', 'dx'] as const;
   const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const liscia = (a: number, b: number, v: number) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
   const grande = matchMedia('(min-width: 60rem)').matches;
-  const zoomMax = grande ? 0.62 : 0.4;
+  const zoomMax = grande ? 0.5 : 0.4;
   let acceso = false, tick = false;
   const applica = () => {
     tick = false;
@@ -175,27 +184,39 @@ const aperti = ['sx', 'dx'] as const;
   const richiedi = () => { if (!tick) { tick = true; requestAnimationFrame(applica); } };
   if (!reduced) { addEventListener('scroll', richiedi, { passive: true }); addEventListener('resize', richiedi); applica(); }
 
-  /* ---------- video di sfondo: solo desktop, dopo il caricamento, fermo fuori schermo ---------- */
-  const film = hero.querySelector<HTMLVideoElement>('[data-film]');
-  let filmAttivo = false, inView = true;
-  const filmOk = !reduced && matchMedia('(min-width: 48rem) and (hover: hover) and (pointer: fine)').matches && !(navigator as any).connection?.saveData;
-  const avviaFilm = () => {
-    if (!film || !filmOk || filmAttivo) return; filmAttivo = true;
-    for (const [src, tipo] of [['/video/hero-scena.mp4', 'video/mp4'], ['/video/hero-scena.webm', 'video/webm; codecs="vp9"']]) {
-      const s = document.createElement('source'); s.src = src; s.type = tipo; film.appendChild(s);
+  /* ---------- lucciole e polvere: un solo canvas, si ferma fuori schermo e a scheda nascosta ---------- */
+  const canvas = hero.querySelector<HTMLCanvasElement>('[data-lucciole]')!;
+  const ctx = canvas.getContext('2d');
+  const piccolo = matchMedia('(max-width: 47.99rem)').matches;
+  let w = 0, h = 0;
+  const resize = () => { const r = hero.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); w = r.width; h = r.height; canvas.width = Math.round(w * d); canvas.height = Math.round(h * d); ctx?.setTransform(d, 0, 0, d, 0, 0); };
+  new ResizeObserver(resize).observe(hero); resize();
+  const sprite = document.createElement('canvas'); sprite.width = sprite.height = 64;
+  const sc = sprite.getContext('2d')!, gr = sc.createRadialGradient(32, 32, 0, 32, 32, 32);
+  gr.addColorStop(0, 'rgba(255,236,170,1)'); gr.addColorStop(.25, 'rgba(255,205,110,.55)'); gr.addColorStop(1, 'rgba(255,190,80,0)');
+  sc.fillStyle = gr; sc.fillRect(0, 0, 64, 64);
+  const rnd = (a: number, b: number) => a + Math.random() * (b - a);
+  const lucciole = Array.from({ length: piccolo ? 14 : 38 }, () => ({ bx: rnd(0, 1), by: rnd(.3, .95), ax: rnd(.01, .04), ay: rnd(.01, .05), fx: rnd(.15, .4), fy: rnd(.12, .35), ph: rnd(0, 6.3), bl: rnd(.4, 1.1), s: rnd(14, 28), vx: rnd(-.004, .004) }));
+  const polvere = Array.from({ length: piccolo ? 10 : 32 }, () => ({ x: rnd(.4, 1), y: rnd(0, .9), vy: rnd(-.012, -.004), vx: rnd(-.006, .002), ph: rnd(0, 6.3), s: rnd(5, 11), tw: rnd(.3, .9) }));
+  let inView = true, running = false, last = 0, t = 0;
+  const frame = (now: number) => {
+    if (!running) return;
+    const dt = Math.min((now - last) / 1000, .05); last = now; t += dt;
+    if (ctx) {
+      ctx.clearRect(0, 0, w, h); ctx.globalCompositeOperation = 'lighter';
+      for (const p of polvere) { p.x += p.vx * dt; p.y += p.vy * dt; if (p.y < -.05) { p.y = 1.05; p.x = rnd(.4, 1); } if (p.x < .3) p.x = 1.02; ctx.globalAlpha = (.18 + .22 * Math.sin(t * p.tw + p.ph)) * .8; ctx.drawImage(sprite, p.x * w - p.s / 2, p.y * h - p.s / 2, p.s, p.s); }
+      for (const f of lucciole) { f.bx += f.vx * dt; if (f.bx < -.05) f.bx = 1.05; if (f.bx > 1.05) f.bx = -.05; const x = (f.bx + Math.sin(t * f.fx + f.ph) * f.ax) * w, y = (f.by + Math.cos(t * f.fy + f.ph) * f.ay) * h; ctx.globalAlpha = Math.pow(Math.max(0, Math.sin(t * f.bl + f.ph * 2)), 2) * .95; ctx.drawImage(sprite, x - f.s / 2, y - f.s / 2, f.s, f.s); }
+      ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
     }
-    film.addEventListener('playing', () => film.classList.add('pronto'), { once: true });
-    film.load(); film.play().catch(() => {});
+    requestAnimationFrame(frame);
   };
-  const quandoPronta = () => ('requestIdleCallback' in window ? (window as any).requestIdleCallback(avviaFilm, { timeout: 2500 }) : setTimeout(avviaFilm, 1200));
-  if (document.readyState === 'complete') quandoPronta(); else addEventListener('load', quandoPronta, { once: true });
-
   const aggiorna = () => {
-    const vai = inView && !document.hidden;
-    hero.classList.toggle('fuori', !vai);
-    if (film && filmAttivo) { if (vai) film.play().catch(() => {}); else film.pause(); }
+    const vai = inView && !document.hidden && !reduced;
+    hero.classList.toggle('fuori', !inView || document.hidden);
+    if (vai && !running) { running = true; last = performance.now(); requestAnimationFrame(frame); } else if (!vai) running = false;
   };
   new IntersectionObserver(([e]) => { inView = e.isIntersecting; aggiorna(); }).observe(pin);
   document.addEventListener('visibilitychange', aggiorna);
-  (window as any).__hero = { stato: () => ({ film: filmAttivo, pausa: film?.paused, zoom: cam.style.getPropertyValue('--zoom'), p: hero.style.getPropertyValue('--p') }) };
+  aggiorna();
+  (window as any).__hero = { stato: () => ({ running, nL: lucciole.length, zoom: cam.style.getPropertyValue('--zoom'), p: hero.style.getPropertyValue('--p') }) };
 </script>
