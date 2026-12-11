@@ -1,0 +1,31 @@
+---
+// Mostra un'immagine da src/data/immagini.json in AVIF + WebP con srcset.
+// Se il file non c'è ancora (es. le foto del fotografo), mostra il segnaposto nella proporzione giusta.
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import immagini from '../data/immagini.json';
+import Segnaposto from './Segnaposto.astro';
+
+interface Props { ruolo: keyof typeof immagini; sizes?: string; class?: string; caricamento?: 'lazy' | 'eager'; decorativa?: boolean; riempi?: boolean }
+const { ruolo, sizes = '100vw', class: cls, caricamento = 'lazy', decorativa = false, riempi = false } = Astro.props;
+const voce = immagini[ruolo] as { file: string; alt: string; proporzione: string; segnaposto?: string };
+const L = [800, 1200, 1600];
+const base = voce.file ? `/img/sito/${voce.file}` : '';
+const presente = !!base && existsSync(join(process.cwd(), 'public', `${base}-800.webp`));
+const set = (ext: string) => L.map((w) => `${base}-${w}.${ext} ${w}w`).join(', ');
+---
+{presente ? (
+  <picture class:list={['foto', cls, { riempi }]}>
+    <source type="image/avif" srcset={set('avif')} sizes={sizes} />
+    <source type="image/webp" srcset={set('webp')} sizes={sizes} />
+    <img src={`${base}-1200.webp`} alt={decorativa ? '' : voce.alt} loading={caricamento} decoding="async" style={riempi ? undefined : `aspect-ratio:${voce.proporzione}`} />
+  </picture>
+) : (
+  <div class:list={['foto', cls]}><Segnaposto proporzione={voce.proporzione} etichetta={voce.segnaposto ?? voce.alt} /></div>
+)}
+<style>
+  .foto { display: block; }
+  .foto img { display: block; width: 100%; height: auto; object-fit: cover; }
+  .riempi, .riempi img { width: 100%; height: 100%; }
+  .riempi img { height: 100%; }
+</style>

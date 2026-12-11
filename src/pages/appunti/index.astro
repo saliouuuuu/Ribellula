@@ -6,7 +6,7 @@ const articoli = (await getCollection('appunti', (a) => !a.data.bozza)).sort((a,
 const fmt = (d: Date) => new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 'long', year: 'numeric' }).format(d);
 ---
 <Base titolo="Appunti" descrizione="Appunti di Chiara Cortese su yoga, movimento e somatica.">
-  <PaginaTesta etichetta="Appunti" titolo="Appunti dal corpo." />
+  <PaginaTesta etichetta="Appunti" titolo="Appunti dal" accento="corpo." foto="appunti" />
   <section class="sezione beige">
     <div class="wrap">
       {articoli.length ? (
