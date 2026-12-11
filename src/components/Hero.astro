@@ -31,6 +31,7 @@ const aperti = ['sx', 'dx'] as const;
           <source type="image/webp" srcset={scena.webp} sizes="100vw" />
           <img src={scena.src} alt="" width="2400" height="1350" fetchpriority="high" decoding="async" data-sfondo />
         </picture>
+        <video class="film" data-film muted playsinline preload="none" disablepictureinpicture tabindex="-1"></video>
         <div class="raggi"><i></i><i></i><i></i><i></i></div>
       </div>
       <div class="foschia"></div>
@@ -82,7 +83,11 @@ const aperti = ['sx', 'dx'] as const;
   /* la "camera": si avvicina con lo scroll, come se si camminasse dentro il bosco */
   .cam { position: absolute; inset: 0; transform-origin: 50% 47%; transform: scale(var(--zoom, 1)); will-change: transform; }
   .cam picture, .cam img { display: block; width: 100%; height: 100%; }
-  .cam img { object-fit: cover; object-position: 50% 58%; }
+  .cam img, .film { object-fit: cover; object-position: 50% 58%; }
+  /* il "cammino": video che avanza con lo scroll (solo desktop), sopra l'immagine identica al suo primo fotogramma */
+  .film { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .6s ease; pointer-events: none; }
+  .film.pronto { opacity: 1; }
+  @media (max-width: 47.99rem) { .film { display: none; } }
 
   /* foschia che scorre e luce che cresce verso l'interno */
   .foschia { position: absolute; inset: 30% 0 0; overflow: hidden; pointer-events: none; opacity: calc(.45 + var(--p, 0) * .55); }
@@ -167,14 +172,34 @@ const aperti = ['sx', 'dx'] as const;
   const liscia = (a: number, b: number, v: number) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
   const grande = matchMedia('(min-width: 60rem)').matches;
   const zoomMax = grande ? 0.5 : 0.4;
-  let acceso = false, tick = false;
+  let tick = false;
+  /* ---------- cammino nel bosco: il video avanza e torna indietro con lo scroll ---------- */
+  const film = hero.querySelector<HTMLVideoElement>('[data-film]');
+  let cammino = false, camminoPronto = false, durata = 0, meta = 0;
+  const cerca = () => { if (!film || !cammino || film.seeking) return; if (Math.abs(film.currentTime - meta) > 1 / 48) film.currentTime = meta; };
+  const attivaCammino = () => { cammino = true; film!.classList.add('pronto'); };
+  const camminoOk = !reduced && matchMedia('(min-width: 48rem) and (hover: hover) and (pointer: fine)').matches && !(navigator as any).connection?.saveData;
+  const caricaCammino = async () => {
+    if (!film || !camminoOk) return;
+    try {
+      const r = await fetch('/video/hero-sentiero.mp4'); if (!r.ok) return;
+      film.src = URL.createObjectURL(await r.blob());   // tutto in memoria: lo scorrimento avanti e indietro resta fluido
+      film.addEventListener('seeked', cerca);
+      film.addEventListener('loadeddata', () => { durata = film.duration || 0; film.currentTime = 0; camminoPronto = true; richiedi(); }, { once: true });
+      film.load();
+    } catch {}
+  };
+  const quandoPronta = () => ('requestIdleCallback' in window ? (window as any).requestIdleCallback(caricaCammino, { timeout: 2500 }) : setTimeout(caricaCammino, 1200));
+  if (document.readyState === 'complete') quandoPronta(); else addEventListener('load', quandoPronta, { once: true });
   const applica = () => {
     tick = false;
     const tot = pin.offsetHeight - innerHeight;
     const p = tot > 0 ? clamp(-pin.getBoundingClientRect().top / tot) : 0;
     const e = p * (2 - p) * .35 + p * .65;          // quasi lineare, con un attacco morbido
     hero.style.setProperty('--p', p.toFixed(3));
-    cam.style.setProperty('--zoom', (1 + zoomMax * e).toFixed(4));
+    if (!cammino && camminoPronto && p < .03) attivaCammino();
+    cam.style.setProperty('--zoom', (1 + (cammino ? .08 : zoomMax) * e).toFixed(4));
+    if (cammino) { meta = p * Math.max(0, durata - .04); cerca(); }
     sfila.style.setProperty('--sfila-s', (1.1 + 1.9 * e).toFixed(3));
     sfila.style.setProperty('--sfila-o', (liscia(.12, .45, p) * (1 - liscia(.72, .98, p)) * .92).toFixed(3));
     hero.style.setProperty('--testo-o', (1 - liscia(0, .3, p)).toFixed(3));
@@ -218,5 +243,5 @@ const aperti = ['sx', 'dx'] as const;
   new IntersectionObserver(([e]) => { inView = e.isIntersecting; aggiorna(); }).observe(pin);
   document.addEventListener('visibilitychange', aggiorna);
   aggiorna();
-  (window as any).__hero = { stato: () => ({ running, nL: lucciole.length, zoom: cam.style.getPropertyValue('--zoom'), p: hero.style.getPropertyValue('--p') }) };
+  (window as any).__hero = { stato: () => ({ running, nL: lucciole.length, cammino, t: film ? +film.currentTime.toFixed(2) : null, durata, zoom: cam.style.getPropertyValue('--zoom'), p: hero.style.getPropertyValue('--p') }) };
 </script>
