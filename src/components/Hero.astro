@@ -41,6 +41,7 @@ const aperti = ['sx', 'dx'] as const;
         <source type="image/webp" srcset={sfondo.webp} sizes="100vw" />
         <img src={sfondo.src} alt="" width="1672" height="941" fetchpriority="high" decoding="async" data-sfondo />
       </picture>
+      <video class="film" data-film muted loop playsinline preload="none" disablepictureinpicture tabindex="-1" aria-hidden="true"></video>
     </div>
     <div class="nebbia"><i></i><i></i></div>
     <div class="raggi"><i></i><i></i><i></i><i></i></div>
@@ -97,6 +98,9 @@ const aperti = ['sx', 'dx'] as const;
   .scena { position: absolute; inset: 0; z-index: -1; }
   .liv { position: absolute; inset: -4%; transform: translate3d(var(--px, 0px), var(--py, 0px), 0); will-change: transform; }
   .liv picture, .liv img { display: block; width: 100%; height: 100%; }
+  /* video di sfondo: solo desktop, parte dopo il caricamento della pagina, sopra l'immagine */
+  .film { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%; opacity: 0; transition: opacity 1.4s ease; pointer-events: none; }
+  .film.pronto { opacity: 1; }
   .liv img { object-fit: cover; object-position: 50% 70%; }
   /* acqua: increspature solo su desktop, mai con movimento ridotto, ferme fuori schermo */
   .l-acqua { display: none; }
@@ -242,9 +246,24 @@ const aperti = ['sx', 'dx'] as const;
     }
     requestAnimationFrame(frame);
   };
+  const film = hero.querySelector<HTMLVideoElement>('[data-film]');
+  let filmAttivo = false;
+  const filmOk = !reduced && matchMedia('(min-width: 60rem) and (hover: hover) and (pointer: fine)').matches && !(navigator as any).connection?.saveData;
+  const avviaFilm = () => {
+    if (!film || !filmOk || filmAttivo) return; filmAttivo = true;
+    for (const [src, tipo] of [['/video/hero-bosco.webm', 'video/webm; codecs="vp9"'], ['/video/hero-bosco.mp4', 'video/mp4']]) {
+      const s = document.createElement('source'); s.src = src; s.type = tipo; film.appendChild(s);
+    }
+    film.addEventListener('playing', () => film.classList.add('pronto'), { once: true });
+    film.load(); film.play().catch(() => {});
+  };
+  const quandoPronta = () => ('requestIdleCallback' in window ? (window as any).requestIdleCallback(avviaFilm, { timeout: 2500 }) : setTimeout(avviaFilm, 1200));
+  if (document.readyState === 'complete') quandoPronta(); else addEventListener('load', quandoPronta, { once: true });
+
   const aggiorna = () => {
     const vai = inView && !document.hidden && !reduced;
     hero.classList.toggle('fuori', !inView || document.hidden);
+    if (film && filmAttivo) { if (vai) film.play().catch(() => {}); else film.pause(); }
     if (vai && !running) { running = true; last = performance.now(); requestAnimationFrame(frame); }
     else if (!vai) running = false;
   };
