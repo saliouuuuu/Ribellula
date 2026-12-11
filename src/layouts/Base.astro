@@ -44,7 +44,7 @@ const url = new URL(Astro.url.pathname, Astro.site);
     <Footer />
     <script is:inline>
       (function () {
-        var els = document.querySelectorAll('.rivela');
+        var els = document.querySelectorAll('.rivela, .svela');
         if (!els.length) return;
         if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
           els.forEach(function (e) { e.classList.add('visto'); }); return;

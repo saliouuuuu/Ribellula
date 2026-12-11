@@ -35,13 +35,22 @@ const fogliame = { ...imm('/img/hero/hero-primo-piano', [800, 1600]), src: '/img
       <div class="velo"></div>
     </div>
 
+    <div class="anello" aria-hidden="true"><svg viewBox="0 0 200 200" fill="none"><circle cx="100" cy="100" r="98" stroke="currentColor" stroke-width=".6" /><path d="M100 0l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="var(--ambra)" /></svg></div>
+
     <div class="wrap contenuto" data-testo>
-      <p class="etichetta">Movement · Somatics · Yoga</p>
-      <h1 id="t-hero"><span class="da-cliente">[DA CLIENTE: claim]</span></h1>
-      <p class="sub">Yoga, movimento e somatica con Chiara. Ad Alba e online.</p>
-      <div class="azioni">
-        <Bottone href={link('negozio')} segnaposto="[DA CLIENTE: link Payhip]" esterno>Entra nella videoteca</Bottone>
-        <Bottone href="/lezioni" tipo="secondario">Pratica con me</Bottone>
+      <p class="claim"><span class="da-cliente">[DA CLIENTE: claim]</span></p>
+      <h1 id="t-hero" class="parola">Ribellula<span class="solo-sr">: yoga, movimento e somatica con Chiara, ad Alba e online</span></h1>
+      <div class="base">
+        <p class="sub">Yoga, movimento e somatica con Chiara. <span class="dove">Ad Alba e online.</span></p>
+        <div class="azioni">
+          <Bottone href={link('negozio')} segnaposto="[DA CLIENTE: link Payhip]" esterno>Entra nella videoteca</Bottone>
+          <a class="link-freccia" href="/lezioni">Pratica con me <span aria-hidden="true">→</span></a>
+        </div>
+        <ul class="meta" aria-label="Dove si pratica">
+          <li><span>01</span>Lezioni ad Alba</li>
+          <li><span>02</span>Online</li>
+          <li><span>03</span>Videoteca</li>
+        </ul>
       </div>
     </div>
     <p class="cue" data-cue aria-hidden="true"><span>Scorri</span><i></i></p>
@@ -53,7 +62,7 @@ const fogliame = { ...imm('/img/hero/hero-primo-piano', [800, 1600]), src: '/img
   :global(.js) .pin { height: 190svh; }
   @media (min-width: 60rem) { :global(.js) .pin { height: 250svh; } }
   @media (prefers-reduced-motion: reduce) { :global(.js) .pin { height: auto; } }
-  .hero { position: sticky; top: 0; height: 100svh; min-height: 34rem; display: grid; align-content: end; overflow: clip; isolation: isolate; color: var(--carta); background: #14110a; padding-block: 8rem clamp(3rem, 8vw, 6rem); }
+  .hero { position: sticky; top: 0; height: 100svh; min-height: 34rem; display: grid; align-content: end; overflow: clip; isolation: isolate; color: var(--carta); background: #14110a; padding-block: 7rem clamp(2rem, 5vw, 3.5rem); }
   .scena { position: absolute; inset: 0; z-index: -1; overflow: clip; }
 
   /* la "camera": si avvicina con lo scroll, come se si camminasse dentro il bosco */
@@ -71,17 +80,35 @@ const fogliame = { ...imm('/img/hero/hero-primo-piano', [800, 1600]), src: '/img
   .sfila { position: absolute; inset: 0; transform-origin: 50% 100%; transform: scale(var(--sfila-s, 1.1)); opacity: var(--sfila-o, 0); pointer-events: none; will-change: transform, opacity; filter: brightness(.9) saturate(.95); }
   .sfila picture, .sfila img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
 
-  .velo { position: absolute; inset: 0; opacity: calc(1 - var(--p, 0) * .7); background: linear-gradient(to bottom, rgb(10 12 8 / .6), transparent 22%), linear-gradient(90deg, rgb(10 12 8 / .66), rgb(10 12 8 / .34) 52%, transparent 85%), linear-gradient(to top, rgb(10 12 8 / .6), transparent 55%); }
+  .velo { position: absolute; inset: 0; opacity: calc(1 - var(--p, 0) * .7); background: linear-gradient(to bottom, rgb(10 12 8 / .6), transparent 22%), linear-gradient(90deg, rgb(10 12 8 / .66), rgb(10 12 8 / .34) 52%, transparent 85%), linear-gradient(to top, rgb(10 12 8 / .78), rgb(10 12 8 / .25) 48%, transparent 70%); }
 
   .contenuto { position: relative; opacity: var(--testo-o, 1); transform: translate3d(0, var(--testo-y, 0px), 0); }
-  .hero h1 { font-size: var(--t-hero); max-width: 14ch; color: var(--carta); }
-  .etichetta { color: var(--ambra); }
-  .sub { font-size: clamp(1.25rem, 1.1rem + .8vw, 1.7rem); max-width: 34ch; color: color-mix(in srgb, var(--carta) 92%, transparent); }
-  .azioni { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2rem; }
+  .claim { margin: 0 0 1rem; font: italic 400 clamp(1.15rem, 1rem + .8vw, 1.7rem)/1.3 var(--font-titoli); font-variation-settings: 'SOFT' 100; color: color-mix(in srgb, var(--carta) 90%, transparent); max-width: 30ch; }
+  .parola { margin: 0; font-family: var(--font-titoli); font-weight: 300; font-variation-settings: 'SOFT' 100, 'WONK' 0, 'opsz' 144; font-size: clamp(4.4rem, 1rem + 15.5vw, 17.5rem); line-height: .82; letter-spacing: -.035em; color: var(--carta); margin-left: -.04em; text-shadow: 0 .02em .3em rgb(0 0 0 / .18); }
+  .base { display: grid; gap: 1.5rem 3rem; margin-top: clamp(1.5rem, 3vw, 2.5rem); padding-top: clamp(1.25rem, 2vw, 1.75rem); border-top: 1px solid color-mix(in srgb, var(--carta) 26%, transparent); align-items: center; }
+  @media (min-width: 60rem) { .base { grid-template-columns: 1.1fr auto 1fr; } }
+  .sub { margin: 0; font-size: clamp(1.1rem, 1rem + .4vw, 1.3rem); line-height: 1.45; max-width: 30ch; color: color-mix(in srgb, var(--carta) 92%, transparent); }
+  .dove { color: var(--ambra); }
+  .azioni { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; }
+  .link-freccia { color: var(--carta); text-decoration: none; font-weight: 700; letter-spacing: .02em; border-bottom: 1px solid color-mix(in srgb, var(--carta) 45%, transparent); padding-bottom: .15rem; }
+  .link-freccia span { display: inline-block; transition: transform .4s var(--ease); }
+  .link-freccia:hover { color: var(--ambra); border-color: var(--ambra); }
+  .link-freccia:hover span { transform: translateX(.3rem); }
+  .meta { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; justify-content: flex-start; font: 700 .78rem/1.2 var(--font-testo); letter-spacing: .14em; text-transform: uppercase; color: color-mix(in srgb, var(--carta) 82%, transparent); }
+  @media (min-width: 60rem) { .meta { justify-content: flex-end; } }
+  .meta span { color: var(--ambra); margin-right: .45rem; font-family: var(--font-titoli); letter-spacing: .04em; }
+  @media (max-width: 47.99rem) { .meta { display: none; } }
 
-  .cue { position: absolute; left: 50%; bottom: 1.25rem; translate: -50% 0; margin: 0; display: grid; justify-items: center; gap: .4rem; font: 700 .72rem/1 var(--font-testo); letter-spacing: .2em; text-transform: uppercase; opacity: var(--cue-o, 1); pointer-events: none; }
-  .cue i { width: 1px; height: 2.2rem; background: linear-gradient(var(--ambra), transparent); animation: cue 2.2s ease-in-out infinite; transform-origin: top; }
+  /* anello sottile come quello del logo, attorno alla luce */
+  .anello { position: absolute; z-index: 0; top: 13%; left: 58%; width: min(34vw, 62vh); aspect-ratio: 1; color: color-mix(in srgb, var(--carta) 34%, transparent); pointer-events: none; opacity: calc(var(--testo-o, 1) * .9); transform: translate3d(0, calc(var(--testo-y, 0px) * -.4), 0); }
+  .anello svg { width: 100%; height: 100%; overflow: visible; animation: gira 90s linear infinite; }
+  @keyframes gira { to { transform: rotate(360deg); } }
+  @media (max-width: 47.99rem) { .anello { top: 10%; left: 38%; width: 70vw; } }
+  @media (prefers-reduced-motion: reduce) { .anello svg { animation: none; } }
+  .cue { position: absolute; right: var(--gutter); bottom: auto; top: 50%; translate: 0 -50%; writing-mode: vertical-rl; margin: 0; display: grid; justify-items: center; gap: .4rem; font: 700 .72rem/1 var(--font-testo); letter-spacing: .2em; text-transform: uppercase; opacity: var(--cue-o, 1); pointer-events: none; }
+  .cue i { width: 1px; height: 3rem; background: linear-gradient(var(--ambra), transparent); animation: cue 2.2s ease-in-out infinite; transform-origin: top; }
   @keyframes cue { 0%, 100% { transform: scaleY(.3); opacity: .5; } 50% { transform: scaleY(1); opacity: 1; } }
+  @media (max-width: 47.99rem) { .cue { display: none; } }
   @media (prefers-reduced-motion: reduce) { .cue { display: none; } .foschia::before, .cue i, .raggi i { animation: none; } .sfila, .lucciole { display: none; } .raggi i { opacity: .3; } }
   .hero.fuori .scena *, .hero.fuori .cue i { animation-play-state: paused; }
   @media (max-width: 47.99rem) { .raggi i:nth-child(n+3) { display: none; } .raggi i { width: 34vw !important; } }

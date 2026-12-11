@@ -67,7 +67,12 @@ a:hover { color: var(--bosco); }
 /* comparsa allo scroll: attiva solo se JS presente e movimento consentito */
 .js .rivela { opacity: 0; transform: translateY(18px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
 .js .rivela.visto { opacity: 1; transform: none; }
+/* svelamento delle immagini: si apre dal basso, una volta sola */
+.js .svela { clip-path: inset(100% 0 0 0); transition: clip-path 1.3s cubic-bezier(.7, 0, .2, 1); }
+.js .svela.visto { clip-path: inset(0 0 0 0); }
+
 @media (prefers-reduced-motion: reduce) {
+  .js .svela { clip-path: none; transition: none; }
   .js .rivela { opacity: 1; transform: none; transition: none; }
   html { scroll-behavior: auto; }
 }
