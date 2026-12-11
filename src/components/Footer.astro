@@ -23,6 +23,7 @@ import { contatti } from '../config/contatti';
         </ul>
       </nav>
     </div>
+    <svg class="mega" viewBox="0 0 1000 205" aria-hidden="true" focusable="false"><text x="-6" y="180" textLength="1006" lengthAdjust="spacing">Ribellula</text></svg>
     <p class="legale">© 2026 Ribellula · Chiara Cortese · <span class="da-cliente">[DA CLIENTE: P.IVA e dati legali]</span></p>
   </div>
 </footer>
@@ -36,5 +37,7 @@ import { contatti } from '../config/contatti';
   ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
   a { color: var(--carta); }
   a:hover { color: var(--ambra); }
-  .legale { margin: 3rem 0 0; padding-top: 1.5rem; border-top: 1px solid color-mix(in srgb, var(--carta) 20%, transparent); font-size: .95rem; max-width: none; color: color-mix(in srgb, var(--carta) 75%, transparent); }
+  .mega { display: block; width: 100%; height: auto; margin: clamp(3rem, 7vw, 5rem) 0 clamp(1rem, 2vw, 1.5rem); overflow: visible; }
+  .mega text { font: 300 232px var(--font-titoli); font-variation-settings: 'SOFT' 100, 'opsz' 144; fill: color-mix(in srgb, var(--carta) 10%, transparent); }
+  .legale { margin: 0; padding-top: 1.5rem; border-top: 1px solid color-mix(in srgb, var(--carta) 20%, transparent); font-size: .95rem; max-width: none; color: color-mix(in srgb, var(--carta) 75%, transparent); }
 </style>

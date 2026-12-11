@@ -2,6 +2,9 @@
 import Base from '../layouts/Base.astro';
 import Bottone from '../components/Bottone.astro';
 import Segnaposto from '../components/Segnaposto.astro';
+import Libellula from '../components/Libellula.astro';
+import { contatti } from '../config/contatti';
+import esperienze from '../data/esperienze.json';
 import Hero from '../components/Hero.astro';
 import { link } from '../config/payhip';
 const discipline = ['Yoga', 'Movimento', 'Somatica', 'Anatomia', 'Neuroscienze', 'Ayurveda'];
@@ -13,95 +16,236 @@ const discipline = ['Yoga', 'Movimento', 'Somatica', 'Anatomia', 'Neuroscienze',
   </Fragment>
   <Hero />
 
-  <section class="sezione manifesto">
-    <div class="wrap griglia">
-      <p class="etichetta"><span class="num">01</span>Il mio approccio</p>
-      <div>
-        <h2 class="rivela">Ci sono limiti che appartengono al corpo. E limiti che iniziano molto prima.</h2>
+  <!-- 01 · FILOSOFIA -->
+  <section class="sezione filosofia" aria-labelledby="t-filo">
+    <div class="wrap">
+      <p class="etichetta rivela"><span class="num">01</span>Il mio approccio</p>
+      <h2 id="t-filo" class="manifesto rivela">Ci sono limiti che appartengono al corpo. E limiti che iniziano <em>molto prima.</em></h2>
+      <div class="filo-testo">
         <p class="rivela">Davanti a qualcosa di difficile, il cervello non aspetta di scoprire cosa succederà. Predice. Anticipa. Costruisce possibilità.</p>
-        <p class="rivela dom">Ma quel “no” è davvero un <em>limite</em>?</p>
-        <ul class="disc rivela" aria-label="Le sei discipline">
-          {discipline.map((d, i) => <li><span>{String(i + 1).padStart(2, '0')}</span>{d}</li>)}
-        </ul>
+        <p class="domanda rivela">Ma quel “no” è davvero un limite?</p>
       </div>
+      <ul class="discipline rivela" aria-label="Le discipline che unisco">
+        {discipline.map((d) => <li>{d}</li>)}
+      </ul>
     </div>
   </section>
 
-  <section class="sezione beige chiara">
-    <div class="wrap griglia">
-      <div class="foto"><Segnaposto proporzione="4 / 5" etichetta="ritratto di Chiara" /></div>
-      <div>
-        <p class="etichetta"><span class="num">02</span>Chi sono</p>
-        <h2 class="rivela">Ciao, sono Chiara.</h2>
-        <p class="rivela">Insegno yoga e movimento ad Alba, dal vivo e online. Unisco la pratica all'anatomia, alle neuroscienze e all'ayurveda, per capire come sentiamo, come rispondiamo e dove lasciare andare la tensione che non serve.</p>
-        <p class="rivela"><a href="/chi-sono">Leggi di più</a></p>
-      </div>
-    </div>
-  </section>
-
-  <section class="sezione pratiche">
+  <!-- 02 · PRATICHE -->
+  <section class="sezione pratiche" aria-labelledby="t-prat">
     <div class="wrap">
-      <p class="etichetta"><span class="num">03</span>Le pratiche</p>
-      <h2 class="rivela">Tre vie per praticare.</h2>
-      <div class="tre">
-        <article class="rivela a"><h3>Lezioni dal vivo</h3><p>Ad Alba, da Lyra Benessere &amp; Saune.</p><a href="/lezioni">Orari e luoghi</a></article>
-        <article class="rivela b"><h3>Online</h3><p><span class="da-cliente">[DA CLIENTE: lezioni online dal vivo]</span></p><a href="/lezioni">Scopri di più</a></article>
-        <article class="rivela c"><h3>Videoteca</h3><p>Le lezioni registrate, sempre con te.</p><a href="/videoteca">Entra</a></article>
+      <div class="testa-sez">
+        <p class="etichetta rivela"><span class="num">02</span>Le pratiche</p>
+        <h2 id="t-prat" class="rivela">Tre modi per <em>praticare.</em></h2>
       </div>
-    </div>
-  </section>
-
-  <section class="sezione scuro video">
-    <div class="wrap">
-      <p class="etichetta"><span class="num">04</span>Videoteca online</p>
-      <h2 class="rivela">Pratica, quando vuoi.</h2>
-      <p class="rivela">Le lezioni registrate, sempre con te. Paghi online e guardi subito, anche dal telefono.</p>
-      <ol class="passi rivela">
-        <li><strong>Scegli</strong> abbonamento o pacchetto.</li>
-        <li><strong>Paghi</strong> online.</li>
-        <li><strong>Guardi</strong> subito, anche dal telefono.</li>
+      <ol class="indice">
+        <li class="rivela"><a href="/lezioni"><span class="n">01</span><span class="t">Lezioni dal vivo</span><span class="d">Ad Alba, da Lyra Benessere &amp; Saune.</span><span class="m">Alba (CN)</span><span class="f" aria-hidden="true">→</span></a></li>
+        <li class="rivela"><a href="/lezioni"><span class="n">02</span><span class="t">Online</span><span class="d"><span class="da-cliente">[DA CLIENTE: lezioni online dal vivo]</span></span><span class="m">Online</span><span class="f" aria-hidden="true">→</span></a></li>
+        <li class="rivela"><a href="/videoteca"><span class="n">03</span><span class="t">Videoteca</span><span class="d">Le lezioni registrate, sempre con te.</span><span class="m">Quando vuoi</span><span class="f" aria-hidden="true">→</span></a></li>
       </ol>
-      <Bottone href="/videoteca">Scopri la videoteca</Bottone>
     </div>
   </section>
 
-  <section class="sezione esperienze">
-    <div class="wrap griglia">
-      <p class="etichetta"><span class="num">05</span>Esperienze dal vivo</p>
-      <div class="rivela">
-        <h2>Workshop ed eventi.</h2>
-        <p><span class="da-cliente">[DA CLIENTE: prossimo evento — titolo, data, luogo]</span></p>
-        <p><a href="/esperienze">Tutte le esperienze</a></p>
+  <!-- 03 · CHIARA -->
+  <section class="sezione chiara" aria-labelledby="t-chiara">
+    <div class="wrap chiara-griglia">
+      <figure class="ritratto svela">
+        <Segnaposto proporzione="4 / 5" etichetta="ritratto di Chiara" />
+        <figcaption class="firma">Chiara Cortese</figcaption>
+      </figure>
+      <div class="chiara-testo">
+        <p class="etichetta rivela"><span class="num">03</span>Chi sono</p>
+        <h2 id="t-chiara" class="rivela">Ciao, sono <em>Chiara.</em></h2>
+        <p class="rivela grande">Insegno yoga e movimento ad Alba, dal vivo e online. Unisco la pratica all'anatomia, alle neuroscienze e all'ayurveda, per capire come sentiamo, come rispondiamo e dove lasciare andare la tensione che non serve.</p>
+        <ul class="parole rivela" aria-label="Le parole della mia pratica"><li>Percezione</li><li>Anatomia</li><li>Varianti</li></ul>
+        <a class="link-freccia scuro-link rivela" href="/chi-sono">La mia storia <span aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
 
-  <section class="sezione beige appunti">
-    <div class="wrap">
-      <p class="etichetta"><span class="num">06</span>Appunti</p>
-      <h2 class="rivela">Appunti dal corpo.</h2>
-      <p><span class="da-cliente">[DA CLIENTE: primi articoli]</span> · <a href="/appunti">Vai agli appunti</a></p>
+  <!-- 04 · VIDEOTECA -->
+  <section class="videoteca" aria-labelledby="t-video">
+    <div class="video-foto svela" aria-hidden="true">
+      <picture>
+        <source media="(max-width: 47.99rem)" type="image/avif" srcset="/img/scena/hero-scena-1800.avif" />
+        <source type="image/avif" srcset="/img/scena/hero-scena-1600.avif 1600w, /img/scena/hero-scena-2400.avif 2400w" sizes="100vw" />
+        <img src="/img/scena/hero-scena-1600.webp" alt="" width="2400" height="1350" loading="lazy" decoding="async" />
+      </picture>
+    </div>
+    <div class="wrap video-dentro">
+      <p class="etichetta rivela"><span class="num">04</span>Videoteca online</p>
+      <h2 id="t-video" class="rivela">Pratica, <em>quando</em> vuoi.</h2>
+      <p class="rivela video-intro">Le lezioni registrate, sempre con te. Paghi online e guardi subito, anche dal telefono.</p>
+      <ol class="passi">
+        <li class="rivela"><span>01</span><strong>Scegli</strong> abbonamento o pacchetto.</li>
+        <li class="rivela"><span>02</span><strong>Paghi</strong> online.</li>
+        <li class="rivela"><span>03</span><strong>Guardi</strong> subito, anche dal telefono.</li>
+      </ol>
+      <div class="formule">
+        <div class="formula rivela">
+          <p class="f-nome">Abbonamento mensile</p>
+          <p>Tutta la videoteca, con le lezioni nuove man mano che escono.</p>
+          <p class="f-prezzo"><span class="da-cliente">[DA CLIENTE: prezzo]</span></p>
+        </div>
+        <div class="formula rivela">
+          <p class="f-nome">Pacchetto lezioni</p>
+          <p>Le lezioni registrate su Zoom. Paghi una volta sola.</p>
+          <p class="f-prezzo"><span class="da-cliente">[DA CLIENTE: prezzo]</span></p>
+        </div>
+      </div>
+      <div class="video-azioni rivela">
+        <Bottone href={link('negozio')} segnaposto="[DA CLIENTE: link Payhip]" esterno>Entra nella videoteca</Bottone>
+        <a class="link-freccia" href="/videoteca">Come funziona <span aria-hidden="true">→</span></a>
+      </div>
     </div>
   </section>
 
-  <section class="sezione news">
-    <div class="wrap">
-      <p class="etichetta"><span class="num">07</span>Newsletter</p>
-      <h2 class="rivela">Ricevi gli appunti e le novità.</h2>
-      <p><span class="da-cliente">[DA CLIENTE: provider e testo dell'invito]</span></p>
+  <!-- 05 · ESPERIENZE -->
+  <section class="sezione esperienze" aria-labelledby="t-esp">
+    <div class="wrap esp-griglia">
+      <div>
+        <p class="etichetta rivela"><span class="num">05</span>Esperienze dal vivo</p>
+        <h2 id="t-esp" class="rivela">Workshop <em>ed</em> eventi.</h2>
+        <a class="link-freccia scuro-link rivela" href="/esperienze">Tutte le esperienze <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="prossimo rivela">
+        <p class="p-label">Prossimo appuntamento</p>
+        <p class="p-data"><span class="da-cliente">[DA CLIENTE: data]</span></p>
+        <p class="p-titolo"><span class="da-cliente">[DA CLIENTE: prossimo evento — titolo, luogo, prenotazione]</span></p>
+        {esperienze.filter((e) => e.passato).slice(0, 1).map((e) => (
+          <p class="p-archivio">Nell'archivio: <strong>{e.titolo}</strong> · {e.sottotitolo} · {e.luogo}</p>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 · APPUNTI -->
+  <section class="sezione appunti" aria-labelledby="t-app">
+    <div class="wrap app-riga">
+      <p class="etichetta rivela"><span class="num">06</span>Appunti</p>
+      <h2 id="t-app" class="rivela">Appunti dal <em>corpo.</em></h2>
+      <p class="rivela"><span class="da-cliente">[DA CLIENTE: primi articoli]</span></p>
+      <a class="link-freccia scuro-link rivela" href="/appunti">Vai agli appunti <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <!-- 07 · NEWSLETTER E CHIUSURA -->
+  <section class="chiusura" aria-labelledby="t-news">
+    <div class="wrap chiusura-dentro">
+      <Libellula class="ch-libellula rivela" />
+      <p class="etichetta rivela"><span class="num">07</span>Newsletter</p>
+      <h2 id="t-news" class="rivela">Ricevi gli appunti e le <em>novità.</em></h2>
+      <p class="rivela"><span class="da-cliente">[DA CLIENTE: provider e testo dell'invito]</span></p>
+      <div class="video-azioni rivela">
+        <Bottone href={link('negozio')} segnaposto="[DA CLIENTE: link Payhip]" esterno>Entra nella videoteca</Bottone>
+        <a class="link-freccia" href={contatti.whatsapp.url} rel="noopener">Scrivimi su WhatsApp <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <div class="ch-fogliame" aria-hidden="true">
+      <picture>
+        <source type="image/avif" srcset="/img/hero/hero-primo-piano-800.avif 800w, /img/hero/hero-primo-piano-1600.avif 1600w" sizes="100vw" />
+        <img src="/img/hero/hero-primo-piano-1600.webp" alt="" width="1672" height="941" loading="lazy" decoding="async" />
+      </picture>
     </div>
   </section>
 </Base>
 <style>
-  .griglia { display: grid; gap: 2rem 4rem; }
-  @media (min-width: 56rem) { .manifesto .griglia { grid-template-columns: 1fr 3fr; } .chiara .griglia { grid-template-columns: 5fr 6fr; align-items: center; } .esperienze .griglia { grid-template-columns: 1fr 3fr; } }
-  .dom { font: 400 var(--t-h3)/1.3 var(--font-titoli); font-variation-settings: 'SOFT' 100, 'WONK' 1; color: var(--bosco); }
-  .disc { list-style: none; padding: 0; margin: 3rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 1rem 2rem; font: 400 1.6rem/1.2 var(--font-titoli); font-variation-settings: 'SOFT' 100; color: var(--muschio); }
-  .disc span { display: block; font: 700 var(--t-label)/1 var(--font-testo); letter-spacing: .16em; color: var(--terra); margin-bottom: .4rem; }
-  .foto { max-width: 26rem; }
-  .tre { display: grid; gap: 2rem; margin-top: 3rem; }
-  @media (min-width: 56rem) { .tre { grid-template-columns: 1.3fr 1fr 1.3fr; align-items: start; } .tre .b { margin-top: 4rem; } .tre .c { margin-top: 1.5rem; } }
-  .tre article { border-top: 1px solid color-mix(in srgb, var(--bosco) 30%, transparent); padding-top: 1.25rem; }
-  .passi { padding-left: 1.25rem; margin: 2rem 0; display: grid; gap: .6rem; max-width: 36rem; }
-  .passi strong { color: var(--ambra); }
+  em { font-style: italic; font-weight: 300; }
+  h2 { font-weight: 350; }
+  .sezione { padding-block: clamp(5rem, 11vw, 10rem); }
+  .link-freccia { display: inline-flex; gap: .45rem; align-items: baseline; color: var(--carta); text-decoration: none; font-weight: 700; letter-spacing: .02em; border-bottom: 1px solid currentColor; padding-bottom: .15rem; }
+  .link-freccia span { transition: transform .4s var(--ease); }
+  .link-freccia:hover span { transform: translateX(.3rem); }
+  .scuro-link { color: var(--bosco); }
+  .scuro-link:hover { color: var(--terra); }
+
+  /* 01 filosofia */
+  .manifesto { font-size: clamp(2.3rem, 1rem + 4.6vw, 5.6rem); line-height: 1.02; max-width: 17ch; margin: 1.5rem 0 0; letter-spacing: -.02em; }
+  .filo-testo { margin: clamp(2rem, 5vw, 4rem) 0 0 auto; max-width: 34rem; }
+  @media (min-width: 60rem) { .filo-testo { margin-right: 6%; } }
+  .filo-testo p { font-size: 1.15rem; }
+  .domanda { font: italic 400 clamp(1.4rem, 1.1rem + 1vw, 2rem)/1.3 var(--font-titoli); font-variation-settings: 'SOFT' 100; color: var(--bosco); }
+  .discipline { list-style: none; padding: 1.75rem 0 0; margin: clamp(3.5rem, 7vw, 6rem) 0 0; border-top: 1px solid color-mix(in srgb, var(--bosco) 22%, transparent); display: flex; flex-wrap: wrap; gap: .4rem 0; font: 400 clamp(1.4rem, 1rem + 1.6vw, 2.6rem)/1.2 var(--font-titoli); font-variation-settings: 'SOFT' 100; color: var(--muschio); }
+  .discipline li:not(:last-child)::after { content: '✦'; font-size: .38em; color: var(--ocra); margin: 0 .9em; vertical-align: .55em; }
+
+  /* 02 pratiche: indice editoriale */
+  .pratiche { background: var(--beige); }
+  .testa-sez { display: grid; gap: .5rem 3rem; align-items: end; }
+  @media (min-width: 60rem) { .testa-sez { grid-template-columns: 1fr 2fr; } }
+  .testa-sez h2 { font-size: clamp(2.2rem, 1.2rem + 3.6vw, 4.6rem); margin: 0; }
+  .indice { list-style: none; padding: 0; margin: clamp(2.5rem, 6vw, 5rem) 0 0; border-top: 1px solid color-mix(in srgb, var(--bosco) 30%, transparent); }
+  .indice li { border-bottom: 1px solid color-mix(in srgb, var(--bosco) 30%, transparent); }
+  .indice a { position: relative; display: grid; grid-template-columns: 2.5rem 1fr auto; gap: .35rem 1rem; align-items: baseline; padding: clamp(1.4rem, 3vw, 2.4rem) .25rem; color: var(--inchiostro); text-decoration: none; overflow: hidden; isolation: isolate; }
+  @media (min-width: 60rem) { .indice a { grid-template-columns: 4rem 1.3fr 1.4fr .6fr 2rem; } }
+  .indice a::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--bosco); transform: scaleY(0); transform-origin: bottom; transition: transform .6s var(--ease); }
+  .indice a:hover::before, .indice a:focus-visible::before { transform: scaleY(1); }
+  .indice a:hover, .indice a:focus-visible { color: var(--carta); }
+  .indice .n { font: 400 1rem var(--font-titoli); color: var(--terra); transition: color .4s; }
+  .indice a:hover .n { color: var(--ambra); }
+  .indice .t { font: 400 clamp(1.9rem, 1.2rem + 2.6vw, 3.6rem)/1 var(--font-titoli); font-variation-settings: 'SOFT' 100; letter-spacing: -.015em; transition: transform .6s var(--ease); }
+  .indice a:hover .t { transform: translateX(.6rem); }
+  .indice .d { grid-column: 2 / -1; font-size: 1.05rem; color: inherit; opacity: .85; }
+  .indice .m { display: none; font: 700 .75rem/1 var(--font-testo); letter-spacing: .16em; text-transform: uppercase; opacity: .7; }
+  .indice .f { grid-row: 1; grid-column: 3; font-size: 1.5rem; transition: transform .5s var(--ease); }
+  @media (min-width: 60rem) { .indice .d { grid-column: auto; } .indice .m { display: block; } .indice .f { grid-row: auto; grid-column: auto; justify-self: end; } }
+  .indice a:hover .f { transform: translateX(.4rem) rotate(-45deg); color: var(--ambra); }
+
+  /* 03 chiara */
+  .chiara-griglia { display: grid; gap: clamp(2.5rem, 6vw, 6rem); align-items: center; }
+  @media (min-width: 60rem) { .chiara-griglia { grid-template-columns: 5fr 6fr; } }
+  .ritratto { position: relative; margin: 0; max-width: 32rem; }
+  .ritratto :global(.seg) { border-radius: 48% 52% 44% 56% / 38% 40% 60% 62%; }
+  .firma { position: absolute; left: -.5rem; bottom: 12%; writing-mode: vertical-rl; transform: rotate(180deg); font: 700 .72rem/1 var(--font-testo); letter-spacing: .28em; text-transform: uppercase; color: var(--terra); }
+  @media (min-width: 60rem) { .firma { left: -2.25rem; } }
+  .chiara-testo h2 { font-size: clamp(2.4rem, 1.3rem + 3.8vw, 5rem); }
+  .grande { font-size: clamp(1.15rem, 1.05rem + .4vw, 1.35rem); line-height: 1.6; max-width: 36rem; }
+  .parole { list-style: none; padding: 0; margin: 2rem 0 2.5rem; display: flex; flex-wrap: wrap; gap: .6rem; }
+  .parole li { font: 700 .78rem/1 var(--font-testo); letter-spacing: .16em; text-transform: uppercase; color: var(--muschio); padding: .65rem 1rem; border: 1px solid color-mix(in srgb, var(--muschio) 45%, transparent); border-radius: 999px; }
+
+  /* 04 videoteca: foto a tutta pagina, profondità dentro il bosco */
+  .videoteca { position: relative; isolation: isolate; color: var(--carta); background: #0f140e; padding-block: clamp(6rem, 12vw, 11rem); overflow: clip; }
+  .video-foto { position: absolute; inset: 0; z-index: -1; }
+  .video-foto picture, .video-foto img { display: block; width: 100%; height: 100%; }
+  .video-foto img { object-fit: cover; object-position: 66% 22%; transform: scale(1.25); transform-origin: 66% 22%; }
+  .video-foto::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(10 14 9 / .9), rgb(10 14 9 / .72) 50%, rgb(10 14 9 / .45)), linear-gradient(to top, rgb(10 14 9 / .85), transparent 40%); }
+  .videoteca .etichetta { color: var(--ambra); }
+  .videoteca h2 { color: var(--carta); font-size: clamp(2.8rem, 1rem + 6.5vw, 7.5rem); line-height: .95; letter-spacing: -.025em; margin: 1rem 0 1.5rem; }
+  .video-intro { font-size: clamp(1.15rem, 1rem + .5vw, 1.4rem); max-width: 34ch; color: color-mix(in srgb, var(--carta) 90%, transparent); }
+  .passi { list-style: none; padding: 0; margin: clamp(2.5rem, 6vw, 4.5rem) 0; display: grid; gap: 1.5rem; border-top: 1px solid color-mix(in srgb, var(--carta) 22%, transparent); padding-top: 1.75rem; }
+  @media (min-width: 48rem) { .passi { grid-template-columns: repeat(3, 1fr); gap: 2.5rem; } }
+  .passi span { display: block; font: 400 clamp(2.4rem, 1.6rem + 2vw, 3.6rem)/1 var(--font-titoli); font-variation-settings: 'SOFT' 100; color: var(--ambra); margin-bottom: .6rem; }
+  .passi strong { color: var(--carta); }
+  .formule { display: grid; gap: 1px; background: color-mix(in srgb, var(--carta) 20%, transparent); border: 1px solid color-mix(in srgb, var(--carta) 20%, transparent); max-width: 56rem; }
+  @media (min-width: 48rem) { .formule { grid-template-columns: 1fr 1fr; } }
+  .formula { background: rgb(12 17 11 / .82); padding: clamp(1.5rem, 3vw, 2.25rem); }
+  .formula p { margin: 0 0 .6rem; color: color-mix(in srgb, var(--carta) 86%, transparent); }
+  .f-nome { font: 400 clamp(1.5rem, 1.2rem + 1vw, 2rem)/1.1 var(--font-titoli) !important; font-variation-settings: 'SOFT' 100; color: var(--carta) !important; }
+  .f-prezzo { margin-top: 1.25rem !important; }
+  .video-azioni { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; margin-top: clamp(2rem, 4vw, 3rem); }
+
+  /* 05 esperienze */
+  .esp-griglia { display: grid; gap: 2.5rem 5rem; align-items: start; }
+  @media (min-width: 60rem) { .esp-griglia { grid-template-columns: 1fr 1fr; } }
+  .esperienze h2 { font-size: clamp(2.4rem, 1.3rem + 3.8vw, 5rem); }
+  .prossimo { border-top: 2px solid var(--bosco); padding-top: 1.5rem; }
+  .p-label { font: 700 .75rem/1 var(--font-testo); letter-spacing: .18em; text-transform: uppercase; color: var(--terra); }
+  .p-data { font: 400 clamp(2rem, 1.4rem + 2.4vw, 3.4rem)/1.05 var(--font-titoli); font-variation-settings: 'SOFT' 100; color: var(--bosco); margin: 1rem 0; }
+  .p-titolo { font-size: 1.15rem; }
+  .p-archivio { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid color-mix(in srgb, var(--bosco) 20%, transparent); font-size: .98rem; color: var(--terra); }
+
+  /* 06 appunti */
+  .appunti { background: var(--beige); }
+  .app-riga h2 { font-size: clamp(2.2rem, 1.2rem + 3.4vw, 4.4rem); }
+
+  /* 07 chiusura */
+  .chiusura { position: relative; isolation: isolate; background: var(--bosco); color: var(--carta); padding-block: clamp(6rem, 12vw, 10rem) clamp(14rem, 30vw, 24rem); overflow: clip; text-align: center; }
+  .chiusura-dentro { display: grid; justify-items: center; }
+  .chiusura .etichetta { color: var(--ambra); }
+  .chiusura h2 { color: var(--carta); font-size: clamp(2.4rem, 1.2rem + 4.4vw, 5.8rem); max-width: 16ch; margin: .5rem auto 1rem; }
+  .chiusura p { margin-inline: auto; }
+  .chiusura .video-azioni { justify-content: center; }
+  .chiusura :global(.ch-libellula) { width: 4.5rem; height: 4.5rem; color: color-mix(in srgb, var(--carta) 75%, transparent); margin-bottom: 1.5rem; }
+  .ch-fogliame { position: absolute; left: 0; right: 0; bottom: 0; z-index: -1; height: clamp(14rem, 34vw, 30rem); -webkit-mask-image: linear-gradient(to top, #000 55%, transparent); mask-image: linear-gradient(to top, #000 55%, transparent); }
+  .ch-fogliame picture, .ch-fogliame img { display: block; width: 100%; height: 100%; }
+  .ch-fogliame img { object-fit: cover; object-position: 50% 100%; filter: brightness(.7) saturate(.9); }
 </style>
