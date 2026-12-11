@@ -21,5 +21,6 @@ Repository pubblico: qui non vanno foto, brief, prezzi o dati della cliente. I c
 ## Logo
 Il logo completo (incisione) sta in `foto-originali/logo-libellula.png` (fuori da git). `node scripts/logo.mjs` ricava le versioni trasparenti per fondi chiari e scuri in `public/img/logo/`. Il marchio semplificato (header, favicon, divisori) è `src/components/Libellula.astro`. Per cambiare logo: sostituire il PNG e rilanciare lo script.
 
-## Video della hero
-Sfondo in movimento solo su desktop (`public/video/hero-bosco.{mp4,webm}`), caricato dopo la pagina e fermo fuori schermo, con movimento ridotto o risparmio dati. Per cambiarlo: mettere il nuovo MP4 in `foto-originali/video/hero-bosco.mp4` (fuori da git) e lanciare `bash scripts/hero-video.sh` (serve ffmpeg).
+## Hero: scena e ingresso nel bosco
+La hero usa un video di sfondo (solo desktop, `public/video/hero-scena.{mp4,webm}`) con la sua prima immagine (`public/img/scena/`), caricato dopo la pagina e fermo fuori schermo, con movimento ridotto o risparmio dati. Scorrendo, la camera "avanza" (zoom) e il fogliame sfila ai bordi.
+Per cambiare scena: mettere il nuovo MP4 in `foto-originali/video/hero-scena.mp4` (fuori da git) e lanciare `bash scripts/hero-scena.sh` (serve ffmpeg). Il fogliame che sfila viene da `foto-originali/hero/primo-piano.png` con `node scripts/hero.mjs`.

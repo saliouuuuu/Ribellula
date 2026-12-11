@@ -34,7 +34,7 @@ const corrente = Astro.url.pathname.replace(/\/$/, '') || '/';
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && b.getAttribute('aria-expanded') === 'true') { set(false); b.focus(); } });
     m.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
     var t = document.querySelector('[data-testata]'), tick = false;
-    function sc() { tick = false; t.classList.toggle('solido', window.scrollY > 24); }
+    function sc() { tick = false; var pin = document.querySelector('[data-pin]'); var lim = pin ? Math.max(24, pin.offsetHeight - window.innerHeight) : 24; t.classList.toggle('solido', window.scrollY > lim); }
     addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(sc); } }, { passive: true }); sc();
     window.matchMedia('(min-width: 60rem)').addEventListener('change', function () { set(false); });
   })();
