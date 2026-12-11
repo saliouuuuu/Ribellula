@@ -9,6 +9,9 @@ Repository pubblico: qui non vanno foto, brief, prezzi o dati della cliente. I c
 - `npm run build` genera `dist/`
 - `npm run preview` serve `dist/` con Wrangler (stesso comportamento del deploy)
 
+## Immagini
+Originali in `foto-originali/sito/<nome>.png` (fuori da git). `npm run img` li converte in AVIF + WebP (800, 1200, 1600 px) in `public/img/sito/`. Ruolo, file, testo alternativo e proporzione di ogni immagine sono in `src/data/immagini.json`; il componente `Foto` mostra il segnaposto finché il file non c'è (es. `ritratto-chiara`, che aspetta le foto del fotografo).
+
 ## Dove si cambiano le cose
 - Link Payhip: `src/config/payhip.ts` (vuoto = il bottone mostra il segnaposto)
 - Contatti: `src/config/contatti.ts`; newsletter: `src/config/newsletter.ts`

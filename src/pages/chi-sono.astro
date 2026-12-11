@@ -1,17 +1,18 @@
 ---
 import Base from '../layouts/Base.astro';
 import PaginaTesta from '../components/PaginaTesta.astro';
-import Segnaposto from '../components/Segnaposto.astro';
+import Foto from '../components/Foto.astro';
 ---
 <Base titolo="Chi sono" descrizione="Chiara Cortese: yoga, movimento e somatica ad Alba e online.">
-  <PaginaTesta etichetta="Chi sono" titolo="Ciao, sono Chiara." />
+  <PaginaTesta etichetta="Chi sono" titolo="Ciao, sono" accento="Chiara." foto="chi-sono" />
   <section class="sezione beige">
     <div class="wrap griglia">
-      <div class="foto"><Segnaposto etichetta="ritratto di Chiara" /></div>
+      <div class="foto"><Foto ruolo="ritratto-chiara" sizes="(min-width: 56rem) 40vw, 100vw" /></div>
       <div>
         <p>Insegno yoga e movimento ad Alba, dal vivo e online. Unisco la pratica all'anatomia, alle neuroscienze e all'ayurveda, per capire come sentiamo, come rispondiamo e dove lasciare andare la tensione che non serve.</p>
         <p><span class="da-cliente">[DA CLIENTE: storia di Chiara, percorso]</span></p>
         <p><span class="da-cliente">[DA CLIENTE: formazione e certificazioni reali]</span></p>
+        <div class="ala"><Foto ruolo="dettaglio-ala" sizes="(min-width: 56rem) 18rem, 60vw" /></div>
       </div>
     </div>
   </section>
@@ -20,4 +21,5 @@ import Segnaposto from '../components/Segnaposto.astro';
   .griglia { display: grid; gap: 2.5rem 4rem; }
   @media (min-width: 56rem) { .griglia { grid-template-columns: 5fr 6fr; align-items: start; } }
   .foto { max-width: 26rem; }
+  .ala { width: min(18rem, 60vw); margin-top: 2.5rem; border-radius: 50%; overflow: hidden; }
 </style>

@@ -1,0 +1,53 @@
+{
+  "videoteca": {
+    "file": "videoteca",
+    "alt": "Raggi di sole tra le chiome delle querce, visti dal basso",
+    "proporzione": "16 / 9"
+  },
+  "esperienze": {
+    "file": "esperienze",
+    "alt": "Radura nel bosco con pietre coperte di muschio e luce dorata nella nebbia",
+    "proporzione": "16 / 9"
+  },
+  "lezioni": {
+    "file": "lezioni",
+    "alt": "Prato con la rugiada al margine del bosco, all'alba",
+    "proporzione": "16 / 9"
+  },
+  "chi-sono": {
+    "file": "chi-sono",
+    "alt": "Radici di una vecchia quercia coperte di muschio, con felci e achillea",
+    "proporzione": "16 / 9"
+  },
+  "appunti": {
+    "file": "appunti",
+    "alt": "Artemisia, achillea, una felce e una foglia di quercia su una pietra con il muschio",
+    "proporzione": "16 / 9"
+  },
+  "contatti": {
+    "file": "contatti",
+    "alt": "Un ruscello nel bosco tra pietre e felci, nella luce del mattino",
+    "proporzione": "16 / 9"
+  },
+  "404": {
+    "file": "404",
+    "alt": "Un sentiero nel bosco che si perde nella nebbia",
+    "proporzione": "16 / 9"
+  },
+  "dettaglio-felce": {
+    "file": "dettaglio-felce",
+    "alt": "Una giovane felce che si srotola a spirale, con gocce di rugiada",
+    "proporzione": "1 / 1"
+  },
+  "dettaglio-ala": {
+    "file": "dettaglio-ala",
+    "alt": "L'ala trasparente di una libellula su un letto di muschio",
+    "proporzione": "1 / 1"
+  },
+  "ritratto-chiara": {
+    "file": "",
+    "alt": "Chiara Cortese",
+    "proporzione": "4 / 5",
+    "segnaposto": "ritratto di Chiara"
+  }
+}

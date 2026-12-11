@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Bottone from '../components/Bottone.astro';
-import Segnaposto from '../components/Segnaposto.astro';
+import Foto from '../components/Foto.astro';
 import Libellula from '../components/Libellula.astro';
 import { contatti } from '../config/contatti';
 import esperienze from '../data/esperienze.json';
@@ -20,6 +20,7 @@ const discipline = ['Yoga', 'Movimento', 'Somatica', 'Anatomia', 'Neuroscienze',
   <section class="sezione filosofia" aria-labelledby="t-filo">
     <div class="wrap">
       <p class="etichetta rivela"><span class="num">01</span>Il mio approccio</p>
+      <div class="spirale svela"><Foto ruolo="dettaglio-felce" sizes="(min-width: 60rem) 26vw, 60vw" /></div>
       <h2 id="t-filo" class="manifesto rivela">Ci sono limiti che appartengono al corpo. E limiti che iniziano <em>molto prima.</em></h2>
       <div class="filo-testo">
         <p class="rivela">Davanti a qualcosa di difficile, il cervello non aspetta di scoprire cosa succederà. Predice. Anticipa. Costruisce possibilità.</p>
@@ -50,7 +51,7 @@ const discipline = ['Yoga', 'Movimento', 'Somatica', 'Anatomia', 'Neuroscienze',
   <section class="sezione chiara" aria-labelledby="t-chiara">
     <div class="wrap chiara-griglia">
       <figure class="ritratto svela">
-        <Segnaposto proporzione="4 / 5" etichetta="ritratto di Chiara" />
+        <Foto ruolo="ritratto-chiara" sizes="(min-width: 60rem) 40vw, 100vw" />
         <figcaption class="firma">Chiara Cortese</figcaption>
       </figure>
       <div class="chiara-testo">
@@ -65,13 +66,7 @@ const discipline = ['Yoga', 'Movimento', 'Somatica', 'Anatomia', 'Neuroscienze',
 
   <!-- 04 · VIDEOTECA -->
   <section class="videoteca" aria-labelledby="t-video">
-    <div class="video-foto svela" aria-hidden="true">
-      <picture>
-        <source media="(max-width: 47.99rem)" type="image/avif" srcset="/img/scena/hero-scena-1800.avif" />
-        <source type="image/avif" srcset="/img/scena/hero-scena-1600.avif 1600w, /img/scena/hero-scena-2400.avif 2400w" sizes="100vw" />
-        <img src="/img/scena/hero-scena-1600.webp" alt="" width="2400" height="1350" loading="lazy" decoding="async" />
-      </picture>
-    </div>
+    <div class="video-foto svela" aria-hidden="true"><Foto ruolo="videoteca" riempi decorativa sizes="100vw" /></div>
     <div class="wrap video-dentro">
       <p class="etichetta rivela"><span class="num">04</span>Videoteca online</p>
       <h2 id="t-video" class="rivela">Pratica, <em>quando</em> vuoi.</h2>
@@ -102,6 +97,9 @@ const discipline = ['Yoga', 'Movimento', 'Somatica', 'Anatomia', 'Neuroscienze',
 
   <!-- 05 · ESPERIENZE -->
   <section class="sezione esperienze" aria-labelledby="t-esp">
+    <div class="wrap">
+      <div class="esp-img svela"><Foto ruolo="esperienze" sizes="(min-width: 80rem) 78rem, 100vw" /></div>
+    </div>
     <div class="wrap esp-griglia">
       <div>
         <p class="etichetta rivela"><span class="num">05</span>Esperienze dal vivo</p>
@@ -121,11 +119,14 @@ const discipline = ['Yoga', 'Movimento', 'Somatica', 'Anatomia', 'Neuroscienze',
 
   <!-- 06 · APPUNTI -->
   <section class="sezione appunti" aria-labelledby="t-app">
-    <div class="wrap app-riga">
-      <p class="etichetta rivela"><span class="num">06</span>Appunti</p>
-      <h2 id="t-app" class="rivela">Appunti dal <em>corpo.</em></h2>
-      <p class="rivela"><span class="da-cliente">[DA CLIENTE: primi articoli]</span></p>
-      <a class="link-freccia scuro-link rivela" href="/appunti">Vai agli appunti <span aria-hidden="true">→</span></a>
+    <div class="wrap app-griglia">
+      <div class="app-riga">
+        <p class="etichetta rivela"><span class="num">06</span>Appunti</p>
+        <h2 id="t-app" class="rivela">Appunti dal <em>corpo.</em></h2>
+        <p class="rivela"><span class="da-cliente">[DA CLIENTE: primi articoli]</span></p>
+        <a class="link-freccia scuro-link rivela" href="/appunti">Vai agli appunti <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="app-img svela"><Foto ruolo="appunti" sizes="(min-width: 60rem) 50vw, 100vw" /></div>
     </div>
   </section>
 
@@ -160,6 +161,9 @@ const discipline = ['Yoga', 'Movimento', 'Somatica', 'Anatomia', 'Neuroscienze',
   .scuro-link:hover { color: var(--terra); }
 
   /* 01 filosofia */
+  .filosofia .wrap { position: relative; }
+  .spirale { width: min(60vw, 18rem); margin: 0 0 2rem auto; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 1px color-mix(in srgb, var(--bosco) 18%, transparent), 0 0 0 14px var(--carta), 0 0 0 15px color-mix(in srgb, var(--ocra) 45%, transparent); }
+  @media (min-width: 60rem) { .spirale { position: absolute; right: 0; top: 0; width: 25%; max-width: 24rem; margin: 0; } }
   .manifesto { font-size: clamp(2.3rem, 1rem + 4.6vw, 5.6rem); line-height: 1.02; max-width: 17ch; margin: 1.5rem 0 0; letter-spacing: -.02em; }
   .filo-testo { margin: clamp(2rem, 5vw, 4rem) 0 0 auto; max-width: 34rem; }
   @media (min-width: 60rem) { .filo-testo { margin-right: 6%; } }
@@ -205,8 +209,7 @@ const discipline = ['Yoga', 'Movimento', 'Somatica', 'Anatomia', 'Neuroscienze',
   /* 04 videoteca: foto a tutta pagina, profondità dentro il bosco */
   .videoteca { position: relative; isolation: isolate; color: var(--carta); background: #0f140e; padding-block: clamp(6rem, 12vw, 11rem); overflow: clip; }
   .video-foto { position: absolute; inset: 0; z-index: -1; }
-  .video-foto picture, .video-foto img { display: block; width: 100%; height: 100%; }
-  .video-foto img { object-fit: cover; object-position: 66% 22%; transform: scale(1.25); transform-origin: 66% 22%; }
+  .video-foto :global(img) { object-position: 62% 40%; }
   .video-foto::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(10 14 9 / .9), rgb(10 14 9 / .72) 50%, rgb(10 14 9 / .45)), linear-gradient(to top, rgb(10 14 9 / .85), transparent 40%); }
   .videoteca .etichetta { color: var(--ambra); }
   .videoteca h2 { color: var(--carta); font-size: clamp(2.8rem, 1rem + 6.5vw, 7.5rem); line-height: .95; letter-spacing: -.025em; margin: 1rem 0 1.5rem; }
@@ -235,6 +238,12 @@ const discipline = ['Yoga', 'Movimento', 'Somatica', 'Anatomia', 'Neuroscienze',
 
   /* 06 appunti */
   .appunti { background: var(--beige); }
+  .app-griglia { display: grid; gap: 2.5rem 5rem; align-items: center; }
+  @media (min-width: 60rem) { .app-griglia { grid-template-columns: 1fr 1.2fr; } }
+  .app-img :global(img) { aspect-ratio: 4 / 3 !important; border-radius: 2px 2px 40% 2px / 2px 2px 30% 2px; }
+  .esp-img { margin-bottom: clamp(2.5rem, 6vw, 4.5rem); }
+  .esp-img :global(img) { aspect-ratio: 21 / 9 !important; }
+  @media (max-width: 47.99rem) { .esp-img :global(img) { aspect-ratio: 4 / 3 !important; } }
   .app-riga h2 { font-size: clamp(2.2rem, 1.2rem + 3.4vw, 4.4rem); }
 
   /* 07 chiusura */

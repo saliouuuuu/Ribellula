@@ -1,16 +1,42 @@
 ---
-interface Props { etichetta: string; titolo: string; intro?: string }
-const { etichetta, titolo, intro } = Astro.props;
+import Foto from './Foto.astro';
+import immagini from '../data/immagini.json';
+interface Props { etichetta: string; titolo: string; intro?: string; foto?: keyof typeof immagini; accento?: string }
+const { etichetta, titolo, intro, foto, accento } = Astro.props;
 ---
-<section class="testa sezione">
-  <div class="wrap">
-    <p class="etichetta">{etichetta}</p>
-    <h1>{titolo}</h1>
-    {intro && <p class="intro">{intro}</p>}
-    <slot />
-  </div>
-</section>
+{foto ? (
+  <section class="testa-foto">
+    <div class="tf-img" aria-hidden="true"><Foto ruolo={foto} riempi decorativa caricamento="eager" sizes="100vw" /></div>
+    <div class="wrap tf-testo">
+      <p class="etichetta">{etichetta}</p>
+      <h1>{titolo}{accento && <> <em>{accento}</em></>}</h1>
+      {intro && <p class="intro">{intro}</p>}
+      <slot />
+    </div>
+  </section>
+) : (
+  <section class="testa sezione">
+    <div class="wrap">
+      <p class="etichetta">{etichetta}</p>
+      <h1>{titolo}{accento && <> <em>{accento}</em></>}</h1>
+      {intro && <p class="intro">{intro}</p>}
+      <slot />
+    </div>
+  </section>
+)}
 <style>
   .testa { padding-bottom: clamp(2rem, 5vw, 4rem); }
-  .intro { font-size: clamp(1.25rem, 1.1rem + .6vw, 1.5rem); max-width: 40ch; color: var(--terra); }
+  .intro { font-size: clamp(1.2rem, 1.05rem + .6vw, 1.5rem); max-width: 38ch; color: var(--terra); }
+  h1 { font-weight: 350; letter-spacing: -.02em; }
+  h1 em { font-style: italic; font-weight: 300; }
+
+  .testa-foto { position: relative; isolation: isolate; min-height: min(78svh, 46rem); display: grid; align-content: end; padding-block: clamp(6rem, 12vw, 9rem) clamp(2.5rem, 6vw, 4.5rem); color: var(--carta); overflow: clip; background: #12160f; }
+  .tf-img { position: absolute; inset: 0; z-index: -1; }
+  .tf-img :global(img) { object-position: 50% 45%; animation: respiro 24s ease-in-out infinite alternate; }
+  @keyframes respiro { from { transform: scale(1); } to { transform: scale(1.06); } }
+  @media (prefers-reduced-motion: reduce) { .tf-img :global(img) { animation: none; } }
+  .tf-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(10 13 9 / .72), rgb(10 13 9 / .3) 60%, transparent), linear-gradient(to top, rgb(10 13 9 / .75), transparent 60%); }
+  .tf-testo .etichetta { color: var(--ambra); }
+  .tf-testo h1 { color: var(--carta); font-size: clamp(2.8rem, 1rem + 7vw, 7.5rem); line-height: .95; margin: .5rem 0 1rem; max-width: 14ch; }
+  .tf-testo .intro { color: color-mix(in srgb, var(--carta) 90%, transparent); }
 </style>
