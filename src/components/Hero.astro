@@ -7,6 +7,9 @@ const imm = (base: string, larghezze: number[]) => ({
   webp: larghezze.map((w) => `${base}-${w}.webp ${w}w`).join(', '),
 });
 const fogliame = { ...imm('/img/hero/hero-primo-piano', [800, 1600]), src: '/img/hero/hero-primo-piano-1600.webp' };
+const tronchi = { ...imm('/img/hero/hero-medio', [800, 1600]), src: '/img/hero/hero-medio-1600.webp' };
+const acqua = { ...imm('/img/hero/hero-acqua', [800, 1600]), src: '/img/hero/hero-acqua-1600.webp' };
+const lati = ['sx', 'dx'] as const;
 
 ---
 <div class="pin" data-pin>
@@ -22,16 +25,32 @@ const fogliame = { ...imm('/img/hero/hero-primo-piano', [800, 1600]), src: '/img
         </picture>
         <div class="raggi"><i></i><i></i><i></i><i></i></div>
       </div>
+      {lati.map((lato) => (
+        <div class={`tr tr-${lato}`} data-tronco={lato}><div class="in">
+          <picture>
+            <source type="image/avif" srcset={tronchi.avif} sizes="100vw" />
+            <source type="image/webp" srcset={tronchi.webp} sizes="100vw" />
+            <img src={tronchi.src} alt="" width="1672" height="941" decoding="async" data-livello />
+          </picture>
+        </div></div>
+      ))}
+      <div class="acqua" data-acqua><div class="in">
+        <picture>
+          <source type="image/avif" srcset={acqua.avif} sizes="100vw" />
+          <source type="image/webp" srcset={acqua.webp} sizes="100vw" />
+          <img src={acqua.src} alt="" width="1672" height="941" decoding="async" data-livello />
+        </picture>
+      </div></div>
       <div class="foschia"></div>
       <canvas class="lucciole" data-lucciole></canvas>
       <div class="luce" data-luce></div>
-      <div class="sfila" data-sfila>
+      <div class="sfila" data-sfila><div class="in">
         <picture>
           <source type="image/avif" srcset={fogliame.avif} sizes="100vw" />
           <source type="image/webp" srcset={fogliame.webp} sizes="100vw" />
-          <img src={fogliame.src} alt="" width="1672" height="941" decoding="async" />
+          <img src={fogliame.src} alt="" width="1672" height="941" decoding="async" data-livello />
         </picture>
-      </div>
+      </div></div>
       <div class="velo"></div>
     </div>
 
@@ -76,9 +95,32 @@ const fogliame = { ...imm('/img/hero/hero-primo-piano', [800, 1600]), src: '/img
   @keyframes scorri { to { transform: translate3d(-50%, 0, 0); } }
   .luce { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen; opacity: calc(var(--p, 0) * .85); background: radial-gradient(ellipse 42% 50% at 68% 24%, rgb(255 214 140 / .8), transparent 72%); }
 
-  /* fogliame che sfila ai bordi mentre si avanza (compare solo durante lo scroll) */
-  .sfila { position: absolute; inset: 0; transform-origin: 50% 100%; transform: scale(var(--sfila-s, 1.1)); opacity: var(--sfila-o, 0); pointer-events: none; will-change: transform, opacity; filter: brightness(.9) saturate(.95); }
-  .sfila picture, .sfila img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
+  /* livelli: tronchi (due metà), acqua, fogliame. A riposo compongono la scena; scorrendo si separano */
+  .tr, .acqua, .sfila { position: absolute; inset: 0; pointer-events: none; will-change: transform, opacity; }
+  .in { position: absolute; inset: 0; }
+  .tr picture, .tr img, .acqua picture, .acqua img, .sfila picture, .sfila img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .tr-sx { clip-path: inset(0 50% 0 0); transform: translate3d(-20%, 0, 0); transform-origin: 0% 70%; }
+  .tr-dx { clip-path: inset(0 0 0 50%); transform: translate3d(20%, 0, 0); transform-origin: 100% 70%; }
+  .tr img { filter: brightness(.92); }
+  .acqua { transform: translate3d(0, 24%, 0); transform-origin: 50% 100%; }
+  .sfila { transform-origin: 50% 60%; }
+  .sfila img { object-position: 50% 100%; filter: brightness(.94) saturate(.95); }
+  @media (max-width: 47.99rem) { .tr-sx { transform: translate3d(-24%, 0, 0); } .tr-dx { transform: translate3d(24%, 0, 0); } .acqua { transform: translate3d(0, 28%, 0); } }
+
+  /* entrata: la scena si compone (i tronchi dai lati, l'acqua dal basso, il fogliame si chiude) */
+  :global(.js) .hero.attesa .in { opacity: 0; }
+  .hero.pronta .tr-sx .in { animation: da-sx 1.9s cubic-bezier(.2, .7, .2, 1) both; }
+  .hero.pronta .tr-dx .in { animation: da-dx 1.9s cubic-bezier(.2, .7, .2, 1) both; }
+  .hero.pronta .acqua .in { animation: da-sotto 1.9s .15s cubic-bezier(.2, .7, .2, 1) both; }
+  .hero.pronta .sfila .in { animation: si-chiude 2.1s .25s cubic-bezier(.2, .7, .2, 1) both; }
+  .hero.pronta .cam img { animation: schiude 2.4s cubic-bezier(.2, .7, .2, 1) both; }
+  @keyframes da-sx { from { opacity: 0; transform: translate3d(-24%, 0, 0); } to { opacity: 1; transform: none; } }
+  @keyframes da-dx { from { opacity: 0; transform: translate3d(24%, 0, 0); } to { opacity: 1; transform: none; } }
+  @keyframes da-sotto { from { opacity: 0; transform: translate3d(0, 30%, 0); } to { opacity: 1; transform: none; } }
+  @keyframes si-chiude { from { opacity: 0; transform: scale(1.35); } to { opacity: 1; transform: none; } }
+  @keyframes schiude { from { transform: scale(1.1); filter: brightness(.6); } to { transform: none; filter: none; } }
+  .contenuto > * { animation: sale 1.4s .5s cubic-bezier(.2, .7, .2, 1) backwards; }
+  @keyframes sale { from { transform: translate3d(0, 1.5rem, 0); } }
 
   .velo { position: absolute; inset: 0; opacity: calc(1 - var(--p, 0) * .7); background: linear-gradient(to bottom, rgb(10 12 8 / .6), transparent 22%), linear-gradient(90deg, rgb(10 12 8 / .66), rgb(10 12 8 / .34) 52%, transparent 85%), linear-gradient(to top, rgb(10 12 8 / .78), rgb(10 12 8 / .25) 48%, transparent 70%); }
 
@@ -109,7 +151,7 @@ const fogliame = { ...imm('/img/hero/hero-primo-piano', [800, 1600]), src: '/img
   .cue i { width: 1px; height: 3rem; background: linear-gradient(var(--ambra), transparent); animation: cue 2.2s ease-in-out infinite; transform-origin: top; }
   @keyframes cue { 0%, 100% { transform: scaleY(.3); opacity: .5; } 50% { transform: scaleY(1); opacity: 1; } }
   @media (max-width: 47.99rem) { .cue { display: none; } }
-  @media (prefers-reduced-motion: reduce) { .cue { display: none; } .foschia::before, .cue i, .raggi i { animation: none; } .sfila, .lucciole { display: none; } .raggi i { opacity: .3; } }
+  @media (prefers-reduced-motion: reduce) { .cue { display: none; } .foschia::before, .cue i, .raggi i { animation: none; } .lucciole { display: none; } .raggi i { opacity: .3; } .in, .cam img, .contenuto > * { animation: none !important; } }
   .hero.fuori .scena *, .hero.fuori .cue i { animation-play-state: paused; }
   @media (max-width: 47.99rem) { .raggi i:nth-child(n+3) { display: none; } .raggi i { width: 34vw !important; } }
 
@@ -134,11 +176,22 @@ const fogliame = { ...imm('/img/hero/hero-primo-piano', [800, 1600]), src: '/img
   /* ---------- ingresso nel bosco con lo scroll ---------- */
   const cam = hero.querySelector<HTMLElement>('[data-cam]')!;
   const sfila = hero.querySelector<HTMLElement>('[data-sfila]')!;
+  const trSx = hero.querySelector<HTMLElement>('[data-tronco="sx"]')!, trDx = hero.querySelector<HTMLElement>('[data-tronco="dx"]')!;
+  const acqua = hero.querySelector<HTMLElement>('[data-acqua]')!;
+  const telefono = matchMedia('(max-width: 47.99rem)').matches;
+  const base = telefono ? 24 : 20, baseAcqua = telefono ? 28 : 24;
   const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const liscia = (a: number, b: number, v: number) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
   const grande = matchMedia('(min-width: 60rem)').matches;
-  const zoomMax = grande ? 0.35 : 0.4;
+  const zoomMax = grande ? 0.3 : 0.3;
   let tick = false;
+  /* ---------- entrata: parte quando i livelli sono decodificati (al massimo dopo 1,5 s) ---------- */
+  if (!reduced) {
+    hero.classList.add('attesa');
+    const livelli = [...hero.querySelectorAll<HTMLImageElement>('[data-livello]')];
+    Promise.race([Promise.all(livelli.map((i) => i.decode().catch(() => {}))), new Promise((ok) => setTimeout(ok, 1500))])
+      .then(() => requestAnimationFrame(() => { hero.classList.remove('attesa'); hero.classList.add('pronta'); }));
+  }
   const applica = () => {
     tick = false;
     const tot = pin.offsetHeight - innerHeight;
@@ -146,8 +199,14 @@ const fogliame = { ...imm('/img/hero/hero-primo-piano', [800, 1600]), src: '/img
     const e = p * (2 - p) * .35 + p * .65;          // quasi lineare, con un attacco morbido
     hero.style.setProperty('--p', p.toFixed(3));
     cam.style.setProperty('--zoom', (1 + zoomMax * e).toFixed(4));
-    sfila.style.setProperty('--sfila-s', (1.1 + 1.9 * e).toFixed(3));
-    sfila.style.setProperty('--sfila-o', (liscia(.12, .45, p) * (1 - liscia(.72, .98, p)) * .92).toFixed(3));
+    // i tronchi si aprono come una porta, l'acqua scende sotto di noi, il fogliame ci passa accanto
+    const sTr = 1 + .45 * e, oTr = (1 - liscia(.7, 1, p)).toFixed(3);
+    trSx.style.transform = `translate3d(${(-base - 34 * e).toFixed(2)}%, 0, 0) scale(${sTr.toFixed(3)})`; trSx.style.opacity = oTr;
+    trDx.style.transform = `translate3d(${(base + 34 * e).toFixed(2)}%, 0, 0) scale(${sTr.toFixed(3)})`; trDx.style.opacity = oTr;
+    acqua.style.transform = `translate3d(0, ${(baseAcqua + 38 * e).toFixed(2)}%, 0) scale(${(1 + .5 * e).toFixed(3)})`;
+    acqua.style.opacity = (1 - liscia(.5, .9, p)).toFixed(3);
+    sfila.style.transform = `scale(${(1 + 1.7 * e).toFixed(3)})`;
+    sfila.style.opacity = (1 - liscia(.3, .75, p)).toFixed(3);
     hero.style.setProperty('--testo-o', (1 - liscia(0, .3, p)).toFixed(3));
     hero.style.setProperty('--testo-y', `${(-p * 70).toFixed(1)}px`);
     hero.style.setProperty('--cue-o', (1 - liscia(0, .08, p)).toFixed(3));
