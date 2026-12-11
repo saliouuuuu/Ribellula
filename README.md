@@ -14,7 +14,7 @@ Repository pubblico: qui non vanno foto, brief, prezzi o dati della cliente. I c
 - Contatti: `src/config/contatti.ts`; newsletter: `src/config/newsletter.ts`
 - Lezioni ed esperienze: `src/data/*.json`
 - Articoli: file Markdown in `content/appunti/`
-- Livelli della hero (Fase 3): `public/img/hero/`
+- Livelli della hero: originali in `foto-originali/hero/` (fuori da git), poi `node scripts/hero.mjs` li ritaglia e scrive `public/img/hero/`
 
 `archivio/demo-2026-11/` contiene la demo precedente, non più pubblicata da questo ramo.
 

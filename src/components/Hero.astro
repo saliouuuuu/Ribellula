@@ -5,12 +5,12 @@ import { link } from '../config/payhip';
 const liv = (nome: string) => {
   const b = `/img/hero/hero-${nome}`;
   return {
-    avif: [800, 1600, 2400].map((w) => `${b}-${w}.avif ${w}w`).join(', '),
-    webp: [800, 1600, 2400].map((w) => `${b}-${w}.webp ${w}w`).join(', '),
+    avif: [800, 1600].map((w) => `${b}-${w}.avif ${w}w`).join(', '),
+    webp: [800, 1600].map((w) => `${b}-${w}.webp ${w}w`).join(', '),
     src: `${b}-1600.webp`,
   };
 };
-const sfondo = liv('sfondo'), medio = liv('medio'), primo = liv('primo-piano');
+const sfondo = liv('sfondo'), medio = liv('medio'), acqua = liv('acqua'), primo = liv('primo-piano');
 
 // Fogliame del sipario d'apertura: generato a codice, stesso risultato a ogni build.
 let seme = 11;
@@ -25,13 +25,21 @@ const foglie = Array.from({ length: 70 }, () => {
 });
 const aperti = ['sx', 'dx'] as const;
 ---
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <filter id="increspature" x="0" y="30%" width="100%" height="70%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.004 0.03" numOctaves="1" seed="4" result="n">
+      <animate attributeName="baseFrequency" dur="26s" values="0.004 0.03;0.006 0.036;0.004 0.03" repeatCount="indefinite" />
+    </feTurbulence>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G" />
+  </filter>
+</svg>
 <section class="hero" data-hero aria-labelledby="t-hero">
   <div class="scena" aria-hidden="true">
     <div class="liv l-sfondo" data-px="0.25">
       <picture>
         <source type="image/avif" srcset={sfondo.avif} sizes="100vw" />
         <source type="image/webp" srcset={sfondo.webp} sizes="100vw" />
-        <img src={sfondo.src} alt="" width="2400" height="1350" fetchpriority="high" decoding="async" data-sfondo />
+        <img src={sfondo.src} alt="" width="1672" height="941" fetchpriority="high" decoding="async" data-sfondo />
       </picture>
     </div>
     <div class="nebbia"><i></i><i></i></div>
@@ -40,7 +48,14 @@ const aperti = ['sx', 'dx'] as const;
       <picture>
         <source type="image/avif" srcset={medio.avif} sizes="100vw" />
         <source type="image/webp" srcset={medio.webp} sizes="100vw" />
-        <img src={medio.src} alt="" width="2400" height="1350" decoding="async" />
+        <img src={medio.src} alt="" width="1672" height="941" decoding="async" />
+      </picture>
+    </div>
+    <div class="liv l-acqua" data-px="0.9">
+      <picture>
+        <source type="image/avif" srcset={acqua.avif} sizes="100vw" />
+        <source type="image/webp" srcset={acqua.webp} sizes="100vw" />
+        <img src={acqua.src} alt="" width="1672" height="941" decoding="async" />
       </picture>
     </div>
     <canvas class="lucciole" data-lucciole></canvas>
@@ -48,7 +63,7 @@ const aperti = ['sx', 'dx'] as const;
       <picture>
         <source type="image/avif" srcset={primo.avif} sizes="100vw" />
         <source type="image/webp" srcset={primo.webp} sizes="100vw" />
-        <img src={primo.src} alt="" width="2400" height="1350" decoding="async" />
+        <img src={primo.src} alt="" width="1672" height="941" decoding="async" />
       </picture>
     </div>
     <div class="velo"></div>
@@ -83,6 +98,10 @@ const aperti = ['sx', 'dx'] as const;
   .liv { position: absolute; inset: -4%; transform: translate3d(var(--px, 0px), var(--py, 0px), 0); will-change: transform; }
   .liv picture, .liv img { display: block; width: 100%; height: 100%; }
   .liv img { object-fit: cover; object-position: 50% 70%; }
+  /* acqua: increspature solo su desktop, mai con movimento ridotto, ferme fuori schermo */
+  .l-acqua { display: none; }
+  @media (min-width: 60rem) { .l-acqua { display: block; } }
+  .hero.acqua-viva:not(.fuori) .l-acqua img { filter: url(#increspature); }
   .l-primo img { transform-origin: 50% 100%; animation: brezza 9s ease-in-out infinite alternate; }
   @keyframes brezza { from { transform: rotate(-.7deg) translateX(-.4%); } to { transform: rotate(.7deg) translateX(.4%); } }
 
@@ -100,7 +119,7 @@ const aperti = ['sx', 'dx'] as const;
   @keyframes luce { from { opacity: .22; margin-left: -1.5vw; } to { opacity: .62; margin-left: 1.5vw; } }
 
   .lucciole { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-  .velo { position: absolute; inset: 0; background: linear-gradient(90deg, rgb(8 16 11 / .72), rgb(8 16 11 / .35) 55%, transparent 85%), linear-gradient(to top, rgb(8 16 11 / .72), transparent 55%); }
+  .velo { position: absolute; inset: 0; background: linear-gradient(to bottom, rgb(8 16 11 / .62), transparent 22%), linear-gradient(90deg, rgb(8 16 11 / .72), rgb(8 16 11 / .35) 55%, transparent 85%), linear-gradient(to top, rgb(8 16 11 / .72), transparent 55%); }
 
   .contenuto { position: relative; }
   .hero h1 { font-size: var(--t-hero); max-width: 14ch; color: var(--carta); }
@@ -168,6 +187,7 @@ const aperti = ['sx', 'dx'] as const;
   const ctx = canvas.getContext('2d');
   const livelli = [...hero.querySelectorAll<HTMLElement>('[data-px]')].map((el) => ({ el, k: parseFloat(el.dataset.px!) }));
   const piccolo = matchMedia('(max-width: 47.99rem)').matches;
+  if (!reduced && matchMedia('(min-width: 60rem) and (hover: hover) and (pointer: fine)').matches) hero.classList.add('acqua-viva');
   const mouseOk = matchMedia('(hover: hover) and (pointer: fine)').matches && !piccolo && !reduced;
 
   let w = 0, h = 0, dpr = 1;
