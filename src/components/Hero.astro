@@ -10,6 +10,14 @@ const fogliame = { ...imm('/img/hero/hero-primo-piano', [800, 1600]), src: '/img
 const tronchi = { ...imm('/img/hero/hero-medio', [800, 1600]), src: '/img/hero/hero-medio-1600.webp' };
 const acqua = { ...imm('/img/hero/hero-acqua', [800, 1600]), src: '/img/hero/hero-acqua-1600.webp' };
 const lati = ['sx', 'dx'] as const;
+const ramo = { ...imm('/img/hero/hero-ramo-alto', [800, 1600]), src: '/img/hero/hero-ramo-alto-1600.webp' };
+const sottobosco = { ...imm('/img/hero/hero-sottobosco', [800, 1600]), src: '/img/hero/hero-sottobosco-1600.webp' };
+// luce (sfondo nero, si mescola con "screen"): 800 su telefono, 1600 su desktop
+const luce = (nome: string) => ({ avif: imm(`/img/hero/hero-${nome}`, [800, 1600]).avif, webp: imm(`/img/hero/hero-${nome}`, [800, 1600]).webp, src: `/img/hero/hero-${nome}-1600.webp` });
+import lunaPos from '../data/hero-luna.json';
+const raggi = luce('raggi'), nebbia = luce('nebbia'), bokeh1 = luce('bokeh-1'), ragnatela = luce('ragnatela');
+// su telefono alcuni elementi non si scaricano (immagine da 1 px al loro posto)
+const VUOTA = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
 
 ---
 <div class="pin" data-pin>
@@ -23,7 +31,12 @@ const lati = ['sx', 'dx'] as const;
           <source type="image/webp" srcset="/img/scena/hero-scena-1600.webp 1600w, /img/scena/hero-scena-2400.webp 2400w" sizes="135vw" />
           <img src="/img/scena/hero-scena-1600.webp" alt="" width="2400" height="1350" fetchpriority="high" decoding="async" />
         </picture>
-        <div class="raggi"><i></i><i></i><i></i><i></i></div>
+        <img class="luna" src="/img/hero/hero-luna.webp" alt="" width="320" height="320" decoding="async" loading="lazy" style={`left:${lunaPos.left}%;top:${lunaPos.top}%;width:${lunaPos.width}%`} />
+        <div class="raggi lux"><div class="in"><picture>
+          <source type="image/avif" srcset={raggi.avif} sizes="100vw" />
+          <source type="image/webp" srcset={raggi.webp} sizes="100vw" />
+          <img src={raggi.src} alt="" width="1672" height="941" decoding="async" data-livello />
+        </picture></div></div>
       </div>
       {lati.map((lato) => (
         <div class={`tr tr-${lato}`} data-tronco={lato}><div class="in">
@@ -41,8 +54,26 @@ const lati = ['sx', 'dx'] as const;
           <img src={acqua.src} alt="" width="1672" height="941" decoding="async" data-livello />
         </picture>
       </div></div>
-      <div class="foschia"></div>
+      <div class="nebbia lux" aria-hidden="true">
+        <div class="in a"><picture>
+          <source type="image/avif" srcset={nebbia.avif} sizes="100vw" />
+          <img src={nebbia.src} alt="" width="1672" height="941" decoding="async" />
+        </picture></div>
+      </div>
+      <div class="sottobosco" data-sottobosco><div class="in">
+        <picture>
+          <source type="image/avif" srcset={sottobosco.avif} sizes="100vw" />
+          <source type="image/webp" srcset={sottobosco.webp} sizes="100vw" />
+          <img src={sottobosco.src} alt="" width="1672" height="941" decoding="async" data-livello />
+        </picture>
+      </div></div>
+      <div class="ragnatela lux"><div class="in"><picture>
+        <source media="(max-width: 47.99rem)" srcset={VUOTA} />
+        <source type="image/avif" srcset={ragnatela.avif} sizes="40vw" />
+        <img src={ragnatela.src} alt="" width="1672" height="941" decoding="async" loading="lazy" />
+      </picture></div></div>
       <canvas class="lucciole" data-lucciole></canvas>
+      <img class="libellula" data-libellula src="/img/hero/hero-libellula-volo.webp" alt="" width="520" height="407" decoding="async" loading="lazy" />
       <div class="luce" data-luce></div>
       <div class="sfila" data-sfila><div class="in">
         <picture>
@@ -51,6 +82,17 @@ const lati = ['sx', 'dx'] as const;
           <img src={fogliame.src} alt="" width="1672" height="941" decoding="async" data-livello />
         </picture>
       </div></div>
+      <div class="ramo" data-ramo><div class="in">
+        <picture>
+          <source type="image/avif" srcset={ramo.avif} sizes="100vw" />
+          <source type="image/webp" srcset={ramo.webp} sizes="100vw" />
+          <img src={ramo.src} alt="" width="1672" height="941" decoding="async" data-livello />
+        </picture>
+      </div></div>
+      <div class="bokeh lux" data-bokeh><div class="in"><picture>
+        <source type="image/avif" srcset={bokeh1.avif} sizes="100vw" />
+        <img src={bokeh1.src} alt="" width="1672" height="941" decoding="async" loading="lazy" />
+      </picture></div></div>
       <div class="velo"></div>
     </div>
 
@@ -89,11 +131,8 @@ const lati = ['sx', 'dx'] as const;
   .cam picture, .cam img { display: block; width: 100%; height: 100%; }
   .cam img { object-fit: cover; object-position: 50% 58%; }
 
-  /* foschia che scorre e luce che cresce verso l'interno */
-  .foschia { position: absolute; inset: 30% 0 0; overflow: hidden; pointer-events: none; opacity: calc(.45 + var(--p, 0) * .55); }
-  .foschia::before { content: ''; position: absolute; inset: 0; width: 200%; background: radial-gradient(ellipse 30% 55% at 50% 60%, rgb(236 214 170 / .22), transparent 70%) repeat-x; background-size: 25% 100%; animation: scorri 120s linear infinite; }
-  @keyframes scorri { to { transform: translate3d(-50%, 0, 0); } }
-  .luce { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen; opacity: calc(var(--p, 0) * .85); background: radial-gradient(ellipse 42% 50% at 68% 24%, rgb(255 214 140 / .8), transparent 72%); }
+  /* luce che cresce verso l'interno */
+  .luce { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen; opacity: calc(var(--p, 0) * .5); background: radial-gradient(ellipse 42% 50% at 68% 24%, rgb(255 214 140 / .8), transparent 72%); }
 
   /* livelli: tronchi (due metà), acqua, fogliame. A riposo compongono la scena; scorrendo si separano */
   .tr, .acqua, .sfila { position: absolute; inset: 0; pointer-events: none; will-change: transform, opacity; }
@@ -113,14 +152,58 @@ const lati = ['sx', 'dx'] as const;
   .hero.pronta .tr-dx .in { animation: da-dx 1.9s cubic-bezier(.2, .7, .2, 1) both; }
   .hero.pronta .acqua .in { animation: da-sotto 1.9s .15s cubic-bezier(.2, .7, .2, 1) both; }
   .hero.pronta .sfila .in { animation: si-chiude 2.1s .25s cubic-bezier(.2, .7, .2, 1) both; }
+  .hero.pronta .sottobosco .in { animation: da-sotto 2s .3s cubic-bezier(.2, .7, .2, 1) both; }
+  .hero.pronta .ramo .in { animation: dall-alto 2.2s .35s cubic-bezier(.2, .7, .2, 1) both; }
+  .hero.pronta .lux { animation: appare 2.8s .3s ease-out backwards; }
   .hero.pronta .cam img { animation: schiude 2.4s cubic-bezier(.2, .7, .2, 1) both; }
   @keyframes da-sx { from { opacity: 0; transform: translate3d(-24%, 0, 0); } to { opacity: 1; transform: none; } }
   @keyframes da-dx { from { opacity: 0; transform: translate3d(24%, 0, 0); } to { opacity: 1; transform: none; } }
+  @keyframes dall-alto { from { opacity: 0; transform: translate3d(14%, -34%, 0) rotate(7deg) scale(1.25); } to { opacity: 1; transform: none; } }
+  @keyframes appare { from { opacity: 0; } }
   @keyframes da-sotto { from { opacity: 0; transform: translate3d(0, 30%, 0); } to { opacity: 1; transform: none; } }
   @keyframes si-chiude { from { opacity: 0; transform: scale(1.35); } to { opacity: 1; transform: none; } }
   @keyframes schiude { from { transform: scale(1.1); filter: brightness(.6); } to { transform: none; filter: none; } }
   .contenuto > * { animation: sale 1.4s .5s cubic-bezier(.2, .7, .2, 1) backwards; }
   @keyframes sale { from { transform: translate3d(0, 1.5rem, 0); } }
+
+  /* elementi di luce: sfondo nero che si mescola ("screen") */
+  .lux { position: absolute; inset: 0; pointer-events: none; }
+  .luna { min-width: 3rem; }
+  .lux picture, .lux img, .ramo picture, .ramo img, .sottobosco picture, .sottobosco img, .ragnatela img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .luna { position: absolute; height: auto; pointer-events: none; opacity: calc(.92 - var(--p, 0) * 1.7); transform: translate3d(0, calc(var(--p, 0) * -30%), 0); }
+  .hero.pronta .luna { animation: appare 4s .6s ease-out backwards; }
+  .raggi { opacity: calc(.5 + var(--p, 0) * .2); }
+  .raggi .in { animation: respiro 13s ease-in-out infinite alternate; transform-origin: 100% 0; }
+  @keyframes respiro { from { opacity: .6; transform: scale(1) rotate(-.6deg); } to { opacity: 1; transform: scale(1.07) rotate(.8deg); } }
+  .nebbia { inset: 28% 0 0; opacity: calc(.42 + var(--p, 0) * .4); overflow: hidden; }
+  .nebbia .in { position: absolute; left: -12%; right: -12%; top: 0; bottom: 0; }
+  .nebbia img { object-position: 50% 100%; }
+  .nebbia .a { animation: deriva-a 70s linear infinite alternate; }
+  @keyframes deriva-a { from { transform: translate3d(-5%, 0, 0); } to { transform: translate3d(5%, 0, 0); } }
+  .ragnatela { inset: 11% auto auto 2.5%; width: 33vw; height: auto; aspect-ratio: 16 / 9; opacity: calc(.5 - var(--p, 0) * .9); transform: rotate(-7deg); }
+  .ragnatela .in { animation: luccica 6s ease-in-out infinite alternate; }
+  @keyframes luccica { from { opacity: .55; } to { opacity: 1; } }
+  .bokeh { opacity: calc(.34 + var(--p, 0) * .1); transform: scale(calc(1 + var(--p, 0) * .5)); transform-origin: 80% 0; }
+  .bokeh .in { animation: scintilla 9s ease-in-out infinite alternate; }
+  @keyframes scintilla { from { opacity: .45; transform: translate3d(-1%, 1%, 0); } to { opacity: 1; transform: translate3d(1.2%, -1%, 0); } }
+
+  /* livelli con ritaglio: ramo in alto, sottobosco in basso */
+  .ramo, .sottobosco { position: absolute; inset: 0; pointer-events: none; will-change: transform, opacity; }
+  .ramo { transform-origin: 100% 0; }
+  .sottobosco { transform-origin: 50% 100%; }
+  .sottobosco img { object-position: 50% 100%; filter: brightness(.92) saturate(1.02); }
+  .ramo img { object-position: 100% 0; filter: brightness(.96); }
+  /* telefono: il riquadro sporge oltre lo schermo, così il ritaglio non cade a metà scena */
+  @media (max-width: 47.99rem) {
+    .ramo .in { inset: 0 0 auto auto; width: 135%; height: auto; aspect-ratio: 16 / 9; }
+    .ramo img { object-fit: fill; }
+    .sottobosco .in { inset: auto -25% 0 -25%; width: 150%; height: auto; aspect-ratio: 16 / 9; }
+    .sottobosco img { object-fit: fill; }
+  }
+
+  /* libellula: attraversa la scena una volta sola */
+  .libellula { position: absolute; z-index: 1; left: 0; top: 0; width: clamp(5.5rem, 9vw, 9.5rem); height: auto; opacity: 0; pointer-events: none; will-change: transform, opacity; filter: drop-shadow(0 0 10px rgb(255 200 110 / .35)); }
+  @media (max-width: 47.99rem) { .libellula { width: 4.6rem; } .ragnatela { display: none; } }
 
   .velo { position: absolute; inset: 0; opacity: calc(1 - var(--p, 0) * .7); background: linear-gradient(to bottom, rgb(10 12 8 / .6), transparent 22%), linear-gradient(90deg, rgb(10 12 8 / .66), rgb(10 12 8 / .34) 52%, transparent 85%), linear-gradient(to top, rgb(10 12 8 / .78), rgb(10 12 8 / .25) 48%, transparent 70%); }
 
@@ -151,18 +234,9 @@ const lati = ['sx', 'dx'] as const;
   .cue i { width: 1px; height: 3rem; background: linear-gradient(var(--ambra), transparent); animation: cue 2.2s ease-in-out infinite; transform-origin: top; }
   @keyframes cue { 0%, 100% { transform: scaleY(.3); opacity: .5; } 50% { transform: scaleY(1); opacity: 1; } }
   @media (max-width: 47.99rem) { .cue { display: none; } }
-  @media (prefers-reduced-motion: reduce) { .cue { display: none; } .foschia::before, .cue i, .raggi i { animation: none; } .lucciole { display: none; } .raggi i { opacity: .3; } .in, .cam img, .contenuto > * { animation: none !important; } }
+  @media (prefers-reduced-motion: reduce) { .cue { display: none; } .cue i { animation: none; } .lucciole, .libellula { display: none; } .in, .cam img, .contenuto > * { animation: none !important; } }
   .hero.fuori .scena *, .hero.fuori .cue i { animation-play-state: paused; }
-  @media (max-width: 47.99rem) { .raggi i:nth-child(n+3) { display: none; } .raggi i { width: 34vw !important; } }
 
-  /* raggi di luce dall'alto a destra: respirano piano */
-  .raggi { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen; overflow: hidden; }
-  .raggi i { position: absolute; top: -25%; height: 160%; width: 15vw; transform-origin: 50% 0; background: linear-gradient(to bottom, rgb(255 218 150 / .5), rgb(255 218 150 / .12) 55%, transparent 85%); -webkit-mask-image: linear-gradient(90deg, transparent, #000 50%, transparent); mask-image: linear-gradient(90deg, transparent, #000 50%, transparent); opacity: .4; animation: luce 12s ease-in-out infinite alternate; }
-  .raggi i:nth-child(1) { left: 52%; transform: rotate(20deg); }
-  .raggi i:nth-child(2) { left: 63%; width: 9vw; transform: rotate(24deg); animation-duration: 15s; animation-delay: -4s; }
-  .raggi i:nth-child(3) { left: 73%; width: 20vw; transform: rotate(17deg); animation-duration: 10s; animation-delay: -2s; }
-  .raggi i:nth-child(4) { left: 84%; width: 11vw; transform: rotate(22deg); animation-duration: 14s; animation-delay: -7s; }
-  @keyframes luce { from { opacity: .16; margin-left: -1.5vw; } to { opacity: .5; margin-left: 1.5vw; } }
   .lucciole { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 
 </style>
@@ -178,6 +252,7 @@ const lati = ['sx', 'dx'] as const;
   const sfila = hero.querySelector<HTMLElement>('[data-sfila]')!;
   const trSx = hero.querySelector<HTMLElement>('[data-tronco="sx"]')!, trDx = hero.querySelector<HTMLElement>('[data-tronco="dx"]')!;
   const acqua = hero.querySelector<HTMLElement>('[data-acqua]')!;
+  const ramoEl = hero.querySelector<HTMLElement>('[data-ramo]')!, sotto = hero.querySelector<HTMLElement>('[data-sottobosco]')!;
   const telefono = matchMedia('(max-width: 47.99rem)').matches;
   const base = telefono ? 24 : 20, baseAcqua = telefono ? 28 : 24;
   const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -205,6 +280,11 @@ const lati = ['sx', 'dx'] as const;
     trDx.style.transform = `translate3d(${(base + 34 * e).toFixed(2)}%, 0, 0) scale(${sTr.toFixed(3)})`; trDx.style.opacity = oTr;
     acqua.style.transform = `translate3d(0, ${(baseAcqua + 38 * e).toFixed(2)}%, 0) scale(${(1 + .5 * e).toFixed(3)})`;
     acqua.style.opacity = (1 - liscia(.5, .9, p)).toFixed(3);
+    hero.style.setProperty('--e', e.toFixed(3));
+    ramoEl.style.transform = `translate3d(0, ${(-30 * e).toFixed(2)}%, 0) scale(${((telefono ? .85 : .64) + 1.15 * e).toFixed(3)})`;
+    ramoEl.style.opacity = (.92 * (1 - liscia(.3, .8, p))).toFixed(3);
+    sotto.style.transform = `translate3d(0, ${(30 * e).toFixed(2)}%, 0) scale(${((telefono ? .9 : .76) + .5 * e).toFixed(3)})`;
+    sotto.style.opacity = (1 - liscia(.4, .9, p)).toFixed(3);
     sfila.style.transform = `scale(${(1 + 1.7 * e).toFixed(3)})`;
     sfila.style.opacity = (1 - liscia(.3, .75, p)).toFixed(3);
     hero.style.setProperty('--testo-o', (1 - liscia(0, .3, p)).toFixed(3));
@@ -228,6 +308,11 @@ const lati = ['sx', 'dx'] as const;
   const rnd = (a: number, b: number) => a + Math.random() * (b - a);
   const lucciole = Array.from({ length: piccolo ? 14 : 38 }, () => ({ bx: rnd(0, 1), by: rnd(.3, .95), ax: rnd(.01, .04), ay: rnd(.01, .05), fx: rnd(.15, .4), fy: rnd(.12, .35), ph: rnd(0, 6.3), bl: rnd(.4, 1.1), s: rnd(14, 28), vx: rnd(-.004, .004) }));
   const polvere = Array.from({ length: piccolo ? 10 : 32 }, () => ({ x: rnd(.4, 1), y: rnd(0, .9), vy: rnd(-.012, -.004), vx: rnd(-.006, .002), ph: rnd(0, 6.3), s: rnd(5, 11), tw: rnd(.3, .9) }));
+  /* foglie che cadono: sprite ricavati dalle foto, caricati dopo la pagina */
+  const nFoglie = piccolo ? 5 : 11;
+  const sprites: HTMLImageElement[] = [];
+  const foglie = Array.from({ length: nFoglie }, (_, i) => ({ i: i % (piccolo ? 4 : 8), x: rnd(.3, 1.05), y: rnd(-.32, -.02), vy: rnd(.04, .08), vx: rnd(-.012, .004), ph: rnd(0, 6.3), sw: rnd(.4, 1), rot: rnd(0, 6.3), vr: rnd(-.8, .8), fl: rnd(.6, 1.6), s: rnd(piccolo ? 22 : 30, piccolo ? 38 : 58), op: rnd(.8, 1) }));
+  if (!reduced) addEventListener('load', () => { for (let k = 1; k <= (piccolo ? 4 : 8); k++) { const im = new Image(); im.decoding = 'async'; im.src = `/img/hero/hero-foglia-${k}.webp`; sprites.push(im); } }, { once: true });
   let inView = true, running = false, last = 0, t = 0;
   const frame = (now: number) => {
     if (!running) return;
@@ -237,6 +322,15 @@ const lati = ['sx', 'dx'] as const;
       for (const p of polvere) { p.x += p.vx * dt; p.y += p.vy * dt; if (p.y < -.05) { p.y = 1.05; p.x = rnd(.4, 1); } if (p.x < .3) p.x = 1.02; ctx.globalAlpha = (.18 + .22 * Math.sin(t * p.tw + p.ph)) * .8; ctx.drawImage(sprite, p.x * w - p.s / 2, p.y * h - p.s / 2, p.s, p.s); }
       for (const f of lucciole) { f.bx += f.vx * dt; if (f.bx < -.05) f.bx = 1.05; if (f.bx > 1.05) f.bx = -.05; const x = (f.bx + Math.sin(t * f.fx + f.ph) * f.ax) * w, y = (f.by + Math.cos(t * f.fy + f.ph) * f.ay) * h; ctx.globalAlpha = Math.pow(Math.max(0, Math.sin(t * f.bl + f.ph * 2)), 2) * .95; ctx.drawImage(sprite, x - f.s / 2, y - f.s / 2, f.s, f.s); }
       ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+      if (sprites.length && t > 1.6) for (const f of foglie) {
+        f.y += f.vy * dt; f.x += (f.vx + Math.sin(t * f.sw + f.ph) * .012) * dt; f.rot += f.vr * dt;
+        if (f.y > 1.08) { f.y = rnd(-.2, -.05); f.x = rnd(.3, 1.05); }
+        const im = sprites[f.i]; if (!im || !im.complete || !im.naturalWidth) continue;
+        const asp = im.naturalHeight / im.naturalWidth, flip = .35 + .65 * Math.abs(Math.cos(t * f.fl + f.ph)), fade = Math.min(1, (f.y + .05) * 8) * Math.min(1, (1.08 - f.y) * 10);
+        ctx.save(); ctx.translate(f.x * w, f.y * h); ctx.rotate(f.rot); ctx.scale(flip, 1); ctx.globalAlpha = f.op * Math.max(0, fade) * (1 - Math.min(1, (parseFloat(hero.style.getPropertyValue('--p')) || 0) * 1.5));
+        ctx.drawImage(im, -f.s / 2, -f.s * asp / 2, f.s, f.s * asp); ctx.restore();
+      }
+      ctx.globalAlpha = 1;
     }
     requestAnimationFrame(frame);
   };
@@ -248,5 +342,18 @@ const lati = ['sx', 'dx'] as const;
   new IntersectionObserver(([e]) => { inView = e.isIntersecting; aggiorna(); }).observe(pin);
   document.addEventListener('visibilitychange', aggiorna);
   aggiorna();
-  (window as any).__hero = { stato: () => ({ running, nL: lucciole.length, zoom: cam.style.getPropertyValue('--zoom'), p: hero.style.getPropertyValue('--p') }) };
+  /* ---------- libellula: attraversa la scena una volta sola, dopo l'entrata ---------- */
+  const lib = hero.querySelector<HTMLImageElement>('[data-libellula]');
+  const volo = () => {
+    if (!lib || reduced) return; const W = hero.clientWidth, H = hero.clientHeight, K = 28; const kf: Keyframe[] = [];
+    const y0 = piccolo ? .3 : .5, y1 = piccolo ? .18 : .26;
+    for (let k = 0; k <= K; k++) {
+      const u = k / K, x = (-.14 + 1.3 * u) * W, y = (y0 + (y1 - y0) * u + Math.sin(u * 9) * .028 + Math.sin(u * 23) * .008) * H;
+      const rot = -6 + Math.sin(u * 9 + .5) * 7, esc = .75 + .45 * Math.sin(Math.PI * u);
+      kf.push({ offset: u, transform: `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${rot.toFixed(1)}deg) scale(${esc.toFixed(3)})`, opacity: Math.min(1, u * 14, (1 - u) * 14) });
+    }
+    lib.animate(kf, { duration: piccolo ? 10000 : 13000, easing: 'linear', fill: 'forwards' });
+  };
+  if (!reduced) setTimeout(volo, 3600);
+  (window as any).__hero = { stato: () => ({ running, nL: lucciole.length, zoom: cam.style.getPropertyValue('--zoom'), foglie: sprites.length, inCampo: foglie.filter((f) => f.y > 0 && f.y < 1).length, p: hero.style.getPropertyValue('--p') }) };
 </script>
