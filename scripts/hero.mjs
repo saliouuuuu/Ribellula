@@ -56,7 +56,7 @@ async function ritaglia(file) {
 
 for (const f of await readdir(OUT)) if (/^hero-.*\.(avif|webp)$/.test(f)) await unlink(OUT + f);
 
-const livelli = { sfondo: false, medio: true, 'primo-piano': true, acqua: true };
+const livelli = { 'primo-piano': true };
 for (const [nome, taglia] of Object.entries(livelli)) {
   let img;
   if (taglia) { const { raw, W, H } = await ritaglia(`${IN}${nome}.png`); img = sharp(raw, { raw: { width: W, height: H, channels: 4 } }); }
