@@ -34,9 +34,9 @@ const corrente = Astro.url.pathname.replace(/\/$/, '') || '/';
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && b.getAttribute('aria-expanded') === 'true') { set(false); b.focus(); } });
     m.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
     var t = document.querySelector('[data-testata]'), tick = false;
-    var lim = 24, solido = null;
-    function misura() { var pin = document.querySelector('[data-pin]'); lim = pin ? Math.max(24, pin.offsetHeight - window.innerHeight) : 24; }
-    function sc() { tick = false; var v = window.scrollY > lim; if (v !== solido) { solido = v; t.classList.toggle('solido', v); } }
+    var lim = 24, limScuro = 1e9, solido = null, scuro = null;
+    function misura() { var pin = document.querySelector('[data-pin]'), buio = document.querySelector('[data-buio]'); lim = pin ? Math.max(24, pin.offsetHeight - window.innerHeight) : 24; limScuro = pin ? pin.offsetHeight - t.offsetHeight : 1e9; if (buio) lim = Math.max(lim, buio.offsetTop + buio.offsetHeight - (buio.offsetHeight * .12) - t.offsetHeight); }
+    function sc() { tick = false; var v = window.scrollY > lim; if (v !== solido) { solido = v; t.classList.toggle('solido', v); } var s = !v && window.scrollY > limScuro; if (s !== scuro) { scuro = s; t.classList.toggle('scuro', s); } }
     addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(sc); } }, { passive: true });
     addEventListener('resize', function () { misura(); sc(); }); addEventListener('load', function () { misura(); sc(); });
     misura(); sc();
@@ -58,6 +58,7 @@ const corrente = Astro.url.pathname.replace(/\/$/, '') || '/';
   /* sulla hero: trasparente, chiaro allo scroll */
   .js body[data-home] .testata { position: fixed; left: 0; right: 0; transition: background .4s var(--ease), border-color .4s var(--ease); }
   .js body[data-home] .testata:not(.solido) { background: transparent; border-bottom-color: transparent; }
+  .js body[data-home] .testata.scuro:not(.solido) { background: #10130d; border-bottom-color: color-mix(in srgb, var(--carta) 10%, transparent); }
   .js body[data-home] .testata:not(.solido) .logo, .js body[data-home] .testata:not(.solido) .menu a:not(.cta) { color: var(--carta); }
   .js body[data-home] .testata:not(.solido) .menu a:not(.cta):hover { color: var(--ambra); }
   .js body[data-home] .testata:not(.solido) .linee, .js body[data-home] .testata:not(.solido) .linee::before { background: var(--carta); }
