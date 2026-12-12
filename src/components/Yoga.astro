@@ -51,17 +51,19 @@ const lune = [
   </svg>
 )}
 {tipo === 'respiro' && (
-  <svg class={cls} viewBox="-100 -100 200 200" fill="none" stroke="currentColor" stroke-width=".6" aria-hidden="true" focusable="false">
-    <circle class="r-guida" r="96" stroke-dasharray="1 4" />
-    <circle class="r-alone" r="70" />
-    <circle class="r-cuore" r="70" fill="currentColor" stroke="none" />
-  </svg>
+  <div class={`respiro-w ${cls ?? ''}`} aria-hidden="true">
+    <svg class="r-guida" viewBox="-100 -100 200 200" fill="none" stroke="currentColor" stroke-width=".6" focusable="false"><circle r="96" stroke-dasharray="1 4" /></svg>
+    <i class="r-alone"></i><i class="r-cuore"></i>
+  </div>
 )}
 <style>
-  .r-guida { transform-origin: 0 0; animation: gira 120s linear infinite; }
-  .r-alone { transform-origin: 0 0; animation: respira 10s ease-in-out infinite; }
-  .r-cuore { transform-origin: 0 0; opacity: .12; animation: respira 10s ease-in-out infinite; }
+  .respiro-w { position: absolute; inset: 0; }
+  .r-guida, .r-alone, .r-cuore { position: absolute; inset: 0; width: 100%; height: 100%; display: block; will-change: transform; }
+  .r-guida { animation: gira 120s linear infinite; overflow: visible; }
+  .r-alone, .r-cuore { inset: 14%; width: auto; height: auto; border-radius: 50%; animation: respira 10s ease-in-out infinite; }
+  .r-alone { border: 1px solid currentColor; }
+  .r-cuore { background: currentColor; opacity: .12; }
   @keyframes gira { to { transform: rotate(360deg); } }
   @keyframes respira { 0% { transform: scale(.5); } 40% { transform: scale(1); } 100% { transform: scale(.5); } }
-  @media (prefers-reduced-motion: reduce) { .r-guida, .r-alone, .r-cuore { animation: none; transform: scale(.8); } }
+  @media (prefers-reduced-motion: reduce) { .r-guida, .r-alone, .r-cuore { animation: none; } .r-alone, .r-cuore { transform: scale(.8); } }
 </style>

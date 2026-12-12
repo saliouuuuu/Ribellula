@@ -4,6 +4,7 @@ import Bottone from '../components/Bottone.astro';
 import Foto from '../components/Foto.astro';
 import Libellula from '../components/Libellula.astro';
 import Yoga from '../components/Yoga.astro';
+import FasiLunari from '../components/FasiLunari.astro';
 import { contatti } from '../config/contatti';
 import esperienze from '../data/esperienze.json';
 import Hero from '../components/Hero.astro';
@@ -73,7 +74,7 @@ const discipline = ['Yoga', 'Movimento', 'Somatica', 'Anatomia', 'Neuroscienze',
       <ul class="discipline rivela" aria-label="Le discipline che unisco">
         {discipline.map((d) => <li>{d}</li>)}
       </ul>
-      <Yoga tipo="lune" class="lune" />
+      <FasiLunari />
     </div>
   </section>
 
@@ -335,7 +336,7 @@ const discipline = ['Yoga', 'Movimento', 'Somatica', 'Anatomia', 'Neuroscienze',
   @media (prefers-reduced-motion: reduce) { .mandala { animation: none; } }
   /* il respiro: 4 secondi per inspirare, 6 per espirare (rallenta il ritmo senza dire cosa fare) */
   .respiro { position: relative; grid-column: 1; grid-row: 2; justify-self: start; width: clamp(6.5rem, 12vw, 8.5rem); aspect-ratio: 1; color: var(--muschio); display: grid; place-items: center; }
-  .respiro-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .respiro-svg { position: absolute; inset: 0; }
   .r-in, .r-out { position: absolute; font: 700 .7rem/1 var(--font-testo); letter-spacing: .2em; text-transform: uppercase; color: var(--bosco); opacity: 0; }
   .r-in { animation: parola-in 10s ease-in-out infinite; } .r-out { animation: parola-out 10s ease-in-out infinite; }
   @keyframes parola-in { 0%, 4% { opacity: 0; } 12%, 32% { opacity: .85; } 40%, 100% { opacity: 0; } }
