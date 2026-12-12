@@ -23,14 +23,14 @@ const VUOTA = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAI
 <div class="pin" data-pin>
   <section class="hero" data-hero aria-labelledby="t-hero">
     <div class="scena" aria-hidden="true">
-      <div class="cam" data-cam>
+      <div class="mondo" data-mondo>
         <picture>
-          <source media="(max-width: 47.99rem)" type="image/avif" srcset="/img/scena/hero-scena-1800.avif" />
-          <source media="(max-width: 47.99rem)" type="image/webp" srcset="/img/scena/hero-scena-1800.webp" />
-          <source type="image/avif" srcset="/img/scena/hero-scena-1600.avif 1600w, /img/scena/hero-scena-2400.avif 2400w" sizes="135vw" />
-          <source type="image/webp" srcset="/img/scena/hero-scena-1600.webp 1600w, /img/scena/hero-scena-2400.webp 2400w" sizes="135vw" />
-          <img src="/img/scena/hero-scena-1600.webp" alt="" width="2400" height="1350" fetchpriority="high" decoding="async" />
+          <source type="image/avif" srcset="/img/scena/hero-mondo-1400.avif 1400w, /img/scena/hero-mondo-2000.avif 2000w, /img/scena/hero-mondo-2751.avif 2751w" sizes="max(100vw, 178svh)" />
+          <source type="image/webp" srcset="/img/scena/hero-mondo-1400.webp 1400w, /img/scena/hero-mondo-2000.webp 2000w, /img/scena/hero-mondo-2751.webp 2751w" sizes="max(100vw, 178svh)" />
+          <img src="/img/scena/hero-mondo-2000.webp" alt="" width="2751" height="5380" fetchpriority="high" decoding="async" />
         </picture>
+      </div>
+      <div class="cam" data-cam>
         <img class="luna" src="/img/hero/hero-luna.webp" alt="" width="320" height="320" decoding="async" loading="lazy" style={`left:${lunaPos.left}%;top:${lunaPos.top}%;width:${lunaPos.width}%`} />
         <div class="raggi lux"><div class="in"><picture>
           <source type="image/avif" srcset={raggi.avif} sizes="100vw" />
@@ -94,6 +94,7 @@ const VUOTA = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAI
         <img src={bokeh1.src} alt="" width="1672" height="941" decoding="async" loading="lazy" />
       </picture></div></div>
       <div class="velo"></div>
+      <div class="suolo"></div>
     </div>
 
     <div class="anello" aria-hidden="true"><svg viewBox="0 0 200 200" fill="none"><circle cx="100" cy="100" r="98" stroke="currentColor" stroke-width=".6" /><path d="M100 0l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="var(--ambra)" /></svg></div>
@@ -120,19 +121,21 @@ const VUOTA = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAI
 
 <style>
   .pin { position: relative; }
-  :global(.js) .pin { height: 190svh; }
-  @media (min-width: 60rem) { :global(.js) .pin { height: 250svh; } }
+  :global(.js) .pin { height: 230svh; }
+  @media (min-width: 60rem) { :global(.js) .pin { height: 260svh; } }
   @media (prefers-reduced-motion: reduce) { :global(.js) .pin { height: auto; } }
-  .hero { position: sticky; top: 0; height: 100svh; min-height: 34rem; display: grid; align-content: end; overflow: clip; isolation: isolate; color: var(--carta); background: #14110a; padding-block: 7rem clamp(2rem, 5vw, 3.5rem); }
+  .hero { --W: max(100vw, 177.78svh); --corsa: calc(var(--W) * 1.0634 - 42svh); --btr: 20%; --bac: 24%; --sr: .64; --ss: .76; position: sticky; top: 0; height: 100svh; min-height: 34rem; display: grid; align-content: end; overflow: clip; isolation: isolate; color: var(--carta); background: #14110a; padding-block: 7rem clamp(2rem, 5vw, 3.5rem); }
   .scena { position: absolute; inset: 0; z-index: -1; overflow: clip; }
 
-  /* la "camera": si avvicina con lo scroll, come se si camminasse dentro il bosco */
-  .cam { position: absolute; inset: 0; transform-origin: 50% 47%; transform: scale(var(--zoom, 1)); will-change: transform; }
-  .cam picture, .cam img { display: block; width: 100%; height: 100%; }
-  .cam img { object-fit: cover; object-position: 50% 58%; }
+  /* il bosco: un'unica immagine verticale; scorrendo la pagina si scende lungo il sentiero (solo traslazione, nessuno zoom).
+     A riposo si vede la scena originale (16:9 "cover"); senza JS la posizione è quella di partenza. */
+  .mondo { position: absolute; left: 50%; top: 0; width: var(--W); aspect-ratio: 2751 / 5380; will-change: transform; }
+  .mondo { transform: translate3d(-50%, calc(-1 * (var(--W) * .8923 - 58svh)), 0); }
+  .mondo picture, .mondo img { display: block; width: 100%; height: 100%; }
+  .cam { position: absolute; inset: 0; }
 
   /* luce che cresce verso l'interno */
-  .luce { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen; opacity: calc(var(--p, 0) * .5); background: radial-gradient(ellipse 42% 50% at 68% 24%, rgb(255 214 140 / .8), transparent 72%); }
+  .luce { position: absolute; inset: 0; pointer-events: none; opacity: 0; background: radial-gradient(ellipse 42% 50% at 68% 24%, rgb(255 214 140 / .45), transparent 72%); }
 
   /* livelli: tronchi (due metà), acqua, fogliame. A riposo compongono la scena; scorrendo si separano */
   .tr, .acqua, .sfila { position: absolute; inset: 0; pointer-events: none; will-change: transform, opacity; }
@@ -144,7 +147,7 @@ const VUOTA = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAI
   .acqua { transform: translate3d(0, 24%, 0); transform-origin: 50% 100%; }
   .sfila { transform-origin: 50% 60%; }
   .sfila img { object-position: 50% 100%; filter: brightness(.94) saturate(.95); }
-  @media (max-width: 47.99rem) { .tr-sx { transform: translate3d(-24%, 0, 0); } .tr-dx { transform: translate3d(24%, 0, 0); } .acqua { transform: translate3d(0, 28%, 0); } }
+  @media (max-width: 47.99rem) { .hero { --btr: 24%; --bac: 28%; --sr: .85; --ss: .9; } .tr-sx { transform: translate3d(-24%, 0, 0); } .tr-dx { transform: translate3d(24%, 0, 0); } .acqua { transform: translate3d(0, 28%, 0); } }
 
   /* entrata: la scena si compone (i tronchi dai lati, l'acqua dal basso, il fogliame si chiude) */
   :global(.js) .hero.attesa .in { opacity: 0; }
@@ -155,14 +158,14 @@ const VUOTA = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAI
   .hero.pronta .sottobosco .in { animation: da-sotto 2s .3s cubic-bezier(.2, .7, .2, 1) both; }
   .hero.pronta .ramo .in { animation: dall-alto 2.2s .35s cubic-bezier(.2, .7, .2, 1) both; }
   .hero.pronta .lux { animation: appare 2.8s .3s ease-out backwards; }
-  .hero.pronta .cam img { animation: schiude 2.4s cubic-bezier(.2, .7, .2, 1) both; }
+  .hero.pronta .mondo img { animation: schiude 1.6s ease-out both; }
   @keyframes da-sx { from { opacity: 0; transform: translate3d(-24%, 0, 0); } to { opacity: 1; transform: none; } }
   @keyframes da-dx { from { opacity: 0; transform: translate3d(24%, 0, 0); } to { opacity: 1; transform: none; } }
-  @keyframes dall-alto { from { opacity: 0; transform: translate3d(14%, -34%, 0) rotate(7deg) scale(1.25); } to { opacity: 1; transform: none; } }
+  @keyframes dall-alto { from { opacity: 0; transform: translate3d(14%, -34%, 0) rotate(7deg); } to { opacity: 1; transform: none; } }
   @keyframes appare { from { opacity: 0; } }
   @keyframes da-sotto { from { opacity: 0; transform: translate3d(0, 30%, 0); } to { opacity: 1; transform: none; } }
-  @keyframes si-chiude { from { opacity: 0; transform: scale(1.35); } to { opacity: 1; transform: none; } }
-  @keyframes schiude { from { transform: scale(1.1); filter: brightness(.6); } to { transform: none; filter: none; } }
+  @keyframes si-chiude { from { opacity: 0; transform: translate3d(0, 12%, 0); } to { opacity: 1; transform: none; } }
+  @keyframes schiude { from { opacity: 0; } to { opacity: 1; } }
   .contenuto > * { animation: sale 1.4s .5s cubic-bezier(.2, .7, .2, 1) backwards; }
   @keyframes sale { from { transform: translate3d(0, 1.5rem, 0); } }
 
@@ -170,27 +173,26 @@ const VUOTA = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAI
   .lux { position: absolute; inset: 0; pointer-events: none; }
   .luna { min-width: 3rem; }
   .lux picture, .lux img, .ramo picture, .ramo img, .sottobosco picture, .sottobosco img, .ragnatela img { display: block; width: 100%; height: 100%; object-fit: cover; }
-  .luna { position: absolute; height: auto; pointer-events: none; opacity: calc(.92 - var(--p, 0) * 1.7); transform: translate3d(0, calc(var(--p, 0) * -30%), 0); }
-  .hero.pronta .luna { animation: appare 4s .6s ease-out backwards; }
-  .raggi { opacity: calc(.5 + var(--p, 0) * .2); }
+  .luna { position: absolute; height: auto; pointer-events: none; opacity: .92; }
+  .raggi { opacity: .55; }
   .raggi .in { animation: respiro 13s ease-in-out infinite alternate; transform-origin: 100% 0; }
   @keyframes respiro { from { opacity: .6; transform: scale(1) rotate(-.6deg); } to { opacity: 1; transform: scale(1.07) rotate(.8deg); } }
-  .nebbia { inset: 28% 0 0; opacity: calc(.42 + var(--p, 0) * .4); overflow: hidden; }
+  .nebbia { inset: 28% 0 0; opacity: .5; overflow: hidden; }
   .nebbia .in { position: absolute; left: -12%; right: -12%; top: 0; bottom: 0; }
   .nebbia img { object-position: 50% 100%; }
   .nebbia .a { animation: deriva-a 70s linear infinite alternate; }
   @keyframes deriva-a { from { transform: translate3d(-5%, 0, 0); } to { transform: translate3d(5%, 0, 0); } }
-  .ragnatela { inset: 11% auto auto 2.5%; width: 33vw; height: auto; aspect-ratio: 16 / 9; opacity: calc(.5 - var(--p, 0) * .9); transform: rotate(-7deg); }
+  .ragnatela { inset: 11% auto auto 2.5%; width: 33vw; height: auto; aspect-ratio: 16 / 9; opacity: .5; transform: rotate(-7deg); }
   .ragnatela .in { animation: luccica 6s ease-in-out infinite alternate; }
   @keyframes luccica { from { opacity: .55; } to { opacity: 1; } }
-  .bokeh { opacity: calc(.34 + var(--p, 0) * .1); transform: scale(calc(1 + var(--p, 0) * .5)); transform-origin: 80% 0; }
+  .bokeh { opacity: .36; }
   .bokeh .in { animation: scintilla 9s ease-in-out infinite alternate; }
   @keyframes scintilla { from { opacity: .45; transform: translate3d(-1%, 1%, 0); } to { opacity: 1; transform: translate3d(1.2%, -1%, 0); } }
 
   /* livelli con ritaglio: ramo in alto, sottobosco in basso */
   .ramo, .sottobosco { position: absolute; inset: 0; pointer-events: none; will-change: transform, opacity; }
-  .ramo { transform-origin: 100% 0; }
-  .sottobosco { transform-origin: 50% 100%; }
+  .ramo { transform-origin: 100% 0; transform: scale(var(--sr)); }
+  .sottobosco { transform-origin: 50% 100%; transform: scale(var(--ss)); }
   .sottobosco img { object-position: 50% 100%; filter: brightness(.92) saturate(1.02); }
   .ramo img { object-position: 100% 0; filter: brightness(.96); }
   /* telefono: il riquadro sporge oltre lo schermo, così il ritaglio non cade a metà scena */
@@ -205,9 +207,10 @@ const VUOTA = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAI
   .libellula { position: absolute; z-index: 1; left: 0; top: 0; width: clamp(5.5rem, 9vw, 9.5rem); height: auto; opacity: 0; pointer-events: none; will-change: transform, opacity; filter: drop-shadow(0 0 10px rgb(255 200 110 / .35)); }
   @media (max-width: 47.99rem) { .libellula { width: 4.6rem; } .ragnatela { display: none; } }
 
-  .velo { position: absolute; inset: 0; opacity: calc(1 - var(--p, 0) * .7); background: linear-gradient(to bottom, rgb(10 12 8 / .6), transparent 22%), linear-gradient(90deg, rgb(10 12 8 / .66), rgb(10 12 8 / .34) 52%, transparent 85%), linear-gradient(to top, rgb(10 12 8 / .78), rgb(10 12 8 / .25) 48%, transparent 70%); }
+  .suolo { position: absolute; inset: auto 0 0; height: 38%; pointer-events: none; opacity: 0; background: linear-gradient(to top, #10130d, rgb(16 19 13 / .6) 40%, transparent); }
+  .velo { position: absolute; inset: 0; background: linear-gradient(to bottom, rgb(10 12 8 / .6), transparent 22%), linear-gradient(90deg, rgb(10 12 8 / .66), rgb(10 12 8 / .34) 52%, transparent 85%), linear-gradient(to top, rgb(10 12 8 / .78), rgb(10 12 8 / .25) 48%, transparent 70%); }
 
-  .contenuto { position: relative; opacity: var(--testo-o, 1); transform: translate3d(0, var(--testo-y, 0px), 0); }
+  .contenuto { position: relative; }
   .claim { margin: 0 0 1rem; font: italic 400 clamp(1.15rem, 1rem + .8vw, 1.7rem)/1.3 var(--font-titoli); font-variation-settings: 'SOFT' 100; color: color-mix(in srgb, var(--carta) 90%, transparent); max-width: 30ch; }
   .parola { margin: 0; font-family: var(--font-titoli); font-weight: 300; font-variation-settings: 'SOFT' 100, 'WONK' 0, 'opsz' 144; font-size: clamp(4.4rem, 1rem + 15.5vw, 17.5rem); line-height: .82; letter-spacing: -.035em; color: var(--carta); margin-left: -.04em; text-shadow: 0 .02em .3em rgb(0 0 0 / .18); }
   .base { display: grid; gap: 1.5rem 3rem; margin-top: clamp(1.5rem, 3vw, 2.5rem); padding-top: clamp(1.25rem, 2vw, 1.75rem); border-top: 1px solid color-mix(in srgb, var(--carta) 26%, transparent); align-items: center; }
@@ -225,17 +228,75 @@ const VUOTA = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAI
   @media (max-width: 47.99rem) { .meta { display: none; } }
 
   /* anello sottile come quello del logo, attorno alla luce */
-  .anello { position: absolute; z-index: 0; top: 13%; left: 58%; width: min(34vw, 62vh); aspect-ratio: 1; color: color-mix(in srgb, var(--carta) 34%, transparent); pointer-events: none; opacity: calc(var(--testo-o, 1) * .9); transform: translate3d(0, calc(var(--testo-y, 0px) * -.4), 0); }
+  .anello { position: absolute; z-index: 0; top: 13%; left: 58%; width: min(34vw, 62vh); aspect-ratio: 1; color: color-mix(in srgb, var(--carta) 34%, transparent); pointer-events: none; opacity: .9; }
   .anello svg { width: 100%; height: 100%; overflow: visible; animation: gira 90s linear infinite; }
   @keyframes gira { to { transform: rotate(360deg); } }
   @media (max-width: 47.99rem) { .anello { top: 10%; left: 38%; width: 70vw; } }
   @media (prefers-reduced-motion: reduce) { .anello svg { animation: none; } }
-  .cue { position: absolute; right: var(--gutter); bottom: auto; top: 50%; translate: 0 -50%; writing-mode: vertical-rl; margin: 0; display: grid; justify-items: center; gap: .4rem; font: 700 .72rem/1 var(--font-testo); letter-spacing: .2em; text-transform: uppercase; opacity: var(--cue-o, 1); pointer-events: none; }
+  .cue { position: absolute; right: var(--gutter); bottom: auto; top: 50%; translate: 0 -50%; writing-mode: vertical-rl; margin: 0; display: grid; justify-items: center; gap: .4rem; font: 700 .72rem/1 var(--font-testo); letter-spacing: .2em; text-transform: uppercase; pointer-events: none; }
   .cue i { width: 1px; height: 3rem; background: linear-gradient(var(--ambra), transparent); animation: cue 2.2s ease-in-out infinite; transform-origin: top; }
   @keyframes cue { 0%, 100% { transform: scaleY(.3); opacity: .5; } 50% { transform: scaleY(1); opacity: 1; } }
   @media (max-width: 47.99rem) { .cue { display: none; } }
-  @media (prefers-reduced-motion: reduce) { .cue { display: none; } .cue i { animation: none; } .lucciole, .libellula { display: none; } .in, .cam img, .contenuto > * { animation: none !important; } }
+  @media (prefers-reduced-motion: reduce) { .cue { display: none; } .cue i { animation: none; } .lucciole, .libellula { display: none; } .in, .mondo img, .contenuto > * { animation: none !important; } }
   .hero.fuori .scena *, .hero.fuori .cue i { animation-play-state: paused; }
+
+
+  /* ---------- scroll: animazioni legate allo scorrimento, eseguite dal compositor (60 fps anche con il thread principale occupato).
+     Ogni animazione copre tutta la corsa del pin (0% = inizio, 100% = fine); dove il browser non le supporta,
+     lo script imposta --p e l'animazione in pausa viene "spostata" con un ritardo negativo. ---------- */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js) .mondo { animation-name: s-mondo; }
+    :global(.js) .cam { animation-name: s-cam; }
+    :global(.js) .luna { animation-name: s-luna; }
+    :global(.js) .tr-sx { animation-name: s-tr-sx; }
+    :global(.js) .tr-dx { animation-name: s-tr-dx; }
+    :global(.js) .acqua { animation-name: s-acqua; }
+    :global(.js) .sottobosco { animation-name: s-sotto; }
+    :global(.js) .sfila { animation-name: s-sfila; }
+    :global(.js) .ramo { animation-name: s-ramo; }
+    :global(.js) .ragnatela picture { animation-name: s-via-lenta; }
+    :global(.js) .luce { animation-name: s-luce; }
+    :global(.js) .velo { animation-name: s-velo; }
+    :global(.js) .suolo { animation-name: s-suolo; }
+    :global(.js) .contenuto { animation-name: s-testo; }
+    :global(.js) .anello { animation-name: s-anello; }
+    :global(.js) .cue { animation-name: s-cue; }
+    :global(.js) :is(.mondo, .cam, .luna, .tr-sx, .tr-dx, .acqua, .sottobosco, .sfila, .ramo, .ragnatela picture, .luce, .velo, .suolo, .contenuto, .anello, .cue) {
+      animation-duration: 1s; animation-timing-function: linear; animation-fill-mode: both;
+    }
+    @supports (animation-timeline: view()) {
+      :global(.js) .pin { view-timeline: --bosco block; view-timeline-inset: 0px; }
+      :global(.js) :is(.mondo, .cam, .luna, .tr-sx, .tr-dx, .acqua, .sottobosco, .sfila, .ramo, .ragnatela picture, .luce, .velo, .suolo, .contenuto, .anello, .cue) {
+        animation-duration: auto; animation-timeline: --bosco; animation-range: contain 0% contain 100%;
+      }
+    }
+    @supports not (animation-timeline: view()) {
+      :global(.js) :is(.mondo, .cam, .luna, .tr-sx, .tr-dx, .acqua, .sottobosco, .sfila, .ramo, .ragnatela picture, .luce, .velo, .suolo, .contenuto, .anello, .cue) {
+        animation-play-state: paused; animation-delay: calc(var(--p, 0) * -1s);
+      }
+    }
+  }
+  /* il bosco scende dalla scena iniziale fino al fondo dell'immagine */
+  @keyframes s-mondo {
+    from { transform: translate3d(-50%, calc(-1 * (var(--W) * .8923 - 58svh)), 0); }
+    to { transform: translate3d(-50%, calc(-1 * (var(--W) * 1.9557 - 100svh)), 0); }
+  }
+  @keyframes s-cam { to { transform: translate3d(0, calc(var(--corsa) * -.95), 0); } }
+  @keyframes s-luna { 0% { opacity: .92; transform: none; } 54% { opacity: 0; } 100% { opacity: 0; transform: translate3d(0, -30%, 0); } }
+  /* livelli vicini: salgono più in fretta dello sfondo e si dissolvono prima di mostrare il bordo */
+  @keyframes s-tr-sx { 0%, 2% { opacity: 1; transform: translate3d(calc(-1 * var(--btr)), 0, 0); } 20%, 100% { opacity: 0; transform: translate3d(calc(-1 * var(--btr) - 1.6%), calc(var(--corsa) * -.22), 0); } }
+  @keyframes s-tr-dx { 0%, 2% { opacity: 1; transform: translate3d(var(--btr), 0, 0); } 20%, 100% { opacity: 0; transform: translate3d(calc(var(--btr) + 1.6%), calc(var(--corsa) * -.22), 0); } }
+  @keyframes s-acqua { 0% { opacity: 1; transform: translate3d(0, var(--bac), 0); } 16%, 100% { opacity: 0; transform: translate3d(0, calc(var(--bac) + var(--corsa) * -.19), 0); } }
+  @keyframes s-sotto { 0% { opacity: 1; transform: scale(var(--ss)); } 16%, 100% { opacity: 0; transform: translate3d(0, calc(var(--corsa) * -.21), 0) scale(var(--ss)); } }
+  @keyframes s-sfila { 0% { opacity: 1; transform: none; } 18%, 100% { opacity: 0; transform: translate3d(0, calc(var(--corsa) * -.26), 0); } }
+  @keyframes s-ramo { 0% { opacity: .92; transform: scale(var(--sr)); } 18%, 100% { opacity: 0; transform: translate3d(0, calc(var(--corsa) * -.29), 0) scale(var(--sr)); } }
+  @keyframes s-via-lenta { 0% { opacity: 1; } 55%, 100% { opacity: 0; } }
+  @keyframes s-luce { to { opacity: .5; } }
+  @keyframes s-velo { to { opacity: .3; } }
+  @keyframes s-suolo { 0%, 82% { opacity: 0; } 100% { opacity: 1; } }
+  @keyframes s-testo { 0% { opacity: 1; transform: none; } 22% { opacity: 0; transform: translate3d(0, -15px, 0); } 100% { opacity: 0; transform: translate3d(0, -70px, 0); } }
+  @keyframes s-anello { 0% { opacity: .9; transform: none; } 22% { opacity: 0; transform: translate3d(0, 6px, 0); } 100% { opacity: 0; transform: translate3d(0, 28px, 0); } }
+  @keyframes s-cue { 0% { opacity: 1; } 8%, 100% { opacity: 0; } }
 
   .lucciole { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 
@@ -247,19 +308,17 @@ const VUOTA = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAI
   const root = document.documentElement;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- ingresso nel bosco con lo scroll ---------- */
-  const cam = hero.querySelector<HTMLElement>('[data-cam]')!;
-  const sfila = hero.querySelector<HTMLElement>('[data-sfila]')!;
-  const trSx = hero.querySelector<HTMLElement>('[data-tronco="sx"]')!, trDx = hero.querySelector<HTMLElement>('[data-tronco="dx"]')!;
-  const acqua = hero.querySelector<HTMLElement>('[data-acqua]')!;
-  const ramoEl = hero.querySelector<HTMLElement>('[data-ramo]')!, sotto = hero.querySelector<HTMLElement>('[data-sottobosco]')!;
-  const telefono = matchMedia('(max-width: 47.99rem)').matches;
-  const base = telefono ? 24 : 20, baseAcqua = telefono ? 28 : 24;
+  /* ---------- scroll: lo fa il CSS (animation-timeline). Qui solo l'avanzamento p, senza letture di layout per frame ---------- */
   const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-  const liscia = (a: number, b: number, v: number) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
-  const grande = matchMedia('(min-width: 60rem)').matches;
-  const zoomMax = grande ? 0.3 : 0.3;
-  let tick = false;
+  const scrollGuidato = CSS.supports('animation-timeline: view()');
+  let corsaPin = 1, p = 0, tick = false;
+  const misura = () => { corsaPin = Math.max(1, pin.offsetHeight - innerHeight); };
+  const leggi = () => { tick = false; p = clamp(scrollY / corsaPin); if (!scrollGuidato) hero.style.setProperty('--p', p.toFixed(4)); };
+  if (!reduced) {
+    misura(); leggi();
+    addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(leggi); } }, { passive: true });
+    addEventListener('resize', () => { misura(); leggi(); });
+  }
   /* ---------- entrata: parte quando i livelli sono decodificati (al massimo dopo 1,5 s) ---------- */
   if (!reduced) {
     hero.classList.add('attesa');
@@ -267,39 +326,13 @@ const VUOTA = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAI
     Promise.race([Promise.all(livelli.map((i) => i.decode().catch(() => {}))), new Promise((ok) => setTimeout(ok, 1500))])
       .then(() => requestAnimationFrame(() => { hero.classList.remove('attesa'); hero.classList.add('pronta'); }));
   }
-  const applica = () => {
-    tick = false;
-    const tot = pin.offsetHeight - innerHeight;
-    const p = tot > 0 ? clamp(-pin.getBoundingClientRect().top / tot) : 0;
-    const e = p * (2 - p) * .35 + p * .65;          // quasi lineare, con un attacco morbido
-    hero.style.setProperty('--p', p.toFixed(3));
-    cam.style.setProperty('--zoom', (1 + zoomMax * e).toFixed(4));
-    // i tronchi si aprono come una porta, l'acqua scende sotto di noi, il fogliame ci passa accanto
-    const sTr = 1 + .45 * e, oTr = (1 - liscia(.7, 1, p)).toFixed(3);
-    trSx.style.transform = `translate3d(${(-base - 34 * e).toFixed(2)}%, 0, 0) scale(${sTr.toFixed(3)})`; trSx.style.opacity = oTr;
-    trDx.style.transform = `translate3d(${(base + 34 * e).toFixed(2)}%, 0, 0) scale(${sTr.toFixed(3)})`; trDx.style.opacity = oTr;
-    acqua.style.transform = `translate3d(0, ${(baseAcqua + 38 * e).toFixed(2)}%, 0) scale(${(1 + .5 * e).toFixed(3)})`;
-    acqua.style.opacity = (1 - liscia(.5, .9, p)).toFixed(3);
-    hero.style.setProperty('--e', e.toFixed(3));
-    ramoEl.style.transform = `translate3d(0, ${(-30 * e).toFixed(2)}%, 0) scale(${((telefono ? .85 : .64) + 1.15 * e).toFixed(3)})`;
-    ramoEl.style.opacity = (.92 * (1 - liscia(.3, .8, p))).toFixed(3);
-    sotto.style.transform = `translate3d(0, ${(30 * e).toFixed(2)}%, 0) scale(${((telefono ? .9 : .76) + .5 * e).toFixed(3)})`;
-    sotto.style.opacity = (1 - liscia(.4, .9, p)).toFixed(3);
-    sfila.style.transform = `scale(${(1 + 1.7 * e).toFixed(3)})`;
-    sfila.style.opacity = (1 - liscia(.3, .75, p)).toFixed(3);
-    hero.style.setProperty('--testo-o', (1 - liscia(0, .3, p)).toFixed(3));
-    hero.style.setProperty('--testo-y', `${(-p * 70).toFixed(1)}px`);
-    hero.style.setProperty('--cue-o', (1 - liscia(0, .08, p)).toFixed(3));
-  };
-  const richiedi = () => { if (!tick) { tick = true; requestAnimationFrame(applica); } };
-  if (!reduced) { addEventListener('scroll', richiedi, { passive: true }); addEventListener('resize', richiedi); applica(); }
 
   /* ---------- lucciole e polvere: un solo canvas, si ferma fuori schermo e a scheda nascosta ---------- */
   const canvas = hero.querySelector<HTMLCanvasElement>('[data-lucciole]')!;
   const ctx = canvas.getContext('2d');
   const piccolo = matchMedia('(max-width: 47.99rem)').matches;
   let w = 0, h = 0;
-  const resize = () => { const r = hero.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); w = r.width; h = r.height; canvas.width = Math.round(w * d); canvas.height = Math.round(h * d); ctx?.setTransform(d, 0, 0, d, 0, 0); };
+  const resize = () => { const r = hero.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, piccolo ? 1 : 1.5); w = r.width; h = r.height; canvas.width = Math.round(w * d); canvas.height = Math.round(h * d); ctx?.setTransform(d, 0, 0, d, 0, 0); };
   new ResizeObserver(resize).observe(hero); resize();
   const sprite = document.createElement('canvas'); sprite.width = sprite.height = 64;
   const sc = sprite.getContext('2d')!, gr = sc.createRadialGradient(32, 32, 0, 32, 32, 32);
@@ -327,7 +360,7 @@ const VUOTA = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAI
         if (f.y > 1.08) { f.y = rnd(-.2, -.05); f.x = rnd(.3, 1.05); }
         const im = sprites[f.i]; if (!im || !im.complete || !im.naturalWidth) continue;
         const asp = im.naturalHeight / im.naturalWidth, flip = .35 + .65 * Math.abs(Math.cos(t * f.fl + f.ph)), fade = Math.min(1, (f.y + .05) * 8) * Math.min(1, (1.08 - f.y) * 10);
-        ctx.save(); ctx.translate(f.x * w, f.y * h); ctx.rotate(f.rot); ctx.scale(flip, 1); ctx.globalAlpha = f.op * Math.max(0, fade) * (1 - Math.min(1, (parseFloat(hero.style.getPropertyValue('--p')) || 0) * 1.5));
+        ctx.save(); ctx.translate(f.x * w, f.y * h); ctx.rotate(f.rot); ctx.scale(flip, 1); ctx.globalAlpha = f.op * Math.max(0, fade) * (1 - Math.min(1, p * 1.5));
         ctx.drawImage(im, -f.s / 2, -f.s * asp / 2, f.s, f.s * asp); ctx.restore();
       }
       ctx.globalAlpha = 1;
@@ -355,5 +388,5 @@ const VUOTA = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAI
     lib.animate(kf, { duration: piccolo ? 10000 : 13000, easing: 'linear', fill: 'forwards' });
   };
   if (!reduced) setTimeout(volo, 3600);
-  (window as any).__hero = { stato: () => ({ running, nL: lucciole.length, zoom: cam.style.getPropertyValue('--zoom'), foglie: sprites.length, inCampo: foglie.filter((f) => f.y > 0 && f.y < 1).length, p: hero.style.getPropertyValue('--p') }) };
+  (window as any).__hero = { stato: () => ({ running, nL: lucciole.length, y: getComputedStyle(hero.querySelector('[data-mondo]')!).transform, guidato: scrollGuidato, foglie: sprites.length, inCampo: foglie.filter((f) => f.y > 0 && f.y < 1).length, p }) };
 </script>

@@ -11,21 +11,45 @@ const discipline = ['Yoga', 'Movimento', 'Somatica', 'Anatomia', 'Neuroscienze',
 ---
 <Base titolo="Ribellula" descrizione="Yoga, movimento e somatica con Chiara Cortese. Ad Alba e online." heroHeader>
   <Fragment slot="head">
-    <link rel="preload" as="image" type="image/avif" media="(max-width: 47.99rem)" href="/img/scena/hero-scena-1800.avif" fetchpriority="high" />
-    <link rel="preload" as="image" type="image/avif" media="(min-width: 48rem)" imagesrcset="/img/scena/hero-scena-1600.avif 1600w, /img/scena/hero-scena-2400.avif 2400w" imagesizes="135vw" fetchpriority="high" />
+    <link rel="preload" as="image" type="image/avif" media="(max-width: 47.99rem)" imagesrcset="/img/scena/hero-mondo-1400.avif 1400w, /img/scena/hero-mondo-2000.avif 2000w, /img/scena/hero-mondo-2751.avif 2751w" imagesizes="max(100vw, 178svh)" fetchpriority="high" />
+    <link rel="preload" as="image" type="image/avif" media="(min-width: 48rem)" imagesrcset="/img/scena/hero-mondo-1400.avif 1400w, /img/scena/hero-mondo-2000.avif 2000w, /img/scena/hero-mondo-2751.avif 2751w" imagesizes="max(100vw, 178svh)" fetchpriority="high" />
   </Fragment>
   <Hero />
 
-  <!-- 01 · FILOSOFIA -->
-  <section class="sezione filosofia" aria-labelledby="t-filo">
-    <div class="wrap">
-      <p class="etichetta rivela"><span class="num">01</span>Il mio approccio</p>
-      <div class="spirale svela"><Foto ruolo="dettaglio-felce" sizes="(min-width: 60rem) 26vw, 60vw" /></div>
-      <h2 id="t-filo" class="manifesto rivela">Ci sono limiti che appartengono al corpo. E limiti che iniziano <em>molto prima.</em></h2>
-      <div class="filo-testo">
-        <p class="rivela">Davanti a qualcosa di difficile, il cervello non aspetta di scoprire cosa succederà. Predice. Anticipa. Costruisce possibilità.</p>
-        <p class="domanda rivela">Ma quel “no” è davvero un limite?</p>
+  <!-- 01 · FILOSOFIA: si scende dal sentiero nel buio, la parola esce dal muschio -->
+  <section class="soglia" aria-labelledby="t-filo" data-buio>
+    <div class="parola" aria-hidden="true">
+      <span class="parola-testo">limite</span>
+      <div class="lente"></div>
+      <picture class="parola-muschio">
+        <source type="image/avif" srcset="/img/hero/hero-sottobosco-800.avif 800w, /img/hero/hero-sottobosco-1600.avif 1600w" sizes="100vw" />
+        <img src="/img/hero/hero-sottobosco-1600.webp" srcset="/img/hero/hero-sottobosco-800.webp 800w, /img/hero/hero-sottobosco-1600.webp 1600w" sizes="100vw" alt="" width="1672" height="941" loading="lazy" decoding="async" />
+      </picture>
+      <div class="cadono">
+        {[3, 6, 1, 8, 5].map((n, i) => <img class={`f f${i + 1}`} src={`/img/hero/hero-foglia-${n}.webp`} alt="" loading="lazy" decoding="async" />)}
       </div>
+    </div>
+
+    <div class="wrap soglia-testo">
+      <h2 id="t-filo" class="manifesto rivela">
+        <span class="m-sans">Ci sono limiti che appartengono al corpo.</span>
+        <span class="m-serif">E limiti che iniziano <em>molto prima.</em></span>
+      </h2>
+      <div class="soglia-griglia">
+        <figure class="felce">
+          <Foto ruolo="dettaglio-felce" class="svela" sizes="(min-width: 60rem) 24rem, 70vw" />
+          <svg class="felce-anello" viewBox="0 0 200 200" fill="none" aria-hidden="true"><circle cx="100" cy="100" r="99" stroke="currentColor" stroke-width=".5" /><path d="M100 0l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="var(--ambra)" /></svg>
+        </figure>
+        <p class="filo-p rivela">Davanti a qualcosa di difficile, il cervello non aspetta di scoprire cosa succederà. <span>Predice. Anticipa. Costruisce possibilità.</span></p>
+      </div>
+    </div>
+
+    <div class="radura">
+      <div class="radura-luce" aria-hidden="true"><picture>
+        <source type="image/avif" srcset="/img/hero/hero-raggi-800.avif 800w, /img/hero/hero-raggi-1600.avif 1600w" sizes="100vw" />
+        <img src="/img/hero/hero-raggi-1600.webp" alt="" width="1672" height="941" loading="lazy" decoding="async" />
+      </picture></div>
+      <p class="domanda rivela">Ma quel “no” <br />è davvero un <em>limite?</em></p>
       <ul class="discipline rivela" aria-label="Le discipline che unisco">
         {discipline.map((d) => <li>{d}</li>)}
       </ul>
@@ -161,16 +185,71 @@ const discipline = ['Yoga', 'Movimento', 'Somatica', 'Anatomia', 'Neuroscienze',
   .scuro-link:hover { color: var(--terra); }
 
   /* 01 filosofia */
-  .filosofia .wrap { position: relative; }
-  .spirale { width: min(60vw, 18rem); margin: 0 0 2rem auto; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 1px color-mix(in srgb, var(--bosco) 18%, transparent), 0 0 0 14px var(--carta), 0 0 0 15px color-mix(in srgb, var(--ocra) 45%, transparent); }
-  @media (min-width: 60rem) { .spirale { position: absolute; right: 0; top: 0; width: 25%; max-width: 24rem; margin: 0; } }
-  .manifesto { font-size: clamp(2.3rem, 1rem + 4.6vw, 5.6rem); line-height: 1.02; max-width: 17ch; margin: 1.5rem 0 0; letter-spacing: -.02em; }
-  .filo-testo { margin: clamp(2rem, 5vw, 4rem) 0 0 auto; max-width: 34rem; }
-  @media (min-width: 60rem) { .filo-testo { margin-right: 6%; } }
-  .filo-testo p { font-size: 1.15rem; }
-  .domanda { font: italic 400 clamp(1.4rem, 1.1rem + 1vw, 2rem)/1.3 var(--font-titoli); font-variation-settings: 'SOFT' 100; color: var(--bosco); }
-  .discipline { list-style: none; padding: 1.75rem 0 0; margin: clamp(3.5rem, 7vw, 6rem) 0 0; border-top: 1px solid color-mix(in srgb, var(--bosco) 22%, transparent); display: flex; flex-wrap: wrap; gap: .4rem 0; font: 400 clamp(1.4rem, 1rem + 1.6vw, 2.6rem)/1.2 var(--font-titoli); font-variation-settings: 'SOFT' 100; color: var(--muschio); }
-  .discipline li:not(:last-child)::after { content: '✦'; font-size: .38em; color: var(--ocra); margin: 0 .9em; vertical-align: .55em; }
+  /* 01 soglia: continua il buio del fondo della hero */
+  .soglia { --buio: #10130d; position: relative; background: var(--buio); color: var(--carta); overflow: clip; padding-bottom: clamp(9rem, 20vw, 17rem); }
+  .soglia::after { content: ''; position: absolute; inset: auto 0 0; height: clamp(8rem, 18vw, 16rem); background: linear-gradient(to bottom, transparent, rgb(90 62 43 / .35) 35%, rgb(192 138 46 / .28) 60%, color-mix(in srgb, var(--beige) 80%, transparent) 85%, var(--beige)); pointer-events: none; }
+
+  /* la parola gigante dietro il muschio */
+  .parola { position: relative; height: clamp(15rem, 50vw, 40rem); display: grid; place-items: end center; isolation: isolate; }
+  .parola-testo { position: relative; z-index: 0; font: 300 clamp(7.5rem, 34vw, 34rem)/.78 var(--font-titoli); font-variation-settings: 'SOFT' 100, 'WONK' 1, 'opsz' 144; letter-spacing: -.045em; color: var(--carta); margin-bottom: clamp(.5rem, 3vw, 3rem); will-change: transform; }
+  .parola-muschio { position: absolute; z-index: 1; left: 0; right: 0; bottom: calc(-1 * clamp(3rem, 15vw, 15rem)); display: block; pointer-events: none; -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 92%); mask-image: linear-gradient(to bottom, #000 62%, transparent 92%); }
+  .parola-muschio img { display: block; width: 100%; height: auto; }
+  @media (max-width: 47.99rem) { .parola-muschio { left: -30%; right: -30%; bottom: -5rem; } }
+  /* lente: un cerchio sottile che sfoca appena le lettere dietro (solo schermi grandi) */
+  .lente { display: none; }
+  @media (min-width: 60rem) {
+    .lente { display: block; position: absolute; z-index: 0; left: 55%; top: 22%; width: clamp(14rem, 21vw, 21rem); aspect-ratio: 1; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--carta) 38%, transparent); background: radial-gradient(circle at 30% 25%, rgb(255 255 255 / .09), transparent 55%), radial-gradient(circle at 70% 80%, rgb(217 164 65 / .06), transparent 50%); box-shadow: inset 0 0 2.5rem rgb(255 255 255 / .04); }
+  }
+  /* foglie che cadono sopra il muschio: solo transform, sul compositor */
+  .cadono { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
+  .cadono .f { position: absolute; top: -10%; width: clamp(1.4rem, 2.6vw, 2.4rem); height: auto; opacity: 0; animation: cade 14s linear infinite; }
+  .f1 { left: 14%; animation-delay: -2s !important; }
+  .f2 { left: 37%; animation-duration: 17s !important; animation-delay: -9s !important; }
+  .f3 { left: 61%; animation-duration: 12s !important; animation-delay: -5s !important; }
+  .f4 { left: 79%; animation-duration: 19s !important; animation-delay: -13s !important; }
+  .f5 { left: 91%; animation-duration: 15s !important; animation-delay: -7s !important; }
+  @keyframes cade {
+    0% { opacity: 0; transform: translate3d(0, 0, 0) rotate(0deg); }
+    8% { opacity: .95; }
+    50% { transform: translate3d(-3vw, 45vh, 0) rotate(160deg); }
+    85% { opacity: .9; }
+    100% { opacity: 0; transform: translate3d(2vw, 92vh, 0) rotate(320deg); }
+  }
+  @media (max-width: 47.99rem) { .f4, .f5 { display: none; } }
+
+  /* scorrendo, la parola sale da dietro il muschio */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      :global(.js) .parola-testo { animation: emerge linear both; animation-timeline: view(); animation-range: entry 10% cover 55%; }
+      @keyframes emerge { from { transform: translate3d(0, 38%, 0); } to { transform: none; } }
+    }
+  }
+  @media (prefers-reduced-motion: reduce) { .cadono { display: none; } }
+
+  .soglia-testo { position: relative; z-index: 2; margin-top: clamp(1rem, 4vw, 3rem); }
+  .manifesto { margin: 0; max-width: 22ch; display: grid; gap: .35em; }
+  .m-sans { font: 500 clamp(1.7rem, 1.1rem + 2.6vw, 3.6rem)/1.05 var(--font-testo); letter-spacing: -.02em; color: var(--carta); }
+  .m-serif { font: italic 300 clamp(2.2rem, 1.2rem + 4.2vw, 5.4rem)/1 var(--font-titoli); font-variation-settings: 'SOFT' 100, 'WONK' 1; letter-spacing: -.03em; color: color-mix(in srgb, var(--carta) 82%, var(--ambra)); }
+  .m-serif em { color: var(--ambra); }
+
+  .soglia-griglia { display: grid; gap: clamp(2.5rem, 6vw, 5rem); margin-top: clamp(3rem, 7vw, 6rem); align-items: center; }
+  @media (min-width: 60rem) { .soglia-griglia { grid-template-columns: minmax(0, 22rem) minmax(0, 36rem); justify-content: center; column-gap: clamp(4rem, 9vw, 10rem); } }
+  .felce { position: relative; margin: 0; width: min(70vw, 24rem); }
+  .felce :global(.foto) { border-radius: 50%; overflow: hidden; }
+  .felce-anello { position: absolute; inset: -9%; width: 118%; height: 118%; color: color-mix(in srgb, var(--carta) 40%, transparent); pointer-events: none; animation: gira-lento 120s linear infinite; }
+  @keyframes gira-lento { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .felce-anello { animation: none; } }
+  .filo-p { margin: 0; font-size: clamp(1.15rem, 1rem + .6vw, 1.6rem); line-height: 1.6; color: color-mix(in srgb, var(--carta) 84%, transparent); max-width: 34rem; }
+  .filo-p span { display: block; margin-top: 1rem; font: italic 400 1.2em/1.35 var(--font-titoli); font-variation-settings: 'SOFT' 100; color: var(--carta); }
+
+  /* la radura: una sola frase, nella luce */
+  .radura { position: relative; margin-top: clamp(5rem, 12vw, 10rem); padding: clamp(6rem, 16vw, 13rem) var(--gutter) 0; text-align: center; }
+  .radura-luce { position: absolute; inset: 0 0 auto; height: 100%; pointer-events: none; opacity: .8; -webkit-mask-image: linear-gradient(to bottom, #000 35%, transparent 85%), linear-gradient(90deg, transparent, #000 25%, #000 75%, transparent); mask-image: linear-gradient(to bottom, #000 35%, transparent 85%), linear-gradient(90deg, transparent, #000 25%, #000 75%, transparent); -webkit-mask-composite: source-in; mask-composite: intersect; }
+  .radura-luce img { width: 100%; height: 100%; object-fit: cover; object-position: 75% 0; }
+  .domanda { position: relative; margin: 0 auto; max-width: 18ch; font: 300 clamp(2.4rem, 1.2rem + 5vw, 6rem)/1.02 var(--font-titoli); font-variation-settings: 'SOFT' 100, 'opsz' 144; letter-spacing: -.03em; color: var(--carta); text-shadow: 0 0 1.2em rgb(255 214 140 / .25); text-wrap: balance; }
+  .domanda em { font-style: italic; color: var(--ambra); }
+  .discipline { position: relative; list-style: none; padding: 0; margin: clamp(3rem, 6vw, 5rem) auto 0; display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem 0; font: 700 .8rem/1.2 var(--font-testo); letter-spacing: .18em; text-transform: uppercase; color: color-mix(in srgb, var(--carta) 72%, transparent); }
+  .discipline li:not(:last-child)::after { content: ''; display: inline-block; width: .3rem; height: .3rem; border-radius: 50%; background: var(--ambra); margin: 0 1.1em; vertical-align: .2em; }
 
   /* 02 pratiche: indice editoriale */
   .pratiche { background: var(--beige); }
