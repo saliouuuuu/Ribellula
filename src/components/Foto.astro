@@ -8,9 +8,9 @@ import Segnaposto from './Segnaposto.astro';
 
 interface Props { ruolo: keyof typeof immagini; sizes?: string; class?: string; caricamento?: 'lazy' | 'eager'; decorativa?: boolean; riempi?: boolean }
 const { ruolo, sizes = '100vw', class: cls, caricamento = 'lazy', decorativa = false, riempi = false } = Astro.props;
-const voce = immagini[ruolo] as { file: string; alt: string; proporzione: string; segnaposto?: string };
+const voce = immagini[ruolo] as { file: string; alt: string; proporzione: string; segnaposto?: string; cartella?: string };
 const L = [800, 1200, 1600];
-const base = voce.file ? `/img/sito/${voce.file}` : '';
+const base = voce.file ? `/img/${voce.cartella ?? 'sito'}/${voce.file}` : '';
 const presente = !!base && existsSync(join(process.cwd(), 'public', `${base}-800.webp`));
 const set = (ext: string) => L.map((w) => `${base}-${w}.${ext} ${w}w`).join(', ');
 ---

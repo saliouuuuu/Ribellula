@@ -5,6 +5,7 @@ import Foto from '../components/Foto.astro';
 import Libellula from '../components/Libellula.astro';
 import Yoga from '../components/Yoga.astro';
 import FasiLunari from '../components/FasiLunari.astro';
+import Aurea from '../components/Aurea.astro';
 import { contatti } from '../config/contatti';
 import esperienze from '../data/esperienze.json';
 import Hero from '../components/Hero.astro';
@@ -48,9 +49,15 @@ const discipline = ['Yoga', 'Movimento', 'Somatica', 'Anatomia', 'Neuroscienze',
         <span class="m-serif">E limiti che iniziano <em>molto prima.</em></span>
       </h2>
       <div class="soglia-griglia">
-        <figure class="felce">
-          <Foto ruolo="dettaglio-felce" class="svela" sizes="(min-width: 60rem) 24rem, 70vw" />
-          <svg class="felce-anello" viewBox="0 0 200 200" fill="none" aria-hidden="true"><circle cx="100" cy="100" r="99" stroke="currentColor" stroke-width=".5" /><path d="M100 0l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="var(--ambra)" /></svg>
+        <figure class="affondo">
+          <div class="affondo-cornice">
+            <Foto ruolo="affondo-chiara" sizes="(min-width: 60rem) 44rem, 92vw" />
+            <Aurea orizzontale class="aurea-affondo" />
+          </div>
+          <div class="felce-sigillo" aria-hidden="true">
+            <Foto ruolo="dettaglio-felce" decorativa sizes="8rem" />
+            <svg class="felce-anello" viewBox="0 0 200 200" fill="none" focusable="false"><circle cx="100" cy="100" r="99" stroke="currentColor" stroke-width=".5" /><path d="M100 0l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="var(--ambra)" /></svg>
+          </div>
         </figure>
         <p class="filo-p rivela">Davanti a qualcosa di difficile, il cervello non aspetta di scoprire cosa succederà. <span>Predice. Anticipa. Costruisce possibilità.</span></p>
       </div>
@@ -90,9 +97,9 @@ const discipline = ['Yoga', 'Movimento', 'Somatica', 'Anatomia', 'Neuroscienze',
         </div>
       </div>
       <ol class="indice">
-        <li class="rivela"><a href="/lezioni"><span class="n">01</span><Yoga tipo="loto" class="ico" /><span class="t">Lezioni dal vivo</span><span class="d">Ad Alba, da Lyra Benessere &amp; Saune.</span><span class="m">Alba (CN)</span><span class="f" aria-hidden="true">→</span></a></li>
-        <li class="rivela"><a href="/lezioni"><span class="n">02</span><Yoga tipo="luna" class="ico" /><span class="t">Online</span><span class="d"><span class="da-cliente">[DA CLIENTE: lezioni online dal vivo]</span></span><span class="m">Online</span><span class="f" aria-hidden="true">→</span></a></li>
-        <li class="rivela"><a href="/videoteca"><span class="n">03</span><Yoga tipo="mandala" class="ico" /><span class="t">Videoteca</span><span class="d">Le lezioni registrate, sempre con te.</span><span class="m">Quando vuoi</span><span class="f" aria-hidden="true">→</span></a></li>
+        <li class="rivela"><a href="/lezioni"><span class="n">01</span><Yoga tipo="loto" class="ico" /><span class="anteprima" aria-hidden="true"><Foto ruolo="pratica-dal-vivo" decorativa sizes="8rem" /></span><span class="t">Lezioni dal vivo</span><span class="d">Ad Alba, da Lyra Benessere &amp; Saune.</span><span class="m">Alba (CN)</span><span class="f" aria-hidden="true">→</span></a></li>
+        <li class="rivela"><a href="/lezioni"><span class="n">02</span><Yoga tipo="luna" class="ico" /><span class="anteprima" aria-hidden="true"><Foto ruolo="pratica-online" decorativa sizes="8rem" /></span><span class="t">Online</span><span class="d"><span class="da-cliente">[DA CLIENTE: lezioni online dal vivo]</span></span><span class="m">Online</span><span class="f" aria-hidden="true">→</span></a></li>
+        <li class="rivela"><a href="/videoteca"><span class="n">03</span><Yoga tipo="mandala" class="ico" /><span class="anteprima" aria-hidden="true"><Foto ruolo="pratica-videoteca" decorativa sizes="8rem" /></span><span class="t">Videoteca</span><span class="d">Le lezioni registrate, sempre con te.</span><span class="m">Quando vuoi</span><span class="f" aria-hidden="true">→</span></a></li>
       </ol>
     </div>
   </section>
@@ -100,8 +107,11 @@ const discipline = ['Yoga', 'Movimento', 'Somatica', 'Anatomia', 'Neuroscienze',
   <!-- 03 · CHIARA -->
   <section class="sezione chiara" aria-labelledby="t-chiara">
     <div class="wrap chiara-griglia">
-      <figure class="ritratto svela">
-        <Foto ruolo="ritratto-chiara" sizes="(min-width: 60rem) 40vw, 100vw" />
+      <figure class="ritratto">
+        <div class="ritratto-cornice">
+          <Foto ruolo="ritratto-chiara" sizes="(min-width: 60rem) 34rem, 90vw" />
+          <Aurea class="aurea-ritratto" />
+        </div>
         <figcaption class="firma">Chiara Cortese</figcaption>
       </figure>
       <div class="chiara-testo">
@@ -148,7 +158,7 @@ const discipline = ['Yoga', 'Movimento', 'Somatica', 'Anatomia', 'Neuroscienze',
   <!-- 05 · ESPERIENZE -->
   <section class="sezione esperienze" aria-labelledby="t-esp">
     <div class="wrap">
-      <div class="esp-img svela"><Foto ruolo="esperienze" sizes="(min-width: 80rem) 78rem, 100vw" /></div>
+      <div class="esp-img svela"><Foto ruolo="esperienze-chiara" sizes="(min-width: 80rem) 78rem, 100vw" /></div>
     </div>
     <div class="wrap esp-griglia">
       <div>
@@ -246,7 +256,7 @@ const discipline = ['Yoga', 'Movimento', 'Somatica', 'Anatomia', 'Neuroscienze',
   /* scorrendo, la parola sale da dietro il muschio */
   @media (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: view()) {
-      :global(.js) .parola-testo { animation: emerge linear both; animation-timeline: view(); animation-range: entry 10% cover 55%; }
+      :global(.js) .parola-testo { animation-name: emerge; animation-duration: auto; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: view(); animation-range: entry 10% cover 55%; }
       @keyframes emerge { from { transform: translate3d(0, 38%, 0); } to { transform: none; } }
     }
   }
@@ -289,10 +299,16 @@ const discipline = ['Yoga', 'Movimento', 'Somatica', 'Anatomia', 'Neuroscienze',
   .m-serif em { color: var(--ambra); }
 
   .soglia-griglia { display: grid; gap: clamp(2.5rem, 6vw, 5rem); margin-top: clamp(3rem, 7vw, 6rem); align-items: center; }
-  @media (min-width: 60rem) { .soglia-griglia { grid-template-columns: minmax(0, 22rem) minmax(0, 36rem); justify-content: center; column-gap: clamp(4rem, 9vw, 10rem); } }
-  .felce { position: relative; margin: 0; width: min(70vw, 24rem); }
-  .felce :global(.foto) { border-radius: 50%; overflow: hidden; }
-  .felce-anello { position: absolute; inset: -9%; width: 118%; height: 118%; color: color-mix(in srgb, var(--carta) 40%, transparent); pointer-events: none; animation: gira-lento 120s linear infinite; }
+  @media (min-width: 60rem) { .soglia-griglia { grid-template-columns: minmax(0, 44rem) minmax(0, 26rem); justify-content: center; column-gap: clamp(3rem, 7vw, 8rem); } }
+  /* l'affondo di Chiara dentro la spirale aurea, con la felce che si srotola come sigillo */
+  .affondo { position: relative; margin: 0; width: min(100%, 44rem); }
+  .affondo-cornice { position: relative; border-radius: 4px; overflow: hidden; --linea: var(--ambra); box-shadow: 0 0 0 1px color-mix(in srgb, var(--carta) 14%, transparent); }
+  .affondo-cornice :global(.foto), .affondo-cornice :global(img) { display: block; width: 100%; height: auto; }
+  .affondo-cornice :global(img) { aspect-ratio: 1000 / 618 !important; filter: contrast(1.03); }
+  .felce-sigillo { position: absolute; right: -1.25rem; bottom: -1.75rem; width: clamp(5rem, 16vw, 7.5rem); aspect-ratio: 1; }
+  .felce-sigillo :global(.foto) { border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 5px var(--buio); }
+  .felce-sigillo :global(img) { aspect-ratio: 1 / 1 !important; }
+  .felce-anello { position: absolute; inset: -9%; width: 118%; height: 118%; color: color-mix(in srgb, var(--carta) 55%, transparent); pointer-events: none; animation: gira-lento 120s linear infinite; }
   @keyframes gira-lento { to { transform: rotate(360deg); } }
   @media (prefers-reduced-motion: reduce) { .felce-anello { animation: none; } }
   .filo-p { margin: 0; font-size: clamp(1.15rem, 1rem + .6vw, 1.6rem); line-height: 1.6; color: color-mix(in srgb, var(--carta) 84%, transparent); max-width: 34rem; }
@@ -346,12 +362,21 @@ const discipline = ['Yoga', 'Movimento', 'Somatica', 'Anatomia', 'Neuroscienze',
   .ico { grid-column: 1; grid-row: 1 / span 2; align-self: center; width: 2.8rem; height: auto; color: var(--terra); transition: color .4s, transform .6s var(--ease); }
   @media (min-width: 60rem) { .ico { grid-row: 1; width: 3.2rem; } }
   .indice a:hover .ico { color: var(--ambra); transform: rotate(8deg) scale(1.1); }
+  /* anteprima: la foto della pratica si apre dal basso al passaggio (solo dove c'è il puntatore) */
+  .anteprima { display: none; }
+  @media (min-width: 60rem) and (hover: hover) {
+    .anteprima { display: block; position: absolute; right: 6.2rem; top: 50%; width: 5.4rem; aspect-ratio: 3 / 4; translate: 0 -50%; z-index: 1; clip-path: inset(100% 0 0 0); transition: clip-path .7s cubic-bezier(.7, 0, .2, 1); pointer-events: none; }
+    .anteprima :global(.foto), .anteprima :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .indice a:hover .anteprima, .indice a:focus-visible .anteprima { clip-path: inset(0); }
+  }
 
   /* 03 chiara */
   .chiara-griglia { display: grid; gap: clamp(2.5rem, 6vw, 6rem); align-items: center; }
   @media (min-width: 60rem) { .chiara-griglia { grid-template-columns: 5fr 6fr; } }
-  .ritratto { position: relative; margin: 0; max-width: 32rem; }
-  .ritratto :global(.seg) { border-radius: 48% 52% 44% 56% / 38% 40% 60% 62%; }
+  .ritratto { position: relative; margin: 0; max-width: 30rem; }
+  .ritratto-cornice { position: relative; border-radius: 4px; overflow: hidden; --linea: var(--ocra); box-shadow: 0 1.5rem 3rem -1.25rem rgb(27 26 22 / .35); }
+  .ritratto-cornice :global(.foto), .ritratto-cornice :global(img) { display: block; width: 100%; height: auto; }
+  .ritratto-cornice :global(img) { aspect-ratio: 618 / 1000 !important; }
   .firma { position: absolute; left: -.5rem; bottom: 12%; writing-mode: vertical-rl; transform: rotate(180deg); font: 700 .72rem/1 var(--font-testo); letter-spacing: .28em; text-transform: uppercase; color: var(--terra); }
   @media (min-width: 60rem) { .firma { left: -2.25rem; } }
   .chiara-testo h2 { font-size: clamp(2.4rem, 1.3rem + 3.8vw, 5rem); }

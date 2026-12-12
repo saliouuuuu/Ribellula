@@ -1,0 +1,48 @@
+---
+// Spirale aurea di Fibonacci: il rettangolo aureo diviso in quadrati (lati 1, 1, 2, 3, 5, 8…) con gli archi che li uniscono.
+// Si disegna da sola mentre la figura entra in vista (animation-timeline, nessun JS); senza supporto resta già tracciata.
+// Va sopra una foto ritagliata esattamente in proporzione aurea (618:1000 o 1000:618).
+interface Props { orizzontale?: boolean; class?: string }
+const { orizzontale = false, class: cls } = Astro.props;
+const sides = ['b', 'r', 't', 'l'];
+let r = [0, 0, 618, 1000];
+const elementi: { tipo: 'q' | 'a'; d?: string; x?: number; y?: number; w?: number; h?: number }[] = [];
+const f = (n: number) => +n.toFixed(1);
+for (let i = 0; i < 9; i++) {
+  const [x, y, w, h] = r; const side = sides[i % 4]; let q: number[], a: number[];
+  if (side === 'b') { const s = w; q = [x, y + h - s, s, s]; r = [x, y, w, h - s]; a = [q[0], q[1] + s, q[0] + s, q[1], s]; }
+  else if (side === 'r') { const s = h; q = [x + w - s, y, s, s]; r = [x, y, w - s, h]; a = [q[0] + s, q[1] + s, q[0], q[1], s]; }
+  else if (side === 't') { const s = w; q = [x, y, s, s]; r = [x, y + s, w, h - s]; a = [q[0] + s, q[1], q[0], q[1] + s, s]; }
+  else { const s = h; q = [x, y, s, s]; r = [x + s, y, w - s, h]; a = [q[0], q[1], q[0] + s, q[1] + s, s]; }
+  // in orizzontale si scambiano gli assi (x↔y): il verso degli archi si inverte
+  if (orizzontale) {
+    elementi.push({ tipo: 'q', x: f(q[1]), y: f(q[0]), w: f(q[3]), h: f(q[2]) });
+    elementi.push({ tipo: 'a', d: `M${f(a[1])} ${f(a[0])}A${f(a[4])} ${f(a[4])} 0 0 1 ${f(a[3])} ${f(a[2])}` });
+  } else {
+    elementi.push({ tipo: 'q', x: f(q[0]), y: f(q[1]), w: f(q[2]), h: f(q[3]) });
+    elementi.push({ tipo: 'a', d: `M${f(a[0])} ${f(a[1])}A${f(a[4])} ${f(a[4])} 0 0 0 ${f(a[2])} ${f(a[3])}` });
+  }
+}
+const vb = orizzontale ? '0 0 1000 618' : '0 0 618 1000';
+---
+<svg class:list={['aurea', cls]} viewBox={vb} preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false">
+  {elementi.map((e, i) => {
+    const n = Math.floor(i / 2), a = 6 + n * 7, b = a + 16;
+    const stile = `--a:${a}%;--b:${b}%`;
+    return e.tipo === 'q'
+      ? <rect class="q" pathLength="1" x={e.x} y={e.y} width={e.w} height={e.h} style={stile} />
+      : <path class="a" pathLength="1" d={e.d} style={stile} />;
+  })}
+</svg>
+
+<style>
+  .aurea { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+  .aurea .q, .aurea .a { stroke: var(--linea, var(--ambra)); stroke-width: 2.2; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+  .aurea .q { opacity: .5; stroke-width: 1.4; }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .aurea .q, .aurea .a { stroke-dashoffset: 1; animation-name: traccia; animation-duration: auto; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: view(); animation-range: cover var(--a) cover var(--b); }
+    }
+  }
+  @keyframes traccia { to { stroke-dashoffset: 0; } }
+</style>

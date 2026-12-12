@@ -45,9 +45,39 @@
     "proporzione": "1 / 1"
   },
   "ritratto-chiara": {
-    "file": "",
-    "alt": "Chiara Cortese",
-    "proporzione": "4 / 5",
-    "segnaposto": "ritratto di Chiara"
+    "file": "ritratto-chiara",
+    "cartella": "foto",
+    "alt": "Chiara accovacciata su uno scoglio, con lo sguardo di lato, nella luce del tramonto",
+    "proporzione": "618 / 1000"
+  },
+  "affondo-chiara": {
+    "file": "affondo-chiara",
+    "cartella": "foto",
+    "alt": "Chiara in affondo con inarcamento sulla spiaggia, in bianco e nero",
+    "proporzione": "1000 / 618"
+  },
+  "pratica-dal-vivo": {
+    "file": "pratica-dal-vivo",
+    "cartella": "foto",
+    "alt": "Chiara in equilibrio su uno scoglio, in una posizione di yoga",
+    "proporzione": "3 / 4"
+  },
+  "pratica-online": {
+    "file": "pratica-online",
+    "cartella": "foto",
+    "alt": "Chiara immersa nel mare fino alla vita, con lo sguardo verso l'alto",
+    "proporzione": "3 / 4"
+  },
+  "pratica-videoteca": {
+    "file": "pratica-videoteca",
+    "cartella": "foto",
+    "alt": "Chiara seduta sulla sabbia bagnata, di spalle, in bianco e nero",
+    "proporzione": "3 / 4"
+  },
+  "esperienze-chiara": {
+    "file": "esperienze-chiara",
+    "cartella": "foto",
+    "alt": "Chiara in equilibrio su uno scoglio sul mare, al tramonto",
+    "proporzione": "16 / 9"
   }
 }
