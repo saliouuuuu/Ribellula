@@ -23,14 +23,14 @@ const VUOTA = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAI
 <div class="pin" data-pin>
   <section class="hero" data-hero aria-labelledby="t-hero">
     <div class="scena" aria-hidden="true">
-      <div class="cam" data-cam>
+      <div class="mondo" data-mondo>
         <picture>
-          <source media="(max-width: 47.99rem)" type="image/avif" srcset="/img/scena/hero-scena-1800.avif" />
-          <source media="(max-width: 47.99rem)" type="image/webp" srcset="/img/scena/hero-scena-1800.webp" />
-          <source type="image/avif" srcset="/img/scena/hero-scena-1600.avif 1600w, /img/scena/hero-scena-2400.avif 2400w" sizes="135vw" />
-          <source type="image/webp" srcset="/img/scena/hero-scena-1600.webp 1600w, /img/scena/hero-scena-2400.webp 2400w" sizes="135vw" />
-          <img src="/img/scena/hero-scena-1600.webp" alt="" width="2400" height="1350" fetchpriority="high" decoding="async" />
+          <source type="image/avif" srcset="/img/scena/hero-mondo-1400.avif 1400w, /img/scena/hero-mondo-2000.avif 2000w, /img/scena/hero-mondo-2751.avif 2751w" sizes="max(100vw, 178svh)" />
+          <source type="image/webp" srcset="/img/scena/hero-mondo-1400.webp 1400w, /img/scena/hero-mondo-2000.webp 2000w, /img/scena/hero-mondo-2751.webp 2751w" sizes="max(100vw, 178svh)" />
+          <img src="/img/scena/hero-mondo-2000.webp" alt="" width="2751" height="5380" fetchpriority="high" decoding="async" />
         </picture>
+      </div>
+      <div class="cam" data-cam>
         <img class="luna" src="/img/hero/hero-luna.webp" alt="" width="320" height="320" decoding="async" loading="lazy" style={`left:${lunaPos.left}%;top:${lunaPos.top}%;width:${lunaPos.width}%`} />
         <div class="raggi lux"><div class="in"><picture>
           <source type="image/avif" srcset={raggi.avif} sizes="100vw" />
@@ -94,6 +94,7 @@ const VUOTA = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAI
         <img src={bokeh1.src} alt="" width="1672" height="941" decoding="async" loading="lazy" />
       </picture></div></div>
       <div class="velo"></div>
+      <div class="suolo"></div>
     </div>
 
     <div class="anello" aria-hidden="true"><svg viewBox="0 0 200 200" fill="none"><circle cx="100" cy="100" r="98" stroke="currentColor" stroke-width=".6" /><path d="M100 0l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="var(--ambra)" /></svg></div>
@@ -120,16 +121,19 @@ const VUOTA = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAI
 
 <style>
   .pin { position: relative; }
-  :global(.js) .pin { height: 190svh; }
-  @media (min-width: 60rem) { :global(.js) .pin { height: 250svh; } }
+  :global(.js) .pin { height: 230svh; }
+  @media (min-width: 60rem) { :global(.js) .pin { height: 260svh; } }
   @media (prefers-reduced-motion: reduce) { :global(.js) .pin { height: auto; } }
   .hero { position: sticky; top: 0; height: 100svh; min-height: 34rem; display: grid; align-content: end; overflow: clip; isolation: isolate; color: var(--carta); background: #14110a; padding-block: 7rem clamp(2rem, 5vw, 3.5rem); }
   .scena { position: absolute; inset: 0; z-index: -1; overflow: clip; }
 
-  /* la "camera": si avvicina con lo scroll, come se si camminasse dentro il bosco */
-  .cam { position: absolute; inset: 0; transform-origin: 50% 47%; transform: scale(var(--zoom, 1)); will-change: transform; }
-  .cam picture, .cam img { display: block; width: 100%; height: 100%; }
-  .cam img { object-fit: cover; object-position: 50% 58%; }
+  /* il bosco: un'unica immagine verticale; scorrendo la pagina si scende lungo il sentiero (solo traslazione, nessuno zoom).
+     A riposo si vede la scena originale (16:9 "cover"); senza JS la posizione è quella di partenza. */
+  .scena { --W: max(100vw, 177.78svh); }
+  .mondo { position: absolute; left: 50%; top: 0; width: var(--W); aspect-ratio: 2751 / 5380; will-change: transform; }
+  .mondo { transform: translate3d(-50%, calc(-1 * (var(--W) * .8923 - 58svh)), 0); }
+  .mondo picture, .mondo img { display: block; width: 100%; height: 100%; }
+  .cam { position: absolute; inset: 0; will-change: transform; }
 
   /* luce che cresce verso l'interno */
   .luce { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen; opacity: calc(var(--p, 0) * .5); background: radial-gradient(ellipse 42% 50% at 68% 24%, rgb(255 214 140 / .8), transparent 72%); }
@@ -155,14 +159,14 @@ const VUOTA = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAI
   .hero.pronta .sottobosco .in { animation: da-sotto 2s .3s cubic-bezier(.2, .7, .2, 1) both; }
   .hero.pronta .ramo .in { animation: dall-alto 2.2s .35s cubic-bezier(.2, .7, .2, 1) both; }
   .hero.pronta .lux { animation: appare 2.8s .3s ease-out backwards; }
-  .hero.pronta .cam img { animation: schiude 2.4s cubic-bezier(.2, .7, .2, 1) both; }
+  .hero.pronta .mondo img { animation: schiude 1.6s ease-out both; }
   @keyframes da-sx { from { opacity: 0; transform: translate3d(-24%, 0, 0); } to { opacity: 1; transform: none; } }
   @keyframes da-dx { from { opacity: 0; transform: translate3d(24%, 0, 0); } to { opacity: 1; transform: none; } }
-  @keyframes dall-alto { from { opacity: 0; transform: translate3d(14%, -34%, 0) rotate(7deg) scale(1.25); } to { opacity: 1; transform: none; } }
+  @keyframes dall-alto { from { opacity: 0; transform: translate3d(14%, -34%, 0) rotate(7deg); } to { opacity: 1; transform: none; } }
   @keyframes appare { from { opacity: 0; } }
   @keyframes da-sotto { from { opacity: 0; transform: translate3d(0, 30%, 0); } to { opacity: 1; transform: none; } }
-  @keyframes si-chiude { from { opacity: 0; transform: scale(1.35); } to { opacity: 1; transform: none; } }
-  @keyframes schiude { from { transform: scale(1.1); filter: brightness(.6); } to { transform: none; filter: none; } }
+  @keyframes si-chiude { from { opacity: 0; transform: translate3d(0, 12%, 0); } to { opacity: 1; transform: none; } }
+  @keyframes schiude { from { opacity: 0; } to { opacity: 1; } }
   .contenuto > * { animation: sale 1.4s .5s cubic-bezier(.2, .7, .2, 1) backwards; }
   @keyframes sale { from { transform: translate3d(0, 1.5rem, 0); } }
 
@@ -183,7 +187,7 @@ const VUOTA = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAI
   .ragnatela { inset: 11% auto auto 2.5%; width: 33vw; height: auto; aspect-ratio: 16 / 9; opacity: calc(.5 - var(--p, 0) * .9); transform: rotate(-7deg); }
   .ragnatela .in { animation: luccica 6s ease-in-out infinite alternate; }
   @keyframes luccica { from { opacity: .55; } to { opacity: 1; } }
-  .bokeh { opacity: calc(.34 + var(--p, 0) * .1); transform: scale(calc(1 + var(--p, 0) * .5)); transform-origin: 80% 0; }
+  .bokeh { opacity: calc(.34 + var(--p, 0) * .1); }
   .bokeh .in { animation: scintilla 9s ease-in-out infinite alternate; }
   @keyframes scintilla { from { opacity: .45; transform: translate3d(-1%, 1%, 0); } to { opacity: 1; transform: translate3d(1.2%, -1%, 0); } }
 
@@ -205,6 +209,7 @@ const VUOTA = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAI
   .libellula { position: absolute; z-index: 1; left: 0; top: 0; width: clamp(5.5rem, 9vw, 9.5rem); height: auto; opacity: 0; pointer-events: none; will-change: transform, opacity; filter: drop-shadow(0 0 10px rgb(255 200 110 / .35)); }
   @media (max-width: 47.99rem) { .libellula { width: 4.6rem; } .ragnatela { display: none; } }
 
+  .suolo { position: absolute; inset: auto 0 0; height: 38%; pointer-events: none; opacity: var(--fin, 0); background: linear-gradient(to top, var(--carta), color-mix(in srgb, var(--carta) 55%, transparent) 40%, transparent); }
   .velo { position: absolute; inset: 0; opacity: calc(1 - var(--p, 0) * .7); background: linear-gradient(to bottom, rgb(10 12 8 / .6), transparent 22%), linear-gradient(90deg, rgb(10 12 8 / .66), rgb(10 12 8 / .34) 52%, transparent 85%), linear-gradient(to top, rgb(10 12 8 / .78), rgb(10 12 8 / .25) 48%, transparent 70%); }
 
   .contenuto { position: relative; opacity: var(--testo-o, 1); transform: translate3d(0, var(--testo-y, 0px), 0); }
@@ -234,7 +239,7 @@ const VUOTA = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAI
   .cue i { width: 1px; height: 3rem; background: linear-gradient(var(--ambra), transparent); animation: cue 2.2s ease-in-out infinite; transform-origin: top; }
   @keyframes cue { 0%, 100% { transform: scaleY(.3); opacity: .5; } 50% { transform: scaleY(1); opacity: 1; } }
   @media (max-width: 47.99rem) { .cue { display: none; } }
-  @media (prefers-reduced-motion: reduce) { .cue { display: none; } .cue i { animation: none; } .lucciole, .libellula { display: none; } .in, .cam img, .contenuto > * { animation: none !important; } }
+  @media (prefers-reduced-motion: reduce) { .cue { display: none; } .cue i { animation: none; } .lucciole, .libellula { display: none; } .in, .mondo img, .contenuto > * { animation: none !important; } }
   .hero.fuori .scena *, .hero.fuori .cue i { animation-play-state: paused; }
 
   .lucciole { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
@@ -257,8 +262,6 @@ const VUOTA = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAI
   const base = telefono ? 24 : 20, baseAcqua = telefono ? 28 : 24;
   const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const liscia = (a: number, b: number, v: number) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
-  const grande = matchMedia('(min-width: 60rem)').matches;
-  const zoomMax = grande ? 0.3 : 0.3;
   let tick = false;
   /* ---------- entrata: parte quando i livelli sono decodificati (al massimo dopo 1,5 s) ---------- */
   if (!reduced) {
@@ -267,27 +270,35 @@ const VUOTA = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAI
     Promise.race([Promise.all(livelli.map((i) => i.decode().catch(() => {}))), new Promise((ok) => setTimeout(ok, 1500))])
       .then(() => requestAnimationFrame(() => { hero.classList.remove('attesa'); hero.classList.add('pronta'); }));
   }
+  const mondo = hero.querySelector<HTMLElement>('[data-mondo]')!;
   const applica = () => {
     tick = false;
     const tot = pin.offsetHeight - innerHeight;
     const p = tot > 0 ? clamp(-pin.getBoundingClientRect().top / tot) : 0;
     const e = p * (2 - p) * .35 + p * .65;          // quasi lineare, con un attacco morbido
     hero.style.setProperty('--p', p.toFixed(3));
-    cam.style.setProperty('--zoom', (1 + zoomMax * e).toFixed(4));
-    // i tronchi si aprono come una porta, l'acqua scende sotto di noi, il fogliame ci passa accanto
-    const sTr = 1 + .45 * e, oTr = (1 - liscia(.7, 1, p)).toFixed(3);
-    trSx.style.transform = `translate3d(${(-base - 34 * e).toFixed(2)}%, 0, 0) scale(${sTr.toFixed(3)})`; trSx.style.opacity = oTr;
-    trDx.style.transform = `translate3d(${(base + 34 * e).toFixed(2)}%, 0, 0) scale(${sTr.toFixed(3)})`; trDx.style.opacity = oTr;
-    acqua.style.transform = `translate3d(0, ${(baseAcqua + 38 * e).toFixed(2)}%, 0) scale(${(1 + .5 * e).toFixed(3)})`;
-    acqua.style.opacity = (1 - liscia(.5, .9, p)).toFixed(3);
     hero.style.setProperty('--e', e.toFixed(3));
-    ramoEl.style.transform = `translate3d(0, ${(-30 * e).toFixed(2)}%, 0) scale(${((telefono ? .85 : .64) + 1.15 * e).toFixed(3)})`;
-    ramoEl.style.opacity = (.92 * (1 - liscia(.3, .8, p))).toFixed(3);
-    sotto.style.transform = `translate3d(0, ${(30 * e).toFixed(2)}%, 0) scale(${((telefono ? .9 : .76) + .5 * e).toFixed(3)})`;
-    sotto.style.opacity = (1 - liscia(.4, .9, p)).toFixed(3);
-    sfila.style.transform = `scale(${(1 + 1.7 * e).toFixed(3)})`;
-    sfila.style.opacity = (1 - liscia(.3, .75, p)).toFixed(3);
-    hero.style.setProperty('--testo-o', (1 - liscia(0, .3, p)).toFixed(3));
+    // il bosco continua in verticale: l'immagine scorre verso l'alto (solo traslazione, nessuno zoom, nessuna perdita di nitidezza)
+    const W = mondo.offsetWidth, H = mondo.offsetHeight, vh = hero.clientHeight;
+    const y0 = clamp(W * .8923 - vh * .58, 0, Math.max(0, H - vh));      // stessa posizione di partenza del CSS
+    const corsa = Math.max(0, H - vh - y0), pan = e * corsa;
+    mondo.style.transform = `translate3d(-50%, ${(-(y0 + pan)).toFixed(1)}px, 0)`;
+    // parallasse: i livelli vicini scorrono più in fretta dello sfondo e si dissolvono prima di mostrare il bordo
+    const su = (f: number) => (-pan * f).toFixed(1);
+    cam.style.transform = `translate3d(0, ${su(.95)}px, 0)`;
+    const oTr = (1 - liscia(.02, .2, p)).toFixed(3);
+    trSx.style.transform = `translate3d(${(-base - 8 * e).toFixed(2)}%, ${su(1.1)}px, 0)`; trSx.style.opacity = oTr;
+    trDx.style.transform = `translate3d(${(base + 8 * e).toFixed(2)}%, ${su(1.1)}px, 0)`; trDx.style.opacity = oTr;
+    acqua.style.transform = `translate3d(0, calc(${baseAcqua}% + ${su(1.2)}px), 0)`;
+    acqua.style.opacity = (1 - liscia(0, .16, p)).toFixed(3);
+    ramoEl.style.transform = `translate3d(0, ${su(1.6)}px, 0) scale(${telefono ? .85 : .64})`;
+    ramoEl.style.opacity = (.92 * (1 - liscia(0, .18, p))).toFixed(3);
+    sotto.style.transform = `translate3d(0, ${su(1.3)}px, 0) scale(${telefono ? .9 : .76})`;
+    sotto.style.opacity = (1 - liscia(0, .16, p)).toFixed(3);
+    sfila.style.transform = `translate3d(0, ${su(1.45)}px, 0)`;
+    sfila.style.opacity = (1 - liscia(0, .18, p)).toFixed(3);
+    hero.style.setProperty('--fin', liscia(.82, 1, p).toFixed(3));
+    hero.style.setProperty('--testo-o', (1 - liscia(0, .22, p)).toFixed(3));
     hero.style.setProperty('--testo-y', `${(-p * 70).toFixed(1)}px`);
     hero.style.setProperty('--cue-o', (1 - liscia(0, .08, p)).toFixed(3));
   };
@@ -355,5 +366,5 @@ const VUOTA = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAI
     lib.animate(kf, { duration: piccolo ? 10000 : 13000, easing: 'linear', fill: 'forwards' });
   };
   if (!reduced) setTimeout(volo, 3600);
-  (window as any).__hero = { stato: () => ({ running, nL: lucciole.length, zoom: cam.style.getPropertyValue('--zoom'), foglie: sprites.length, inCampo: foglie.filter((f) => f.y > 0 && f.y < 1).length, p: hero.style.getPropertyValue('--p') }) };
+  (window as any).__hero = { stato: () => ({ running, nL: lucciole.length, y: mondo.style.transform, foglie: sprites.length, inCampo: foglie.filter((f) => f.y > 0 && f.y < 1).length, p: hero.style.getPropertyValue('--p') }) };
 </script>
