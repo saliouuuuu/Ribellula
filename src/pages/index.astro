@@ -6,6 +6,7 @@ import Libellula from '../components/Libellula.astro';
 import Yoga from '../components/Yoga.astro';
 import FasiLunari from '../components/FasiLunari.astro';
 import Aurea from '../components/Aurea.astro';
+import Natura from '../components/Natura.astro';
 import { contatti } from '../config/contatti';
 import esperienze from '../data/esperienze.json';
 import Hero from '../components/Hero.astro';
@@ -123,6 +124,14 @@ const discipline = ['Yoga', 'Movimento', 'Somatica', 'Anatomia', 'Neuroscienze',
             </svg>
           </div>
           <div class="sagoma"><Foto ruolo="ritratto-sagoma" sizes="(min-width: 60rem) 44rem, 96vw" /></div>
+          <div class="natura-r" aria-hidden="true">
+            <div class="muschio-r"><Natura nome="muschio" w={[800, 1600]} sizes="(min-width: 60rem) 46rem, 110vw" /></div>
+            <div class="oscilla r-a" style="--d:-2s"><Natura nome="ramo-6" w={[600]} sizes="12rem" /></div>
+            <div class="oscilla r-b" style="--d:-5s"><Natura nome="ramo-1" w={[600]} sizes="10rem" /></div>
+            <div class="oscilla r-c" style="--d:-1s"><Natura nome="ramo-2" w={[600]} sizes="10rem" /></div>
+            <div class="farf f-1"><div class="ali"><Natura nome="farfalla-1" w={[360]} sizes="5rem" /></div></div>
+            <div class="farf f-2"><div class="ali"><Natura nome="farfalla-3" w={[360]} sizes="4rem" /></div></div>
+          </div>
         </div>
         <figcaption class="firma">Chiara Cortese</figcaption>
       </figure>
@@ -139,6 +148,7 @@ const discipline = ['Yoga', 'Movimento', 'Somatica', 'Anatomia', 'Neuroscienze',
   <!-- 04 · VIDEOTECA -->
   <section class="videoteca" aria-labelledby="t-video">
     <div class="video-foto svela" aria-hidden="true"><Foto ruolo="videoteca" riempi decorativa sizes="100vw" /></div>
+    <div class="campana" aria-hidden="true"><Natura nome="campana" w={[800, 1600]} sizes="(min-width: 60rem) 46rem, 120vw" /></div>
     <div class="wrap video-dentro">
       <p class="etichetta rivela"><span class="num">04</span>Videoteca online</p>
       <h2 id="t-video" class="rivela">Pratica, <em>quando</em> vuoi.</h2>
@@ -191,6 +201,12 @@ const discipline = ['Yoga', 'Movimento', 'Somatica', 'Anatomia', 'Neuroscienze',
 
   <!-- 06 · APPUNTI -->
   <section class="sezione appunti" aria-labelledby="t-app">
+    <div class="muschio-fine" aria-hidden="true">
+      <div class="oscilla s-a" style="--d:-3s"><Natura nome="ramo-4" w={[600]} sizes="9rem" /></div>
+      <div class="oscilla s-b" style="--d:-6s"><Natura nome="ramo-9" w={[600]} sizes="7rem" /></div>
+      <div class="oscilla s-c" style="--d:-1s"><Natura nome="ramo-3" w={[600]} sizes="9rem" /></div>
+      <Natura nome="muschio" w={[800, 1600]} sizes="100vw" />
+    </div>
     <div class="wrap app-griglia">
       <div class="app-riga">
         <p class="etichetta rivela"><span class="num">06</span>Appunti</p>
@@ -397,6 +413,34 @@ const discipline = ['Yoga', 'Movimento', 'Somatica', 'Anatomia', 'Neuroscienze',
   @keyframes scende { to { transform: translate3d(0, calc(100vh - 9rem), 0) rotate(90deg); } }
   @media (prefers-reduced-motion: reduce) { .filo i { display: none; } }
 
+
+  /* natura: muschio, rametti e farfalle ritagliati. Solo transform/opacity, tutto sul compositor */
+  .oscilla { transform-origin: 50% 100%; animation: oscilla 8s ease-in-out infinite alternate; animation-delay: var(--d, 0s); will-change: transform; }
+  @keyframes oscilla { from { transform: rotate(-2.4deg); } to { transform: rotate(2.4deg); } }
+  .oscilla :global(img), .muschio-r :global(img), .muschio-fine > :global(picture) :global(img), .campana :global(img) { display: block; width: 100%; height: auto; }
+  .natura-r { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+  .natura-r > * { position: absolute; }
+  .muschio-r { left: -9%; width: 118%; bottom: -17%; -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent); mask-image: linear-gradient(to bottom, #000 62%, transparent); }
+  .r-a { right: -2%; bottom: 7%; width: 20%; } .r-b { right: 18%; bottom: 3%; width: 14%; } .r-c { left: -3%; bottom: 6%; width: 16%; }
+  .farf { left: 0; top: 0; width: clamp(2.6rem, 6vw, 4.6rem); }
+  .farf .ali { animation: batte .38s ease-in-out infinite alternate; transform-origin: 50% 50%; }
+  .farf :global(img) { display: block; width: 100%; height: auto; }
+  @keyframes batte { from { transform: scaleX(1); } to { transform: scaleX(.34); } }
+  .f-1 { animation: vola-1 19s ease-in-out infinite alternate; }
+  .f-2 { width: clamp(2rem, 4.6vw, 3.4rem); animation: vola-2 24s ease-in-out infinite alternate; }
+  @keyframes vola-1 { 0% { transform: translate3d(8vw, 52%, 0) rotate(24deg); } 30% { transform: translate3d(20vw, 8%, 0) rotate(-14deg); } 65% { transform: translate3d(34vw, 30%, 0) rotate(30deg); } 100% { transform: translate3d(26vw, -12%, 0) rotate(-8deg); } }
+  @keyframes vola-2 { 0% { transform: translate3d(36vw, 6%, 0) rotate(-26deg); } 40% { transform: translate3d(24vw, 40%, 0) rotate(18deg); } 100% { transform: translate3d(40vw, 62%, 0) rotate(-12deg); } }
+  @media (min-width: 60rem) { @keyframes vola-1 { 0% { transform: translate3d(3rem, 14rem, 0) rotate(24deg); } 30% { transform: translate3d(10rem, 2rem, 0) rotate(-14deg); } 65% { transform: translate3d(20rem, 9rem, 0) rotate(30deg); } 100% { transform: translate3d(15rem, -3rem, 0) rotate(-8deg); } } @keyframes vola-2 { 0% { transform: translate3d(24rem, 3rem, 0) rotate(-26deg); } 40% { transform: translate3d(16rem, 12rem, 0) rotate(18deg); } 100% { transform: translate3d(27rem, 16rem, 0) rotate(-12deg); } } }
+  .campana { position: absolute; z-index: 1; right: -8vw; bottom: clamp(2.5rem, 6vw, 5rem); width: min(120vw, 24rem); pointer-events: none; -webkit-mask-image: linear-gradient(to bottom, #000 66%, transparent 98%), linear-gradient(90deg, transparent, #000 26%); mask-image: linear-gradient(to bottom, #000 66%, transparent 98%), linear-gradient(90deg, transparent, #000 26%); -webkit-mask-composite: source-in; mask-composite: intersect; }
+  @media (min-width: 48rem) { .campana { right: -3vw; width: min(52vw, 46rem); } }
+  .muschio-fine { position: absolute; z-index: 2; left: 0; right: 0; bottom: calc(-1 * clamp(2.5rem, 8vw, 7rem)); pointer-events: none; -webkit-mask-image: linear-gradient(to bottom, #000 58%, transparent); mask-image: linear-gradient(to bottom, #000 58%, transparent); }
+  .muschio-fine > :global(picture) { display: block; }
+  .appunti { overflow-x: clip; }
+  @media (max-width: 47.99rem) { .muschio-fine { left: -32%; right: -32%; bottom: -2.2rem; } }
+  .muschio-fine > .oscilla { position: absolute; bottom: 42%; }
+  .s-a { left: 6%; width: clamp(4rem, 9vw, 8rem); } .s-b { left: 14%; width: clamp(3rem, 6vw, 5.5rem); } .s-c { right: 8%; width: clamp(4rem, 8vw, 7.5rem); }
+  @media (prefers-reduced-motion: reduce) { .oscilla, .farf .ali { animation: none; } .farf { display: none; } }
+
   /* 03 chiara */
   .chiara-griglia { display: grid; gap: clamp(2.5rem, 6vw, 6rem); align-items: center; }
   @media (min-width: 60rem) { .chiara-griglia { grid-template-columns: 7fr 5fr; } }
@@ -465,7 +509,7 @@ const discipline = ['Yoga', 'Movimento', 'Somatica', 'Anatomia', 'Neuroscienze',
   .p-archivio { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid color-mix(in srgb, var(--bosco) 20%, transparent); font-size: .98rem; color: var(--terra); }
 
   /* 06 appunti */
-  .appunti { background: var(--carta); }
+  .appunti { background: linear-gradient(in oklab to bottom, var(--carta) calc(100% - clamp(3rem, 6vw, 5.5rem)), var(--bosco)); position: relative; z-index: 2; padding-bottom: clamp(12rem, 24vw, 21rem); }
   .app-griglia { display: grid; gap: 2.5rem 5rem; align-items: center; }
   @media (min-width: 60rem) { .app-griglia { grid-template-columns: 1fr 1.2fr; } }
   .app-img :global(img) { aspect-ratio: 4 / 3 !important; -webkit-mask-image: radial-gradient(ellipse 64% 62% at 50% 50%, #000 45%, transparent 100%); mask-image: radial-gradient(ellipse 64% 62% at 50% 50%, #000 45%, transparent 100%); }
@@ -476,9 +520,8 @@ const discipline = ['Yoga', 'Movimento', 'Somatica', 'Anatomia', 'Neuroscienze',
   .app-riga h2 { font-size: clamp(2.2rem, 1.2rem + 3.4vw, 4.4rem); }
 
   /* 07 chiusura */
-  .chiusura::before { content: ''; position: absolute; inset: 0 0 auto; height: clamp(9rem, 20vw, 17rem); background: linear-gradient(in oklab to bottom, var(--carta), transparent); pointer-events: none; z-index: 0; }
   .chiusura-dentro { position: relative; z-index: 1; }
-  .chiusura { position: relative; isolation: isolate; background: var(--bosco); color: var(--carta); padding-block: clamp(10rem, 20vw, 17rem) clamp(14rem, 30vw, 24rem); overflow: clip; text-align: center; }
+  .chiusura { position: relative; isolation: isolate; background: var(--bosco); color: var(--carta); padding-block: clamp(8rem, 14vw, 12rem) clamp(14rem, 30vw, 24rem); overflow: clip; text-align: center; }
   .chiusura-dentro { display: grid; justify-items: center; }
   .chiusura .etichetta { color: var(--ambra); }
   .chiusura h2 { color: var(--carta); font-size: clamp(2.4rem, 1.2rem + 4.4vw, 5.8rem); max-width: 16ch; margin: .5rem auto 1rem; }
