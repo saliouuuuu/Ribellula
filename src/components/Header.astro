@@ -34,8 +34,12 @@ const corrente = Astro.url.pathname.replace(/\/$/, '') || '/';
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && b.getAttribute('aria-expanded') === 'true') { set(false); b.focus(); } });
     m.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
     var t = document.querySelector('[data-testata]'), tick = false;
-    function sc() { tick = false; var pin = document.querySelector('[data-pin]'); var lim = pin ? Math.max(24, pin.offsetHeight - window.innerHeight) : 24; t.classList.toggle('solido', window.scrollY > lim); }
-    addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(sc); } }, { passive: true }); sc();
+    var lim = 24, solido = null;
+    function misura() { var pin = document.querySelector('[data-pin]'); lim = pin ? Math.max(24, pin.offsetHeight - window.innerHeight) : 24; }
+    function sc() { tick = false; var v = window.scrollY > lim; if (v !== solido) { solido = v; t.classList.toggle('solido', v); } }
+    addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(sc); } }, { passive: true });
+    addEventListener('resize', function () { misura(); sc(); }); addEventListener('load', function () { misura(); sc(); });
+    misura(); sc();
     window.matchMedia('(min-width: 60rem)').addEventListener('change', function () { set(false); });
   })();
 </script>
