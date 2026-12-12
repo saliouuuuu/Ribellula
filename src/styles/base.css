@@ -23,7 +23,7 @@ body::before {
 
 h1, h2, h3 {
   font-family: var(--font-titoli);
-  font-variation-settings: 'SOFT' 100, 'WONK' 1;
+  font-variation-settings: 'opsz' 40;
   font-weight: 400;
   line-height: 1.05;
   letter-spacing: -0.01em;
@@ -55,7 +55,7 @@ a:hover { color: var(--bosco); }
   color: var(--terra); margin: 0 0 1.25rem;
 }
 .scuro .etichetta { color: var(--ambra); }
-.num { font-family: var(--font-titoli); font-variation-settings: 'SOFT' 100; font-size: 1rem; margin-right: .75em; letter-spacing: .04em; }
+.num { font-family: var(--font-titoli); font-size: 1rem; margin-right: .75em; letter-spacing: .04em; }
 .accento { font-style: italic; }
 .da-cliente { background: color-mix(in srgb, var(--ambra) 28%, transparent); padding: 0 .3em; border-radius: 3px; font-size: .92em; }
 .scuro .da-cliente { background: color-mix(in srgb, var(--ambra) 22%, transparent); }

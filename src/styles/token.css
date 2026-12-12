@@ -1,12 +1,6 @@
-/* font di riserva con le metriche di Alegreya Sans: evita lo spostamento quando il font arriva */
-@font-face {
-  font-family: 'Alegreya Sans Riserva';
-  src: local('Arial'), local('Liberation Sans'), local('Helvetica');
-  size-adjust: 86%;
-  ascent-override: 104.7%;
-  descent-override: 34.9%;
-  line-gap-override: 0%;
-}
+/* font di riserva con le metriche vicine ai font veri: evita lo spostamento quando arrivano */
+@font-face { font-family: 'DM Sans Riserva'; src: local('Arial'), local('Liberation Sans'), local('Helvetica'); size-adjust: 104%; ascent-override: 92%; descent-override: 29%; line-gap-override: 0%; }
+@font-face { font-family: 'Bodoni Riserva'; src: local('Georgia'), local('Times New Roman'), local('Liberation Serif'); size-adjust: 96%; ascent-override: 98%; descent-override: 25%; line-gap-override: 0%; }
 
 :root {
   --bosco: #1F3326;
@@ -21,8 +15,8 @@
   --salmone: #CF9A7D; /* solo piccolo accento, da valutare a schermo */
   --ala: linear-gradient(120deg, #3E8C84, #6B4E8C 45%, #D9A441);
 
-  --font-titoli: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
-  --font-testo: 'Alegreya Sans', 'Alegreya Sans Riserva', system-ui, sans-serif;
+  --font-titoli: 'Bodoni Moda Variable', 'Bodoni Riserva', Georgia, 'Times New Roman', serif;
+  --font-testo: 'DM Sans Variable', 'DM Sans Riserva', system-ui, sans-serif;
 
   --t-hero: clamp(3.2rem, 1.2rem + 9vw, 9rem);
   --t-h1: clamp(2.6rem, 1.4rem + 5vw, 5.5rem);
