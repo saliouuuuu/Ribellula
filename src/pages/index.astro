@@ -105,10 +105,10 @@ const discipline = ['Yoga', 'Movimento', 'Somatica', 'Anatomia', 'Neuroscienze',
   <section class="sezione chiara" aria-labelledby="t-chiara">
     <div class="wrap chiara-griglia">
       <figure class="ritratto">
-        <svg class="sole" viewBox="0 0 100 100" fill="none" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="49.6" /></svg>
-        <div class="ritratto-cornice">
-          <Foto ruolo="ritratto-chiara" sizes="(min-width: 60rem) 34rem, 90vw" />
-          <Aurea class="aurea-ritratto" />
+        <div class="ritratto-scena">
+          <Aurea orizzontale class="aurea-ritratto" />
+          <svg class="sole" viewBox="0 0 100 100" fill="none" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="49.6" /></svg>
+          <div class="sagoma"><Foto ruolo="ritratto-sagoma" sizes="(min-width: 60rem) 44rem, 96vw" /></div>
         </div>
         <figcaption class="firma">Chiara Cortese</figcaption>
       </figure>
@@ -385,12 +385,22 @@ const discipline = ['Yoga', 'Movimento', 'Somatica', 'Anatomia', 'Neuroscienze',
 
   /* 03 chiara */
   .chiara-griglia { display: grid; gap: clamp(2.5rem, 6vw, 6rem); align-items: center; }
-  @media (min-width: 60rem) { .chiara-griglia { grid-template-columns: 5fr 6fr; } }
-  .ritratto { position: relative; margin: 0; max-width: 30rem; }
-  .ritratto-cornice { position: relative; --linea: var(--ocra); -webkit-mask-image: linear-gradient(to bottom, transparent, #000 20%, #000 76%, transparent), linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 20%, #000 76%, transparent), linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); -webkit-mask-composite: source-in; mask-composite: intersect; }
-  .sole { position: absolute; left: 50%; top: 48%; width: 150%; aspect-ratio: 1; translate: -50% -50%; stroke: var(--ocra); stroke-width: .25; opacity: .55; pointer-events: none; }
-  .ritratto-cornice :global(.foto), .ritratto-cornice :global(img) { display: block; width: 100%; height: auto; }
-  .ritratto-cornice :global(img) { aspect-ratio: 618 / 1000 !important; }
+  @media (min-width: 60rem) { .chiara-griglia { grid-template-columns: 7fr 5fr; } }
+  /* Chiara esce dal cerchio solare, sopra la spirale aurea: nessuna cornice, la roccia si dissolve nella carta */
+  .ritratto { position: relative; margin: 0; width: 100%; }
+  .ritratto-scena { position: relative; aspect-ratio: 1000 / 618; --linea: var(--ocra); }
+  .sole { position: absolute; left: 47%; top: 50%; height: 104%; aspect-ratio: 1; translate: -50% -50%; stroke: var(--ocra); stroke-width: .35; opacity: .8; pointer-events: none; }
+  .sagoma { position: absolute; left: 50%; bottom: -12%; width: 114%; translate: -50% 0; }
+  .chiara { overflow-x: clip; }
+  .sagoma :global(.foto), .sagoma :global(img) { display: block; width: 100%; height: auto; }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .sagoma { animation-name: esce; animation-duration: auto; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: view(); animation-range: entry 10% cover 45%; }
+      .sole { animation-name: sorge; animation-duration: auto; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: view(); animation-range: entry 0% cover 50%; }
+      @keyframes esce { from { transform: translate3d(0, 9%, 0); opacity: .2; } to { transform: none; opacity: 1; } }
+      @keyframes sorge { from { transform: scale(.82); opacity: 0; } to { transform: none; opacity: .8; } }
+    }
+  }
   .firma { position: absolute; left: -.5rem; bottom: 12%; writing-mode: vertical-rl; transform: rotate(180deg); font: 700 .72rem/1 var(--font-testo); letter-spacing: .28em; text-transform: uppercase; color: var(--terra); }
   @media (min-width: 60rem) { .firma { left: -2.25rem; } }
   .chiara-testo h2 { font-size: clamp(2.4rem, 1.3rem + 3.8vw, 5rem); }

@@ -79,5 +79,11 @@
     "cartella": "foto",
     "alt": "Chiara in equilibrio su uno scoglio sul mare, al tramonto",
     "proporzione": "16 / 9"
+  },
+  "ritratto-sagoma": {
+    "file": "ritratto-sagoma",
+    "cartella": "foto",
+    "alt": "Chiara accovacciata su uno scoglio, con le mani appoggiate alla roccia e lo sguardo di lato",
+    "proporzione": "1536 / 1102"
   }
 }
