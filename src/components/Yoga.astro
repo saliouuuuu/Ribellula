@@ -1,0 +1,67 @@
+---
+// Elementi di yoga disegnati a linea (SVG, nessuna immagine): mandala (ruota del sole), loto, fasi lunari, respiro.
+// Decorativi (aria-hidden). Stesso tratto sottile del marchio; il colore è quello del testo (currentColor).
+interface Props { tipo: 'mandala' | 'loto' | 'lune' | 'luna' | 'respiro'; class?: string }
+const { tipo, class: cls } = Astro.props;
+const petalo = (l: number, w: number) => `M0 0C${-w} ${-l * .35} ${-w} ${-l * .75} 0 ${-l}C${w} ${-l * .75} ${w} ${-l * .35} 0 0Z`;
+const giri = (n: number, off = 0) => Array.from({ length: n }, (_, i) => (360 / n) * i + off);
+// fasi lunari: nuova, crescente, primo quarto, gibbosa, piena (r = raggio, k = semiasse dell'ellisse)
+const lune = [
+  { d: '' },
+  { d: 'M0 -14A14 14 0 0 1 0 14A7 14 0 0 0 0 -14Z' },
+  { d: 'M0 -14A14 14 0 0 1 0 14Z' },
+  { d: 'M0 -14A14 14 0 0 1 0 14A7 14 0 0 1 0 -14Z' },
+  { d: 'M0 -14A14 14 0 1 1 0 14A14 14 0 1 1 0 -14Z' },
+];
+---
+{tipo === 'mandala' && (
+  <svg class={cls} viewBox="-100 -100 200 200" fill="none" stroke="currentColor" stroke-width=".5" stroke-linejoin="round" aria-hidden="true" focusable="false">
+    <circle r="98" /><circle r="92" stroke-dasharray="1 3" /><circle r="52" /><circle r="14" />
+    <g>{giri(16).map((a) => <path d={petalo(90, 13)} transform={`rotate(${a})`} />)}</g>
+    <g>{giri(16, 11.25).map((a) => <path d={petalo(60, 9)} transform={`rotate(${a})`} />)}</g>
+    <g>{giri(8).map((a) => <path d={petalo(30, 6)} transform={`rotate(${a})`} />)}</g>
+    <g stroke-width=".35">{giri(32).map((a) => <path d="M0 -98V-103" transform={`rotate(${a})`} />)}</g>
+  </svg>
+)}
+{tipo === 'loto' && (
+  <svg class={cls} viewBox="-60 -70 120 100" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false">
+    <g transform="translate(0 20)">
+      {[-62, 62].map((a) => <path d={petalo(52, 12)} transform={`rotate(${a})`} />)}
+      {[-36, 36].map((a) => <path d={petalo(66, 14)} transform={`rotate(${a})`} />)}
+      <path d={petalo(78, 15)} />
+    </g>
+    <path d="M-52 24Q0 38 52 24" stroke-width=".7" /><path d="M-34 30Q0 42 34 30" stroke-width=".7" opacity=".6" />
+  </svg>
+)}
+{tipo === 'lune' && (
+  <svg class={cls} viewBox="0 0 220 28" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true" focusable="false">
+    {lune.map((l, i) => (
+      <g transform={`translate(${14 + i * 48} 14) scale(.86)`}>
+        <circle r="14" />
+        {l.d && <path d={l.d} fill="currentColor" stroke="none" />}
+      </g>
+    ))}
+  </svg>
+)}
+{tipo === 'luna' && (
+  <svg class={cls} viewBox="-30 -30 60 60" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true" focusable="false">
+    <circle r="27" stroke-width=".6" />
+    <path d="M0 -19A19 19 0 1 0 0 19A9 19 0 0 1 0 -19Z" fill="currentColor" stroke="none" />
+    <path d="M16 -14l1.2 3.6 3.6 1.2-3.6 1.2-1.2 3.6-1.2-3.6-3.6-1.2 3.6-1.2z" fill="currentColor" stroke="none" />
+  </svg>
+)}
+{tipo === 'respiro' && (
+  <svg class={cls} viewBox="-100 -100 200 200" fill="none" stroke="currentColor" stroke-width=".6" aria-hidden="true" focusable="false">
+    <circle class="r-guida" r="96" stroke-dasharray="1 4" />
+    <circle class="r-alone" r="70" />
+    <circle class="r-cuore" r="70" fill="currentColor" stroke="none" />
+  </svg>
+)}
+<style>
+  .r-guida { transform-origin: 0 0; animation: gira 120s linear infinite; }
+  .r-alone { transform-origin: 0 0; animation: respira 10s ease-in-out infinite; }
+  .r-cuore { transform-origin: 0 0; opacity: .12; animation: respira 10s ease-in-out infinite; }
+  @keyframes gira { to { transform: rotate(360deg); } }
+  @keyframes respira { 0% { transform: scale(.5); } 40% { transform: scale(1); } 100% { transform: scale(.5); } }
+  @media (prefers-reduced-motion: reduce) { .r-guida, .r-alone, .r-cuore { animation: none; transform: scale(.8); } }
+</style>
