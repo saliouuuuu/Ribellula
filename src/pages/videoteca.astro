@@ -2,11 +2,11 @@
 import Base from '../layouts/Base.astro';
 import PaginaTesta from '../components/PaginaTesta.astro';
 import Bottone from '../components/Bottone.astro';
-import { link } from '../config/payhip';
+import { link, prezzo, faqAccesso } from '../config/payhip';
 const faq = [
   { d: 'Abbonamento o pacchetto: che differenza c\'è?', r: 'Con l\'abbonamento mensile vedi tutta la videoteca, comprese le lezioni nuove. Il pacchetto raccoglie le registrazioni delle lezioni su Zoom e lo paghi una volta sola, senza rinnovi.' },
   { d: 'Come prenoto un workshop?', r: 'Scrivimi su WhatsApp: ti rispondo con i dettagli e con il modo per confermare il posto.' },
-  { d: 'Come accedo e come disdico?', r: '[DA CLIENTE: accesso ai video e disdetta su Payhip]' },
+  { d: 'Come accedo e come disdico?', r: faqAccesso || '[DA CLIENTE: accesso ai video e disdetta su Payhip]' },
 ];
 ---
 <Base titolo="Videoteca" descrizione="La videoteca online di Ribellula: lezioni registrate di yoga, movimento e somatica, sempre con te.">
@@ -21,13 +21,13 @@ const faq = [
       <div class="formule">
         <article>
           <h2>Abbonamento mensile</h2>
-          <p class="prezzo"><span class="da-cliente">[DA CLIENTE: prezzo]</span></p>
+          <p class="prezzo">{prezzo('abbonamento') ?? <span class="da-cliente">[DA CLIENTE: prezzo]</span>}</p>
           <p>Tutta la videoteca, sempre disponibile, con le lezioni nuove man mano che escono.</p>
           <Bottone href={link('abbonamento')} segnaposto="[DA CLIENTE: link Payhip abbonamento]" esterno>Scegli l'abbonamento</Bottone>
         </article>
         <article>
           <h2>Pacchetto lezioni</h2>
-          <p class="prezzo"><span class="da-cliente">[DA CLIENTE: prezzo]</span></p>
+          <p class="prezzo">{prezzo('pacchetto') ?? <span class="da-cliente">[DA CLIENTE: prezzo]</span>}</p>
           <p>Le lezioni registrate su Zoom. Paghi una volta sola, senza rinnovo.</p>
           <Bottone href={link('pacchetto')} segnaposto="[DA CLIENTE: link Payhip pacchetto]" tipo="secondario" esterno>Scegli il pacchetto</Bottone>
         </article>
