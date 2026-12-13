@@ -54,6 +54,7 @@ const discipline = ['Yoga', 'Movimento', 'Somatica', 'Anatomia', 'Neuroscienze',
 
   <!-- 02 · PRATICHE -->
   <section id="s-pratiche" class="sezione pratiche" aria-labelledby="t-prat">
+    <div class="fl fl-sassi" aria-hidden="true"><div class="fl-b"><Natura nome="fl-sassi" w={[600, 1000]} sizes="(min-width: 60rem) 24rem, 40vw" /></div></div>
     <div class="wrap">
       <figure class="stampa">
         <Foto ruolo="affondo-chiara" sizes="(min-width: 60rem) 62rem, 100vw" />
@@ -71,6 +72,7 @@ const discipline = ['Yoga', 'Movimento', 'Somatica', 'Anatomia', 'Neuroscienze',
 
   <!-- 03 · CHIARA -->
   <section id="s-chiara" class="sezione chiara" aria-labelledby="t-chiara">
+    <div class="fl fl-legno" aria-hidden="true"><div class="fl-b"><Natura nome="fl-legno" w={[600, 1000]} sizes="(min-width: 60rem) 26rem, 46vw" /></div></div>
     <div class="wrap chiara-griglia">
       <figure class="ritratto">
         <div class="ritratto-scena">
@@ -101,6 +103,7 @@ const discipline = ['Yoga', 'Movimento', 'Somatica', 'Anatomia', 'Neuroscienze',
 
   <!-- 04 · VIDEOTECA -->
   <section class="videoteca" aria-labelledby="t-video">
+    <div class="fl fl-sfera" aria-hidden="true"><div class="fl-b"><Natura nome="fl-sfera" w={[600, 1000]} sizes="(min-width: 60rem) 28rem, 50vw" /></div></div>
     <div class="wrap video-dentro">
       <h2 id="t-video" class="rivela">Pratica quando vuoi.</h2>
       <p class="rivela video-intro">Le lezioni registrate, sempre con te. Paghi online e guardi subito, anche dal telefono.</p>
@@ -130,6 +133,7 @@ const discipline = ['Yoga', 'Movimento', 'Somatica', 'Anatomia', 'Neuroscienze',
 
   <!-- 05 · ESPERIENZE -->
   <section id="s-esp" class="sezione esperienze" aria-labelledby="t-esp">
+    <div class="fl fl-isola" aria-hidden="true"><div class="fl-b"><Natura nome="fl-isola" w={[600, 1000]} sizes="(min-width: 60rem) 22rem, 40vw" /></div></div>
     <div class="sfondo-foto sf-esp" aria-hidden="true"><Foto ruolo="esperienze-chiara" riempi decorativa sizes="100vw" /></div>
     <div class="wrap esp-griglia">
       <div>
@@ -194,6 +198,23 @@ const discipline = ['Yoga', 'Movimento', 'Somatica', 'Anatomia', 'Neuroscienze',
   <div class="filo" aria-hidden="true"><i><Libellula cerchio={false} stella={false} /></i></div>
 </Base>
 <style>
+  /* oggetti botanici che fluttuano: il bianco sparisce nella carta (multiply), ognuno scorre a una velocità diversa */
+  :is(.pratiche, .chiara, .videoteca, .esperienze) { position: relative; }
+  :is(.pratiche, .chiara, .videoteca, .esperienze) > .wrap { position: relative; }
+  .fl { position: absolute; pointer-events: none; mix-blend-mode: multiply; --da: 5rem; --a: -5rem; }
+  .fl :global(img) { display: block; width: 100%; height: auto; }
+  .fl-b { animation: galleggia 7s ease-in-out infinite alternate; }
+  @keyframes galleggia { from { transform: translate3d(0, -.6rem, 0) rotate(-1.5deg); } to { transform: translate3d(0, .6rem, 0) rotate(1.5deg); } }
+  .fl-sassi { width: clamp(7rem, 24vw, 20rem); right: clamp(-1rem, -1vw, 0rem); top: clamp(11rem, 46vw, 26rem); }
+  .fl-legno { width: clamp(8rem, 30vw, 20rem); right: -2.5rem; bottom: 1rem; --da: 9rem; --a: -9rem; }
+  .fl-sfera { width: clamp(7rem, 30vw, 24rem); right: clamp(-1.5rem, -2vw, 2rem); top: clamp(-3rem, 8vw, 12rem); --da: 3rem; --a: -3rem; }
+  .fl-isola { width: clamp(8rem, 32vw, 20rem); left: clamp(-1rem, 46vw, 40rem); top: -2rem; --da: 7rem; --a: -7rem; }
+  .fl-legno .fl-b { animation-duration: 9s; } .fl-isola .fl-b { animation-duration: 6s; }
+  @supports (animation-timeline: view()) {
+    :global(.js) .fl { animation-name: fl-scorre; animation-duration: auto; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
+  }
+  @keyframes fl-scorre { from { transform: translate3d(0, var(--da), 0); } to { transform: translate3d(0, var(--a), 0); } }
+  @media (prefers-reduced-motion: reduce) { .fl, .fl-b { animation: none !important; } }
   /* barra di avanzamento (mobile) e indice delle sezioni (desktop) */
   .avanza { position: fixed; left: 0; right: 0; top: 0; height: 3px; z-index: 60; background: var(--ambra); transform-origin: left; transform: scaleX(0); pointer-events: none; }
   @supports (animation-timeline: scroll()) { .avanza { animation-name: avanza; animation-duration: auto; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: scroll(root); } }
