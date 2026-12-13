@@ -3,7 +3,6 @@ import Base from '../layouts/Base.astro';
 import Bottone from '../components/Bottone.astro';
 import Foto from '../components/Foto.astro';
 import Libellula from '../components/Libellula.astro';
-import Yoga from '../components/Yoga.astro';
 import FasiLunari from '../components/FasiLunari.astro';
 import Aurea from '../components/Aurea.astro';
 import Natura from '../components/Natura.astro';
@@ -11,9 +10,6 @@ import { contatti } from '../config/contatti';
 import esperienze from '../data/esperienze.json';
 import Hero from '../components/Hero.astro';
 import { link } from '../config/payhip';
-// otto lune in orbita sul cerchio solare (stesso terminatore della sezione lunare)
-const lunaPiccola = (p: number) => { const R = 3.9, q = p > .5 ? 1 - p : p, c = Math.cos(2 * Math.PI * q), rx = Math.abs(c) * R, sw = c > 0 ? 0 : 1; return { d: `M0 ${-R}A${R} ${R} 0 0 0 0 ${R}A${rx.toFixed(2)} ${R} 0 0 ${sw} 0 ${-R}Z`, R, specchia: p > .5 }; };
-const orbita = Array.from({ length: 8 }, (_, i) => { const a = (i / 8) * Math.PI * 2 - Math.PI / 2; return { x: +(50 + 49.6 * Math.cos(a)).toFixed(2), y: +(50 + 49.6 * Math.sin(a)).toFixed(2), l: lunaPiccola(i / 8) }; });
 const discipline = ['Yoga', 'Movimento', 'Somatica', 'Anatomia', 'Neuroscienze', 'Ayurveda'];
 ---
 <Base titolo="Ribellula" descrizione="Yoga, movimento e somatica con Chiara Cortese. Ad Alba e online." heroHeader>
@@ -25,10 +21,6 @@ const discipline = ['Yoga', 'Movimento', 'Somatica', 'Anatomia', 'Neuroscienze',
 
   <!-- 01 · FILOSOFIA: si scende dal sentiero nel buio, la parola esce dal muschio -->
   <section class="soglia" aria-labelledby="t-filo" data-buio>
-    <div class="nebbia-s nebbia-alta" aria-hidden="true"><picture>
-      <source type="image/avif" srcset="/img/hero/hero-nebbia-800.avif 800w, /img/hero/hero-nebbia-1600.avif 1600w" sizes="140vw" />
-      <img src="/img/hero/hero-nebbia-1600.webp" alt="" width="1672" height="941" loading="lazy" decoding="async" />
-    </picture></div>
     <div class="parola" aria-hidden="true">
       <span class="parola-testo">limite</span>
       <div class="lente"></div>
@@ -41,11 +33,6 @@ const discipline = ['Yoga', 'Movimento', 'Somatica', 'Anatomia', 'Neuroscienze',
       </div>
     </div>
 
-    <div class="ragnatela-s" aria-hidden="true"><picture>
-      <source type="image/avif" srcset="/img/hero/hero-ragnatela-800.avif 800w, /img/hero/hero-ragnatela-1600.avif 1600w" sizes="60vw" />
-      <img src="/img/hero/hero-ragnatela-1600.webp" alt="" width="1672" height="941" loading="lazy" decoding="async" />
-    </picture></div>
-    <div class="lucciole-s" aria-hidden="true">{Array.from({ length: 9 }, (_, i) => <i class={`l l${i + 1}`}></i>)}</div>
 
     <div class="wrap soglia-testo">
       <h2 id="t-filo" class="manifesto rivela">
@@ -55,26 +42,12 @@ const discipline = ['Yoga', 'Movimento', 'Somatica', 'Anatomia', 'Neuroscienze',
       <div class="soglia-griglia">
         <figure class="felce">
           <Foto ruolo="dettaglio-felce" sizes="(min-width: 60rem) 22rem, 70vw" />
-          <svg class="felce-anello" viewBox="0 0 200 200" fill="none" aria-hidden="true" focusable="false"><circle cx="100" cy="100" r="99" stroke="currentColor" stroke-width=".5" /><path d="M100 0l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="var(--ambra)" /></svg>
         </figure>
-        <p class="filo-p rivela">Davanti a qualcosa di difficile, il cervello non aspetta di scoprire cosa succederà. <span>Predice. Anticipa. Costruisce possibilità.</span></p>
+        <p class="filo-p rivela">Davanti a qualcosa di difficile, il cervello non aspetta di scoprire cosa succederà: prova a prevederlo.</p>
       </div>
     </div>
 
     <div class="radura">
-      <div class="bokeh-s" aria-hidden="true"><picture>
-        <source type="image/avif" srcset="/img/hero/hero-bokeh-1-800.avif 800w, /img/hero/hero-bokeh-1-1600.avif 1600w" sizes="100vw" />
-        <img src="/img/hero/hero-bokeh-1-1600.webp" alt="" width="1672" height="941" loading="lazy" decoding="async" />
-      </picture></div>
-      <div class="radura-luce" aria-hidden="true"><picture>
-        <source type="image/avif" srcset="/img/hero/hero-raggi-800.avif 800w, /img/hero/hero-raggi-1600.avif 1600w" sizes="100vw" />
-        <img src="/img/hero/hero-raggi-1600.webp" alt="" width="1672" height="941" loading="lazy" decoding="async" />
-      </picture></div>
-      <div class="domanda-w"><div class="mandala" aria-hidden="true"><Yoga tipo="mandala" /></div><p class="domanda rivela">Ma quel “no” <br />è davvero un <em>limite?</em></p></div>
-      <div class="nebbia-s nebbia-bassa" aria-hidden="true"><picture>
-        <source type="image/avif" srcset="/img/hero/hero-nebbia-800.avif 800w, /img/hero/hero-nebbia-1600.avif 1600w" sizes="140vw" />
-        <img src="/img/hero/hero-nebbia-1600.webp" alt="" width="1672" height="941" loading="lazy" decoding="async" />
-      </picture></div>
       <ul class="discipline rivela" aria-label="Le discipline che unisco">
         {discipline.map((d) => <li>{d}</li>)}
       </ul>
@@ -87,21 +60,14 @@ const discipline = ['Yoga', 'Movimento', 'Somatica', 'Anatomia', 'Neuroscienze',
     <div class="wrap">
       <figure class="stampa">
         <Foto ruolo="affondo-chiara" sizes="(min-width: 60rem) 62rem, 100vw" />
-        <Aurea orizzontale class="aurea-stampa" />
-        <div class="farf f-6" aria-hidden="true"><div class="ali"><Natura nome="farfalla-4" w={[360]} sizes="3.4rem" /></div></div>
       </figure>
       <div class="testa-sez">
-        <p class="etichetta rivela"><span class="num">02</span>Le pratiche</p>
-        <h2 id="t-prat" class="rivela">Tre modi per <em>praticare.</em></h2>
-        <div class="respiro" aria-hidden="true">
-          <Yoga tipo="respiro" class="respiro-svg" />
-          <span class="r-in">inspira</span><span class="r-out">espira</span>
-        </div>
+        <h2 id="t-prat" class="rivela">Tre modi per praticare.</h2>
       </div>
       <ol class="indice">
-        <li class="rivela"><a href="/lezioni"><span class="n">01</span><Yoga tipo="loto" class="ico" /><span class="anteprima" aria-hidden="true"><Foto ruolo="pratica-dal-vivo" decorativa sizes="8rem" /></span><span class="t">Lezioni dal vivo</span><span class="d">Ad Alba, da Lyra Benessere &amp; Saune.</span><span class="m">Alba (CN)</span><span class="f" aria-hidden="true">→</span></a></li>
-        <li class="rivela"><a href="/lezioni"><span class="n">02</span><Yoga tipo="luna" class="ico" /><span class="anteprima" aria-hidden="true"><Foto ruolo="pratica-online" decorativa sizes="8rem" /></span><span class="t">Online</span><span class="d"><span class="da-cliente">[DA CLIENTE: lezioni online dal vivo]</span></span><span class="m">Online</span><span class="f" aria-hidden="true">→</span></a></li>
-        <li class="rivela"><a href="/videoteca"><span class="n">03</span><Yoga tipo="mandala" class="ico" /><span class="anteprima" aria-hidden="true"><Foto ruolo="pratica-videoteca" decorativa sizes="8rem" /></span><span class="t">Videoteca</span><span class="d">Le lezioni registrate, sempre con te.</span><span class="m">Quando vuoi</span><span class="f" aria-hidden="true">→</span></a></li>
+        <li class="rivela"><a href="/lezioni"><span class="anteprima" aria-hidden="true"><Foto ruolo="pratica-dal-vivo" decorativa sizes="8rem" /></span><span class="t">Lezioni dal vivo</span><span class="d">Ad Alba, da Lyra Benessere &amp; Saune.</span><span class="m">Alba (CN)</span><span class="f" aria-hidden="true">→</span></a></li>
+        <li class="rivela"><a href="/lezioni"><span class="anteprima" aria-hidden="true"><Foto ruolo="pratica-online" decorativa sizes="8rem" /></span><span class="t">Online</span><span class="d"><span class="da-cliente">[DA CLIENTE: lezioni online dal vivo]</span></span><span class="m">Online</span><span class="f" aria-hidden="true">→</span></a></li>
+        <li class="rivela"><a href="/videoteca"><span class="anteprima" aria-hidden="true"><Foto ruolo="pratica-videoteca" decorativa sizes="8rem" /></span><span class="t">Videoteca</span><span class="d">Le lezioni registrate, sempre con te.</span><span class="m">Quando vuoi</span><span class="f" aria-hidden="true">→</span></a></li>
       </ol>
     </div>
   </section>
@@ -112,52 +78,40 @@ const discipline = ['Yoga', 'Movimento', 'Somatica', 'Anatomia', 'Neuroscienze',
       <figure class="ritratto">
         <div class="ritratto-scena">
           <Aurea orizzontale class="aurea-ritratto" />
-          <div class="sole" aria-hidden="true">
-            <svg class="anello" viewBox="0 0 100 100" fill="none" focusable="false"><circle cx="50" cy="50" r="49.6" /></svg>
-            <svg class="orbita" viewBox="0 0 100 100" fill="none" focusable="false">
-              {orbita.map((o) => (
-                <g transform={`translate(${o.x} ${o.y})`}>
-                  <circle r={o.l.R + .5} fill="var(--carta)" stroke="var(--ocra)" stroke-width=".35" />
-                  <circle r={o.l.R} fill="var(--ocra)" />
-                  <g transform={o.l.specchia ? 'scale(-1 1)' : undefined}><path d={o.l.d} fill="var(--carta)" /></g>
-                </g>
-              ))}
-            </svg>
-          </div>
           <div class="sagoma"><Foto ruolo="ritratto-sagoma" sizes="(min-width: 60rem) 44rem, 96vw" /></div>
           <div class="natura-r" aria-hidden="true">
             <div class="muschio-r"><Natura nome="muschio" w={[800, 1600]} sizes="(min-width: 60rem) 46rem, 110vw" /></div>
             <div class="oscilla r-a" style="--d:-2s"><Natura nome="ramo-6" w={[600]} sizes="12rem" /></div>
             <div class="oscilla r-b" style="--d:-5s"><Natura nome="ramo-1" w={[600]} sizes="10rem" /></div>
             <div class="oscilla r-c" style="--d:-1s"><Natura nome="ramo-2" w={[600]} sizes="10rem" /></div>
-            <div class="farf f-1"><div class="ali"><Natura nome="farfalla-1" w={[360]} sizes="5rem" /></div></div>
-            <div class="farf f-2"><div class="ali"><Natura nome="farfalla-3" w={[360]} sizes="4rem" /></div></div>
           </div>
         </div>
         <figcaption class="firma">Chiara Cortese</figcaption>
       </figure>
       <div class="chiara-testo">
-        <p class="etichetta rivela"><span class="num">03</span>Chi sono</p>
-        <h2 id="t-chiara" class="rivela">Ciao, sono <em>Chiara.</em></h2>
+        <h2 id="t-chiara" class="rivela">Ciao, sono Chiara.</h2>
         <p class="rivela grande">Insegno yoga e movimento ad Alba, dal vivo e online. Unisco la pratica all'anatomia, alle neuroscienze e all'ayurveda, per capire come sentiamo, come rispondiamo e dove lasciare andare la tensione che non serve.</p>
-        <ul class="parole rivela" aria-label="Le parole della mia pratica"><li>Percezione</li><li>Anatomia</li><li>Varianti</li></ul>
         <a class="link-freccia scuro-link rivela" href="/chi-sono">La mia storia <span aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
 
+  <!-- titolo botanico: la parola dietro la campana sul muschio -->
+  <section class="botanica" aria-labelledby="t-resp">
+    <h2 id="t-resp" class="b-parola">respira</h2>
+    <div class="b-campana" aria-hidden="true"><Natura nome="campana" w={[800, 1600]} sizes="(min-width: 60rem) 56rem, 118vw" /></div>
+  </section>
+
   <!-- 04 · VIDEOTECA -->
   <section class="videoteca" aria-labelledby="t-video">
     <div class="video-foto svela" aria-hidden="true"><Foto ruolo="videoteca" riempi decorativa sizes="100vw" /></div>
-    <div class="campana" aria-hidden="true"><Natura nome="campana" w={[800, 1600]} sizes="(min-width: 60rem) 46rem, 120vw" /></div>
     <div class="wrap video-dentro">
-      <p class="etichetta rivela"><span class="num">04</span>Videoteca online</p>
-      <h2 id="t-video" class="rivela">Pratica, <em>quando</em> vuoi.</h2>
+      <h2 id="t-video" class="rivela">Pratica quando vuoi.</h2>
       <p class="rivela video-intro">Le lezioni registrate, sempre con te. Paghi online e guardi subito, anche dal telefono.</p>
       <ol class="passi">
-        <li class="rivela"><span>01</span><strong>Scegli</strong> abbonamento o pacchetto.</li>
-        <li class="rivela"><span>02</span><strong>Paghi</strong> online.</li>
-        <li class="rivela"><span>03</span><strong>Guardi</strong> subito, anche dal telefono.</li>
+        <li class="rivela"><strong>Scegli</strong> abbonamento o pacchetto.</li>
+        <li class="rivela"><strong>Paghi</strong> online.</li>
+        <li class="rivela"><strong>Guardi</strong> subito, anche dal telefono.</li>
       </ol>
       <div class="formule">
         <div class="formula rivela">
@@ -181,14 +135,9 @@ const discipline = ['Yoga', 'Movimento', 'Somatica', 'Anatomia', 'Neuroscienze',
   <!-- 05 · ESPERIENZE -->
   <section class="sezione esperienze" aria-labelledby="t-esp">
     <div class="sfondo-foto sf-esp" aria-hidden="true"><Foto ruolo="esperienze-chiara" riempi decorativa sizes="100vw" /></div>
-    <div class="farf-sez" aria-hidden="true">
-      <div class="farf f-3"><div class="ali"><Natura nome="farfalla-2" w={[360]} sizes="4rem" /></div></div>
-      <div class="farf f-4"><div class="ali"><Natura nome="farfalla-4" w={[360]} sizes="3.4rem" /></div></div>
-    </div>
     <div class="wrap esp-griglia">
       <div>
-        <p class="etichetta rivela"><span class="num">05</span>Esperienze dal vivo</p>
-        <h2 id="t-esp" class="rivela">Workshop <em>ed</em> eventi.</h2>
+        <h2 id="t-esp" class="rivela">Workshop ed eventi.</h2>
         <a class="link-freccia scuro-link rivela" href="/esperienze">Tutte le esperienze <span aria-hidden="true">→</span></a>
       </div>
       <div class="prossimo rivela">
@@ -211,12 +160,8 @@ const discipline = ['Yoga', 'Movimento', 'Somatica', 'Anatomia', 'Neuroscienze',
   <!-- 06 · APPUNTI -->
   <section class="sezione appunti" aria-labelledby="t-app">
     <div class="sfondo-foto" aria-hidden="true"><Foto ruolo="appunti" riempi decorativa sizes="100vw" /></div>
-    <div class="farf-sez" aria-hidden="true">
-      <div class="farf f-5"><div class="ali"><Natura nome="farfalla-3" w={[360]} sizes="4rem" /></div></div>
-    </div>
     <div class="wrap app-riga">
-      <p class="etichetta rivela"><span class="num">06</span>Appunti</p>
-      <h2 id="t-app" class="rivela">Appunti dal <em>corpo.</em></h2>
+      <h2 id="t-app" class="rivela">Appunti dal corpo.</h2>
       <p class="rivela"><span class="da-cliente">[DA CLIENTE: primi articoli]</span></p>
       <a class="link-freccia rivela" href="/appunti">Vai agli appunti <span aria-hidden="true">→</span></a>
     </div>
@@ -226,8 +171,7 @@ const discipline = ['Yoga', 'Movimento', 'Somatica', 'Anatomia', 'Neuroscienze',
   <section class="chiusura" aria-labelledby="t-news">
     <div class="wrap chiusura-dentro">
       <Libellula class="ch-libellula rivela" />
-      <p class="etichetta rivela"><span class="num">07</span>Newsletter</p>
-      <h2 id="t-news" class="rivela">Ricevi gli appunti e le <em>novità.</em></h2>
+      <h2 id="t-news" class="rivela">Ricevi appunti e novità.</h2>
       <p class="rivela"><span class="da-cliente">[DA CLIENTE: provider e testo dell'invito]</span></p>
       <div class="video-azioni rivela">
         <Bottone href={link('negozio')} segnaposto="[DA CLIENTE: link Payhip]" esterno>Entra nella videoteca</Bottone>
@@ -244,6 +188,11 @@ const discipline = ['Yoga', 'Movimento', 'Somatica', 'Anatomia', 'Neuroscienze',
   <div class="filo" aria-hidden="true"><i><Libellula cerchio={false} stella={false} /></i></div>
 </Base>
 <style>
+  .botanica { position: relative; overflow: hidden; background: var(--carta); padding: clamp(4rem, 10vw, 8rem) 0 0; text-align: center; }
+  .b-parola { margin: 0; font: 400 clamp(6.5rem, 30vw, 27rem)/.8 var(--font-titoli); font-variation-settings: 'opsz' 96; letter-spacing: -.045em; color: var(--bosco); }
+  .b-campana { position: relative; width: 150%; margin: -1.6rem 0 0 -25%; }
+  @media (min-width: 48rem) { .b-campana { width: 100%; margin: clamp(-7rem, -11vw, -3rem) 0 0; } }
+  .b-campana :global(img) { display: block; width: 100%; height: auto; }
   em { font-style: italic; font-weight: 300; }
   h2 { font-weight: 350; }
   .sezione { padding-block: clamp(5rem, 11vw, 10rem); }
@@ -363,17 +312,17 @@ const discipline = ['Yoga', 'Movimento', 'Somatica', 'Anatomia', 'Neuroscienze',
   .testa-sez h2 { font-size: clamp(2.2rem, 1.2rem + 3.6vw, 4.6rem); margin: 0; }
   .indice { list-style: none; padding: 0; margin: clamp(2.5rem, 6vw, 5rem) 0 0; border-top: 1px solid color-mix(in srgb, var(--bosco) 30%, transparent); }
   .indice li { border-bottom: 1px solid color-mix(in srgb, var(--bosco) 30%, transparent); }
-  .indice a { position: relative; display: grid; grid-template-columns: 3.6rem 1fr auto; gap: .35rem 1rem; align-items: baseline; padding: clamp(1.4rem, 3vw, 2.4rem) .25rem; color: var(--inchiostro); text-decoration: none; overflow: hidden; isolation: isolate; }
-  @media (min-width: 60rem) { .indice a { grid-template-columns: 5rem 1.3fr 1.4fr .6fr 2rem; } }
+  .indice a { position: relative; display: grid; grid-template-columns: 1fr auto; gap: .35rem 1rem; align-items: baseline; padding: clamp(1.4rem, 3vw, 2.4rem) .25rem; color: var(--inchiostro); text-decoration: none; overflow: hidden; isolation: isolate; }
+  @media (min-width: 60rem) { .indice a { grid-template-columns: 1.3fr 1.4fr .6fr 2rem; } }
   .indice a::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--bosco); transform: scaleY(0); transform-origin: bottom; transition: transform .6s var(--ease); }
   .indice a:hover::before, .indice a:focus-visible::before { transform: scaleY(1); }
   .indice a:hover, .indice a:focus-visible { color: var(--carta); }
   .indice .n { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .indice .t { font: 400 clamp(1.9rem, 1.2rem + 2.6vw, 3.6rem)/1 var(--font-titoli); font-variation-settings: 'opsz' 28; letter-spacing: -.015em; transition: transform .6s var(--ease); }
   .indice a:hover .t { transform: translateX(.6rem); }
-  .indice .d { grid-column: 2 / -1; font-size: 1.05rem; color: inherit; opacity: .85; }
+  .indice .d { grid-column: 1 / -1; font-size: 1.05rem; color: inherit; opacity: .85; }
   .indice .m { display: none; font: 700 .75rem/1 var(--font-testo); letter-spacing: .16em; text-transform: uppercase; opacity: .7; }
-  .indice .f { grid-row: 1; grid-column: 3; font-size: 1.5rem; transition: transform .5s var(--ease); }
+  .indice .f { grid-row: 1; grid-column: 2; font-size: 1.5rem; transition: transform .5s var(--ease); }
   @media (min-width: 60rem) { .indice .d { grid-column: auto; } .indice .m { display: block; } .indice .f { grid-row: auto; grid-column: auto; justify-self: end; } }
   .indice a:hover .f { transform: translateX(.4rem) rotate(-45deg); color: var(--ambra); }
 
