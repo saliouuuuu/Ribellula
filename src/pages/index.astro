@@ -20,7 +20,7 @@ const discipline = ['Yoga', 'Movimento', 'Somatica', 'Anatomia', 'Neuroscienze',
   <Hero />
 
   <!-- 01 · FILOSOFIA: si scende dal sentiero nel buio, la parola esce dal muschio -->
-  <section class="soglia" aria-labelledby="t-filo" data-buio>
+  <section id="s-filo" class="soglia" aria-labelledby="t-filo" data-buio>
     <div class="parola" aria-hidden="true">
       <span class="parola-testo">limite</span>
       <div class="lente"></div>
@@ -40,9 +40,6 @@ const discipline = ['Yoga', 'Movimento', 'Somatica', 'Anatomia', 'Neuroscienze',
         <span class="m-serif">E limiti che iniziano <em>molto prima.</em></span>
       </h2>
       <div class="soglia-griglia">
-        <figure class="felce">
-          <Foto ruolo="dettaglio-felce" sizes="(min-width: 60rem) 22rem, 70vw" />
-        </figure>
         <p class="filo-p rivela">Davanti a qualcosa di difficile, il cervello non aspetta di scoprire cosa succederà: prova a prevederlo.</p>
       </div>
     </div>
@@ -56,7 +53,7 @@ const discipline = ['Yoga', 'Movimento', 'Somatica', 'Anatomia', 'Neuroscienze',
   </section>
 
   <!-- 02 · PRATICHE -->
-  <section class="sezione pratiche" aria-labelledby="t-prat">
+  <section id="s-pratiche" class="sezione pratiche" aria-labelledby="t-prat">
     <div class="wrap">
       <figure class="stampa">
         <Foto ruolo="affondo-chiara" sizes="(min-width: 60rem) 62rem, 100vw" />
@@ -73,7 +70,7 @@ const discipline = ['Yoga', 'Movimento', 'Somatica', 'Anatomia', 'Neuroscienze',
   </section>
 
   <!-- 03 · CHIARA -->
-  <section class="sezione chiara" aria-labelledby="t-chiara">
+  <section id="s-chiara" class="sezione chiara" aria-labelledby="t-chiara">
     <div class="wrap chiara-griglia">
       <figure class="ritratto">
         <div class="ritratto-scena">
@@ -97,7 +94,7 @@ const discipline = ['Yoga', 'Movimento', 'Somatica', 'Anatomia', 'Neuroscienze',
   </section>
 
   <!-- titolo botanico: la parola dietro la campana sul muschio -->
-  <section class="botanica" aria-labelledby="t-resp">
+  <section id="s-video" class="botanica" aria-labelledby="t-resp">
     <h2 id="t-resp" class="b-parola">respira</h2>
     <div class="b-campana" aria-hidden="true"><Natura nome="campana" w={[800, 1600]} sizes="(min-width: 60rem) 56rem, 118vw" /></div>
   </section>
@@ -133,7 +130,7 @@ const discipline = ['Yoga', 'Movimento', 'Somatica', 'Anatomia', 'Neuroscienze',
   </section>
 
   <!-- 05 · ESPERIENZE -->
-  <section class="sezione esperienze" aria-labelledby="t-esp">
+  <section id="s-esp" class="sezione esperienze" aria-labelledby="t-esp">
     <div class="sfondo-foto sf-esp" aria-hidden="true"><Foto ruolo="esperienze-chiara" riempi decorativa sizes="100vw" /></div>
     <div class="wrap esp-griglia">
       <div>
@@ -158,7 +155,7 @@ const discipline = ['Yoga', 'Movimento', 'Somatica', 'Anatomia', 'Neuroscienze',
   </section>
 
   <!-- 06 · APPUNTI -->
-  <section class="sezione appunti" aria-labelledby="t-app">
+  <section id="s-app" class="sezione appunti" aria-labelledby="t-app">
     <div class="sfondo-foto" aria-hidden="true"><Foto ruolo="appunti" riempi decorativa sizes="100vw" /></div>
     <div class="wrap app-riga">
       <h2 id="t-app" class="rivela">Appunti dal corpo.</h2>
@@ -168,9 +165,8 @@ const discipline = ['Yoga', 'Movimento', 'Somatica', 'Anatomia', 'Neuroscienze',
   </section>
 
   <!-- 07 · NEWSLETTER E CHIUSURA -->
-  <section class="chiusura" aria-labelledby="t-news">
+  <section id="s-news" class="chiusura" aria-labelledby="t-news">
     <div class="wrap chiusura-dentro">
-      <Libellula class="ch-libellula rivela" />
       <h2 id="t-news" class="rivela">Ricevi appunti e novità.</h2>
       <p class="rivela"><span class="da-cliente">[DA CLIENTE: provider e testo dell'invito]</span></p>
       <div class="video-azioni rivela">
@@ -185,14 +181,51 @@ const discipline = ['Yoga', 'Movimento', 'Somatica', 'Anatomia', 'Neuroscienze',
       </picture>
     </div>
   </section>
+  <div class="avanza" aria-hidden="true"></div>
+  <nav class="naviga" aria-label="Sezioni della pagina">
+    {[['s-filo','Filosofia'],['s-pratiche','Pratiche'],['s-chiara','Chi sono'],['s-video','Videoteca'],['s-esp','Esperienze'],['s-app','Appunti'],['s-news','Novità']].map(([id,n]) => <a href={`#${id}`} data-sez={id}><span>{n}</span><i></i></a>)}
+  </nav>
+  <script is:inline>
+    (function () {
+      var a = document.querySelectorAll('.naviga a'); if (!a.length || !('IntersectionObserver' in window)) return;
+      var io = new IntersectionObserver(function (en) { en.forEach(function (x) { if (x.isIntersecting) a.forEach(function (l) { l.toggleAttribute('aria-current', l.dataset.sez === x.target.id); }); }); }, { rootMargin: '-45% 0px -50% 0px' });
+      a.forEach(function (l) { var s = document.getElementById(l.dataset.sez); if (s) io.observe(s); });
+    })();
+  </script>
   <div class="filo" aria-hidden="true"><i><Libellula cerchio={false} stella={false} /></i></div>
 </Base>
 <style>
-  .botanica { position: relative; overflow: hidden; background: var(--carta); padding: clamp(4rem, 10vw, 8rem) 0 0; text-align: center; }
+  /* barra di avanzamento (mobile) e indice delle sezioni (desktop) */
+  .avanza { position: fixed; left: 0; right: 0; top: 0; height: 3px; z-index: 60; background: var(--ambra); transform-origin: left; transform: scaleX(0); pointer-events: none; }
+  @supports (animation-timeline: scroll()) { .avanza { animation-name: avanza; animation-duration: auto; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: scroll(root); } }
+  @keyframes avanza { to { transform: scaleX(1); } }
+  .naviga { position: fixed; right: clamp(.75rem, 2vw, 1.75rem); top: 50%; translate: 0 -50%; z-index: 55; display: none; flex-direction: column; gap: .9rem; mix-blend-mode: difference; color: #fff; }
+  @media (min-width: 60rem) { .naviga { display: flex; } .avanza { display: none; } }
+  .naviga a { display: flex; align-items: center; justify-content: flex-end; gap: .75rem; color: inherit; text-decoration: none; font: 600 .72rem/1 var(--font-testo); letter-spacing: .16em; text-transform: uppercase; }
+  .naviga span { opacity: 0; translate: .5rem 0; transition: opacity .35s var(--ease), translate .35s var(--ease); }
+  .naviga i { width: .5rem; height: .5rem; border-radius: 50%; border: 1.5px solid currentColor; transition: transform .35s var(--ease), background .35s; }
+  .naviga a:hover span, .naviga a:focus-visible span, .naviga a[aria-current] span { opacity: 1; translate: 0 0; }
+  .naviga a[aria-current] i { background: currentColor; transform: scale(1.35); }
+  /* profondità: gli sfondi fotografici scorrono più lenti del contenuto */
+  @supports (animation-timeline: view()) {
+    :global(.js) :is(.sfondo-foto, .video-foto) :global(img) { animation-name: profondo; animation-duration: auto; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
+    :global(.js) .b-parola { animation-name: parola-sale; animation-duration: auto; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: view(); animation-range: entry 0% cover 60%; }
+    :global(.js) .b-campana { animation-name: campana-avanza; animation-duration: auto; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: view(); animation-range: entry 0% cover 60%; }
+    :global(.js) :is(.formula, .prossimo, .indice li) { animation-name: affiora; animation-duration: auto; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
+  }
+  @keyframes profondo { from { transform: translate3d(0, -7%, 0) scale(1.16); } to { transform: translate3d(0, 7%, 0) scale(1.16); } }
+  @keyframes parola-sale { from { transform: translate3d(0, 38%, 0); opacity: 0; } 40% { opacity: 1; } to { transform: translate3d(0, 0, 0); opacity: 1; } }
+  @keyframes campana-avanza { from { transform: translate3d(0, 16%, 0) scale(1.12); } to { transform: translate3d(0, 0, 0) scale(1); } }
+  @keyframes affiora { from { transform: translate3d(0, 3rem, 0) scale(.97); opacity: 0; } to { transform: none; opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { :is(.sfondo-foto, .video-foto) :global(img), .b-parola, .b-campana, .formula, .prossimo, .indice li, .avanza { animation: none !important; } }
+  /* ombre morbide: le schede stanno sopra la pagina, non dentro */
+  .formula, .prossimo { box-shadow: 0 1px 0 rgb(255 255 255 / .08) inset, 0 30px 60px -28px rgb(10 14 9 / .55), 0 8px 18px -10px rgb(10 14 9 / .35); }
+  .botanica { position: relative; overflow: hidden; background: linear-gradient(in oklab to bottom, var(--carta) 0 62%, #0d120c 100%); padding: clamp(4rem, 10vw, 8rem) 0 0; text-align: center; }
   .b-parola { margin: 0; font: 400 clamp(6.5rem, 30vw, 27rem)/.8 var(--font-titoli); font-variation-settings: 'opsz' 96; letter-spacing: -.045em; color: var(--bosco); }
   .b-campana { position: relative; width: 150%; margin: -1.6rem 0 0 -25%; }
   @media (min-width: 48rem) { .b-campana { width: 100%; margin: clamp(-7rem, -11vw, -3rem) 0 0; } }
-  .b-campana :global(img) { display: block; width: 100%; height: auto; }
+  .b-campana :global(img) { display: block; width: 100%; height: auto; -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%); mask-image: linear-gradient(to bottom, #000 72%, transparent 100%); }
+  .videoteca { margin-top: -1px; }
   em { font-style: italic; font-weight: 300; }
   h2 { font-weight: 350; }
   .sezione { padding-block: clamp(5rem, 11vw, 10rem); }
@@ -436,9 +469,9 @@ const discipline = ['Yoga', 'Movimento', 'Somatica', 'Anatomia', 'Neuroscienze',
   .videoteca::before { top: 0; background: linear-gradient(in oklab to bottom, var(--carta), transparent); }
   .videoteca::after { bottom: 0; background: linear-gradient(in oklab to top, var(--carta), transparent); }
   .videoteca > .wrap { position: relative; z-index: 1; }
-  .video-foto { position: absolute; inset: 0; z-index: -1; }
+  .video-foto { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
   .video-foto :global(img) { object-position: 62% 40%; }
-  .video-foto::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(10 14 9 / .9), rgb(10 14 9 / .72) 50%, rgb(10 14 9 / .45)), linear-gradient(to top, rgb(10 14 9 / .85), transparent 40%); }
+  .video-foto::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, #0d120c, transparent 18%), linear-gradient(90deg, rgb(10 14 9 / .9), rgb(10 14 9 / .72) 50%, rgb(10 14 9 / .45)), linear-gradient(to top, rgb(10 14 9 / .85), transparent 40%); }
   .videoteca .etichetta { color: var(--ambra); }
   .videoteca h2 { color: var(--carta); font-size: clamp(2.8rem, 1rem + 6.5vw, 7.5rem); line-height: .95; letter-spacing: -.025em; margin: 1rem 0 1.5rem; }
   .video-intro { font-size: clamp(1.15rem, 1rem + .5vw, 1.4rem); max-width: 34ch; color: color-mix(in srgb, var(--carta) 90%, transparent); }
@@ -463,7 +496,7 @@ const discipline = ['Yoga', 'Movimento', 'Somatica', 'Anatomia', 'Neuroscienze',
   .esp-griglia { display: grid; gap: 2rem; align-items: start; }
   @media (min-width: 60rem) { .esp-griglia { grid-template-columns: minmax(0, 30rem); } }
   /* la foto è lo sfondo della sezione: nessuna cornice, il testo ci sta sopra */
-  .sfondo-foto { position: absolute; inset: 0; z-index: -1; }
+  .sfondo-foto { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
   .sfondo-foto :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; }
   .sf-esp { inset: 0 0 clamp(7rem, 14vw, 12rem) 0; }
   .sf-esp :global(img) { object-position: 74% 38%; }
