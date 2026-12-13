@@ -101,7 +101,6 @@ const discipline = ['Yoga', 'Movimento', 'Somatica', 'Anatomia', 'Neuroscienze',
 
   <!-- 04 · VIDEOTECA -->
   <section class="videoteca" aria-labelledby="t-video">
-    <div class="video-foto svela" aria-hidden="true"><Foto ruolo="videoteca" riempi decorativa sizes="100vw" /></div>
     <div class="wrap video-dentro">
       <h2 id="t-video" class="rivela">Pratica quando vuoi.</h2>
       <p class="rivela video-intro">Le lezioni registrate, sempre con te. Paghi online e guardi subito, anche dal telefono.</p>
@@ -124,7 +123,7 @@ const discipline = ['Yoga', 'Movimento', 'Somatica', 'Anatomia', 'Neuroscienze',
       </div>
       <div class="video-azioni rivela">
         <Bottone href={link('negozio')} segnaposto="[DA CLIENTE: link Payhip]" esterno>Entra nella videoteca</Bottone>
-        <a class="link-freccia" href="/videoteca">Come funziona <span aria-hidden="true">→</span></a>
+        <a class="link-freccia scuro-link" href="/videoteca">Come funziona <span aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
@@ -220,11 +219,13 @@ const discipline = ['Yoga', 'Movimento', 'Somatica', 'Anatomia', 'Neuroscienze',
   @media (prefers-reduced-motion: reduce) { :is(.sfondo-foto, .video-foto) :global(img), .b-parola, .b-campana, .formula, .prossimo, .indice li, .avanza { animation: none !important; } }
   /* ombre morbide: le schede stanno sopra la pagina, non dentro */
   .formula, .prossimo { box-shadow: 0 1px 0 rgb(255 255 255 / .08) inset, 0 30px 60px -28px rgb(10 14 9 / .55), 0 8px 18px -10px rgb(10 14 9 / .35); }
-  .botanica { position: relative; overflow: hidden; background: linear-gradient(in oklab to bottom, var(--carta) 0 62%, #0d120c 100%); padding: clamp(4rem, 10vw, 8rem) 0 0; text-align: center; }
+  .botanica { position: relative; overflow: hidden; background: var(--carta); padding: clamp(4rem, 10vw, 8rem) 0 0; text-align: center; }
   .b-parola { margin: 0; font: 400 clamp(6.5rem, 30vw, 27rem)/.8 var(--font-titoli); font-variation-settings: 'opsz' 96; letter-spacing: -.045em; color: var(--bosco); }
   .b-campana { position: relative; width: 150%; margin: -1.6rem 0 0 -25%; }
   @media (min-width: 48rem) { .b-campana { width: 100%; margin: clamp(-7rem, -11vw, -3rem) 0 0; } }
-  .b-campana :global(img) { display: block; width: 100%; height: auto; -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%); mask-image: linear-gradient(to bottom, #000 72%, transparent 100%); }
+  .b-campana { transform-origin: 50% 0; }
+  .botanica { padding-bottom: clamp(2rem, 6vw, 5rem) !important; }
+  .b-campana :global(img) { display: block; width: 100%; height: auto; -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 98%); mask-image: linear-gradient(to bottom, #000 62%, transparent 98%); }
   .videoteca { margin-top: -1px; }
   em { font-style: italic; font-weight: 300; }
   h2 { font-weight: 350; }
@@ -464,8 +465,8 @@ const discipline = ['Yoga', 'Movimento', 'Somatica', 'Anatomia', 'Neuroscienze',
   .parole li { font: 700 .78rem/1 var(--font-testo); letter-spacing: .16em; text-transform: uppercase; color: var(--muschio); padding: .65rem 1rem; border: 1px solid color-mix(in srgb, var(--muschio) 45%, transparent); border-radius: 999px; }
 
   /* 04 videoteca: foto a tutta pagina, profondità dentro il bosco */
-  .videoteca { position: relative; isolation: isolate; color: var(--carta); background: #0f140e; padding-block: clamp(11rem, 22vw, 19rem); overflow: clip; }
-  .videoteca::before, .videoteca::after { content: ''; position: absolute; inset-inline: 0; height: clamp(9rem, 20vw, 17rem); pointer-events: none; z-index: 0; }
+  .videoteca { position: relative; isolation: isolate; color: var(--inchiostro); background: var(--carta); padding-block: clamp(1rem, 4vw, 3rem) clamp(6rem, 12vw, 10rem); overflow: clip; }
+  .videoteca::before, .videoteca::after { content: none; position: absolute; inset-inline: 0; height: clamp(9rem, 20vw, 17rem); pointer-events: none; z-index: 0; }
   .videoteca::before { top: 0; background: linear-gradient(in oklab to bottom, var(--carta), transparent); }
   .videoteca::after { bottom: 0; background: linear-gradient(in oklab to top, var(--carta), transparent); }
   .videoteca > .wrap { position: relative; z-index: 1; }
@@ -473,20 +474,20 @@ const discipline = ['Yoga', 'Movimento', 'Somatica', 'Anatomia', 'Neuroscienze',
   .video-foto :global(img) { object-position: 62% 40%; }
   .video-foto::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, #0d120c, transparent 18%), linear-gradient(90deg, rgb(10 14 9 / .9), rgb(10 14 9 / .72) 50%, rgb(10 14 9 / .45)), linear-gradient(to top, rgb(10 14 9 / .85), transparent 40%); }
   .videoteca .etichetta { color: var(--ambra); }
-  .videoteca h2 { color: var(--carta); font-size: clamp(2.8rem, 1rem + 6.5vw, 7.5rem); line-height: .95; letter-spacing: -.025em; margin: 1rem 0 1.5rem; }
-  .video-intro { font-size: clamp(1.15rem, 1rem + .5vw, 1.4rem); max-width: 34ch; color: color-mix(in srgb, var(--carta) 90%, transparent); }
+  .videoteca h2 { color: var(--bosco); font-size: clamp(2.8rem, 1rem + 6.5vw, 7.5rem); line-height: .95; letter-spacing: -.025em; margin: 1rem 0 1.5rem; }
+  .video-intro { font-size: clamp(1.15rem, 1rem + .5vw, 1.4rem); max-width: 34ch; color: color-mix(in srgb, var(--inchiostro) 82%, transparent); }
   .passi { list-style: none; padding: 0; margin: clamp(2.5rem, 6vw, 4.5rem) 0; display: grid; gap: 1.75rem; }
   .passi li { position: relative; padding-top: 1.35rem; }
   .passi li::before { content: ''; position: absolute; top: 0; left: 0; width: min(100%, 12rem); height: 1px; background: linear-gradient(90deg, var(--ambra), transparent); }
   @media (min-width: 48rem) { .passi { grid-template-columns: repeat(3, 1fr); gap: 2.5rem; } }
   .passi span { display: block; font: 400 clamp(2.4rem, 1.6rem + 2vw, 3.6rem)/1 var(--font-titoli); font-variation-settings: 'opsz' 28; color: var(--ambra); margin-bottom: .6rem; }
-  .passi strong { color: var(--carta); }
+  .passi strong { color: var(--bosco); }
   .formule { display: grid; gap: 1rem; max-width: 56rem; }
   @media (min-width: 48rem) { .formule { grid-template-columns: 1fr 1fr; } }
   /* vetro: velo chiaro, filo luminoso in alto, ombra morbida (senza blur: niente costo nello scroll) */
-  .formula { background: linear-gradient(150deg, rgb(255 255 255 / .13), rgb(255 255 255 / .04) 60%), rgb(12 17 11 / .55); border: 1px solid rgb(255 255 255 / .2); border-radius: 1.1rem; box-shadow: inset 0 1px 0 rgb(255 255 255 / .28), 0 1.75rem 3rem -1.75rem rgb(0 0 0 / .7); padding: clamp(1.5rem, 3vw, 2.25rem); }
-  .formula p { margin: 0 0 .6rem; color: color-mix(in srgb, var(--carta) 86%, transparent); }
-  .f-nome { font: 400 clamp(1.5rem, 1.2rem + 1vw, 2rem)/1.1 var(--font-titoli) !important; font-variation-settings: 'opsz' 28; color: var(--carta) !important; }
+  .formula { background: #FFFDF8; border: 1px solid color-mix(in srgb, var(--bosco) 12%, transparent); border-radius: 1.5rem; box-shadow: 0 30px 60px -32px rgb(31 51 38 / .35), 0 6px 14px -8px rgb(31 51 38 / .18); padding: clamp(1.5rem, 3vw, 2.25rem); }
+  .formula p { margin: 0 0 .6rem; color: color-mix(in srgb, var(--inchiostro) 80%, transparent); }
+  .f-nome { font: 400 clamp(1.5rem, 1.2rem + 1vw, 2rem)/1.1 var(--font-titoli) !important; font-variation-settings: 'opsz' 28; color: var(--bosco) !important; }
   .f-prezzo { margin-top: 1.25rem !important; }
   .video-azioni { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; margin-top: clamp(2rem, 4vw, 3rem); }
 
