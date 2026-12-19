@@ -1,15 +1,15 @@
 ---
-import Foto from './Foto.astro';
 import immagini from '../data/immagini.json';
 interface Props { etichetta: string; titolo: string; intro?: string; foto?: keyof typeof immagini; accento?: string }
 const { etichetta, titolo, intro, foto, accento } = Astro.props;
+const voce = foto ? (immagini[foto] as { file: string; cartella?: string }) : null;
+const img = voce ? `/img/${voce.cartella ?? 'sito'}/${voce.file}-1600.webp` : '';
 ---
 {foto ? (
-  <section class="testa-foto">
-    <div class="tf-img" aria-hidden="true"><Foto ruolo={foto} riempi decorativa caricamento="eager" sizes="100vw" /></div>
+  <section class="testa-foto" style={`--img:url(${img})`}>
     <div class="wrap tf-testo">
       <p class="etichetta">{etichetta}</p>
-      <h1>{titolo}{accento && <> <em>{accento}</em></>}</h1>
+      <h1><span>{titolo}</span>{accento && <span>{accento}</span>}</h1>
       {intro && <p class="intro">{intro}</p>}
       <slot />
     </div>
@@ -18,7 +18,7 @@ const { etichetta, titolo, intro, foto, accento } = Astro.props;
   <section class="testa sezione">
     <div class="wrap">
       <p class="etichetta">{etichetta}</p>
-      <h1>{titolo}{accento && <> <em>{accento}</em></>}</h1>
+      <h1>{titolo}{accento && <> {accento}</>}</h1>
       {intro && <p class="intro">{intro}</p>}
       <slot />
     </div>
@@ -28,15 +28,21 @@ const { etichetta, titolo, intro, foto, accento } = Astro.props;
   .testa { padding-bottom: clamp(2rem, 5vw, 4rem); }
   .intro { font-size: clamp(1.2rem, 1.05rem + .6vw, 1.5rem); max-width: 38ch; color: var(--terra); }
   h1 { font-weight: 350; letter-spacing: -.02em; }
-  h1 em { font-style: italic; font-weight: 300; }
 
-  .testa-foto { position: relative; isolation: isolate; min-height: min(78svh, 46rem); display: grid; align-content: end; padding-block: clamp(6rem, 12vw, 9rem) clamp(2.5rem, 6vw, 4.5rem); color: var(--carta); overflow: clip; background: #12160f; }
-  .tf-img { position: absolute; inset: 0; z-index: -1; }
-  .tf-img :global(img) { object-position: 50% 45%; animation: respiro 24s ease-in-out infinite alternate; }
-  @keyframes respiro { from { transform: scale(1); } to { transform: scale(1.06); } }
-  @media (prefers-reduced-motion: reduce) { .tf-img :global(img) { animation: none; } }
-  .tf-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(10 13 9 / .72), rgb(10 13 9 / .3) 60%, transparent), linear-gradient(to top, rgb(10 13 9 / .75), transparent 60%); }
-  .tf-testo .etichetta { color: var(--ambra); }
-  .tf-testo h1 { color: var(--carta); font-size: clamp(2.8rem, 1rem + 7vw, 7.5rem); line-height: .95; margin: .5rem 0 1rem; max-width: 14ch; }
-  .tf-testo .intro { color: color-mix(in srgb, var(--carta) 90%, transparent); }
+  /* titolo gigante: la foto si vede attraverso le lettere e scorre piano mentre scendi */
+  .testa-foto { position: relative; background: var(--carta); padding-block: clamp(7rem, 14vw, 10rem) clamp(5.5rem, 10vw, 8rem); overflow: clip; }
+  .tf-testo .etichetta { color: var(--terra); margin-bottom: .5rem; }
+  .tf-testo h1 { margin: 0 0 1.25rem; color: var(--bosco); font: 900 clamp(3.6rem, .6rem + 15.5vw, 14rem)/.84 var(--font-titoli); font-variation-settings: 'opsz' 11; letter-spacing: -.04em; padding-bottom: .12em; }
+  .tf-testo h1 span { display: block; }
+  @supports ((background-clip: text) or (-webkit-background-clip: text)) {
+    .tf-testo h1 { color: transparent; background-image: linear-gradient(rgb(31 51 38 / .42), rgb(31 51 38 / .42)), var(--img); background-size: cover; background-position: 50% 30%; -webkit-background-clip: text; background-clip: text; }
+    @supports (animation-timeline: view()) {
+      :global(.js) .tf-testo h1 { animation-name: foto-scorre; animation-duration: auto; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
+    }
+  }
+  @keyframes foto-scorre { from { background-position: 50% 10%; } to { background-position: 50% 90%; } }
+  @media (prefers-reduced-motion: reduce) { .tf-testo h1 { animation: none !important; } }
+  .tf-testo .intro { color: color-mix(in srgb, var(--inchiostro) 80%, transparent); }
+  /* il contenuto sale come un foglio sopra la testata */
+  :global(.testa-foto + section) { position: relative; z-index: 1; margin-top: -2.75rem; border-radius: 2.75rem 2.75rem 0 0; box-shadow: 0 -24px 50px -30px rgb(31 51 38 / .35); }
 </style>
