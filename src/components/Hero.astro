@@ -98,20 +98,10 @@ const VUOTA = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAI
     </div>
 
 
-    <div class="wrap dati" aria-label="In breve">
-      <dl class="scheda">
-        <div><dt>Pratica</dt><dd>Yoga · Movimento · Somatica</dd></div>
-        <div><dt>Dove</dt><dd>Alba (CN) e online</dd></div>
-        <div><dt>Con</dt><dd>Chiara Cortese</dd></div>
-      </dl>
-      <ul class="elenco-h" aria-hidden="true"><li>Yoga</li><li>Movimento</li><li>Somatica</li></ul>
-    </div>
-    <p class="tag-h" aria-hidden="true"><i></i><span>Lezioni dal vivo · Alba</span></p>
-
     <div class="wrap contenuto" data-testo>
-      <h1 id="t-hero" class="parola">Ribellula<span class="solo-sr">: yoga, movimento e somatica con Chiara, ad Alba e online</span><span class="corsivo" aria-hidden="true">yoga &amp; movimento</span></h1>
+      <h1 id="t-hero" class="parola">Ribellula<span class="solo-sr">: yoga, movimento e somatica con Chiara, ad Alba e online</span></h1>
       <div class="base">
-        <p class="sub">Ad Alba e online, con Chiara.</p>
+        <p class="sub">Yoga e movimento ad Alba e online.</p>
         <div class="azioni">
           <Bottone href={link('negozio')} segnaposto="[DA CLIENTE: link Payhip]" esterno>Entra nella videoteca</Bottone>
         </div>
@@ -213,24 +203,6 @@ const VUOTA = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAI
   .velo { position: absolute; inset: 0; background: linear-gradient(to bottom, rgb(10 12 8 / .6), transparent 22%), linear-gradient(90deg, rgb(10 12 8 / .66), rgb(10 12 8 / .34) 52%, transparent 85%), linear-gradient(to top, rgb(10 12 8 / .78), rgb(10 12 8 / .25) 48%, transparent 70%); }
 
   .contenuto { position: relative; }
-  /* completezza: dati essenziali, voci in elenco e un punto sulla scena */
-  .dati { position: absolute; z-index: 2; left: 0; right: 0; top: clamp(6rem, 11vh, 8rem); display: flex; justify-content: space-between; align-items: flex-start; gap: 1.5rem; pointer-events: none; }
-  .scheda { margin: 0; display: grid; gap: .35rem; padding: .95rem 1.15rem; border-radius: 1rem; background: rgb(12 14 9 / .42); border: 1px solid rgb(246 239 227 / .22); box-shadow: inset 0 1px 0 rgb(246 239 227 / .14), 0 1.5rem 2.5rem -1.5rem rgb(0 0 0 / .6); max-width: 18rem; }
-  .scheda div { display: grid; grid-template-columns: 4.4rem 1fr; gap: .6rem; font-size: .78rem; line-height: 1.3; }
-  .scheda dt { text-transform: uppercase; letter-spacing: .14em; font-weight: 700; color: var(--ambra); font-size: .66rem; padding-top: .15rem; }
-  .scheda dd { margin: 0; color: color-mix(in srgb, var(--carta) 92%, transparent); }
-  .elenco-h { list-style: none; margin: 0; padding: 0; text-align: right; display: none; font: 700 .72rem/1.9 var(--font-testo); letter-spacing: .2em; text-transform: uppercase; color: color-mix(in srgb, var(--carta) 80%, transparent); }
-  .elenco-h li::before { content: '— '; color: var(--ambra); }
-  @media (min-width: 48rem) { .elenco-h { display: block; } }
-  .tag-h { position: absolute; z-index: 2; left: 56%; top: 49%; margin: 0; display: flex; align-items: center; gap: .6rem; font: 700 .68rem/1 var(--font-testo); letter-spacing: .16em; text-transform: uppercase; color: var(--carta); pointer-events: none; }
-  .tag-h i { width: .7rem; height: .7rem; border-radius: 50%; background: var(--ambra); box-shadow: 0 0 0 0 rgb(217 164 65 / .6); animation: pulsa 2.4s ease-out infinite; flex: none; }
-  .tag-h span { padding: .45rem .7rem; border-radius: 999px; background: rgb(12 14 9 / .5); border: 1px solid rgb(246 239 227 / .25); }
-  @keyframes pulsa { to { box-shadow: 0 0 0 1rem rgb(217 164 65 / 0); } }
-  @media (max-width: 47.99rem) { .tag-h { left: 38%; top: 41%; } .scheda { max-width: 15.5rem; } }
-  @media (prefers-reduced-motion: reduce) { .tag-h i { animation: none; } }
-  .parola { position: relative; }
-  .parola .corsivo { position: absolute; right: .02em; bottom: -.1em; font: italic 300 .27em/1 var(--font-titoli); letter-spacing: -.01em; color: var(--ambra); transform: rotate(-4deg); transform-origin: 100% 100%; text-shadow: 0 .05em .4em rgb(0 0 0 / .45); white-space: nowrap; }
-  @media (max-width: 47.99rem) { .parola .corsivo { font-size: .3em; bottom: -.22em; } }
   .claim { margin: 0 0 1rem; font: italic 400 clamp(1.15rem, 1rem + .8vw, 1.7rem)/1.3 var(--font-titoli); color: color-mix(in srgb, var(--carta) 90%, transparent); max-width: 30ch; }
   .parola { margin: 0; font-family: var(--font-titoli); font-weight: 300; font-size: clamp(4.4rem, 1rem + 15.5vw, 17.5rem); line-height: .82; letter-spacing: -.035em; color: var(--carta); margin-left: -.04em; text-shadow: 0 .02em .3em rgb(0 0 0 / .18); }
   .base { display: grid; gap: 1.5rem 3rem; margin-top: clamp(1.5rem, 3vw, 2.5rem); padding-top: clamp(1.25rem, 2vw, 1.75rem); border-top: 1px solid color-mix(in srgb, var(--carta) 26%, transparent); align-items: center; }
@@ -278,20 +250,20 @@ const VUOTA = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAI
     :global(.js) .luce { animation-name: s-luce; }
     :global(.js) .velo { animation-name: s-velo; }
     :global(.js) .suolo { animation-name: s-suolo; }
-    :global(.js) :is(.contenuto, .dati, .tag-h) { animation-name: s-testo; }
+    :global(.js) .contenuto { animation-name: s-testo; }
     :global(.js) .anello { animation-name: s-anello; }
     :global(.js) .cue { animation-name: s-cue; }
-    :global(.js) :is(.mondo, .cam, .luna, .tr-sx, .tr-dx, .acqua, .sottobosco, .sfila, .ramo, .ragnatela picture, .luce, .velo, .suolo, .contenuto, .dati, .tag-h, .anello, .cue) {
+    :global(.js) :is(.mondo, .cam, .luna, .tr-sx, .tr-dx, .acqua, .sottobosco, .sfila, .ramo, .ragnatela picture, .luce, .velo, .suolo, .contenuto, .anello, .cue) {
       animation-duration: 1s; animation-timing-function: linear; animation-fill-mode: both;
     }
     @supports (animation-timeline: view()) {
       :global(.js) .pin { view-timeline: --bosco block; view-timeline-inset: 0px; }
-      :global(.js) :is(.mondo, .cam, .luna, .tr-sx, .tr-dx, .acqua, .sottobosco, .sfila, .ramo, .ragnatela picture, .luce, .velo, .suolo, .contenuto, .dati, .tag-h, .anello, .cue) {
+      :global(.js) :is(.mondo, .cam, .luna, .tr-sx, .tr-dx, .acqua, .sottobosco, .sfila, .ramo, .ragnatela picture, .luce, .velo, .suolo, .contenuto, .anello, .cue) {
         animation-duration: auto; animation-timeline: --bosco; animation-range: contain 0% contain 100%;
       }
     }
     @supports not (animation-timeline: view()) {
-      :global(.js) :is(.mondo, .cam, .luna, .tr-sx, .tr-dx, .acqua, .sottobosco, .sfila, .ramo, .ragnatela picture, .luce, .velo, .suolo, .contenuto, .dati, .tag-h, .anello, .cue) {
+      :global(.js) :is(.mondo, .cam, .luna, .tr-sx, .tr-dx, .acqua, .sottobosco, .sfila, .ramo, .ragnatela picture, .luce, .velo, .suolo, .contenuto, .anello, .cue) {
         animation-play-state: paused; animation-delay: calc(var(--p, 0) * -1s);
       }
     }
