@@ -4,9 +4,23 @@ import PaginaTesta from '../components/PaginaTesta.astro';
 import Bottone from '../components/Bottone.astro';
 import lezioni from '../data/lezioni.json';
 import { contatti } from '../config/contatti';
+import { luogo } from '../config/seo';
+const faq = [
+  { d: 'Dove si fa yoga ad Alba con Ribellula?', r: 'Le lezioni dal vivo si tengono ad Alba (CN), da Lyra Benessere & Saune. Puoi praticare anche a casa tua con la videoteca online di lezioni registrate.' },
+  { d: 'Che differenza c\'è tra Ashtanga e Yoga 360?', r: 'L\'Ashtanga è una sequenza dinamica guidata dal respiro, fatta di forza, concentrazione e continuità. Lo Yoga 360 è una pratica completa che unisce movimento, respiro e ascolto.' },
+  { d: 'Cos\'è l\'aerial yoga?', r: 'È yoga con un\'amaca sospesa. L\'amaca alleggerisce la schiena e rende più accessibili le inversioni.' },
+  { d: 'Cos\'è la somatica?', r: 'È un approccio che parte da come senti il corpo dall\'interno: percezione, movimento e respiro, per capire dove lasciare andare la tensione che non serve.' },
+  { d: 'Come prenoto una lezione?', r: 'Scrivi a Chiara su WhatsApp: ti risponde lei con orari e disponibilità.' },
+  { d: 'Come funziona la videoteca online?', r: 'Scegli abbonamento mensile o pacchetto di lezioni, paghi online e guardi subito le lezioni registrate, anche dal telefono.' },
+];
+const dati = { '@context': 'https://schema.org', '@graph': [
+  { '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.d, acceptedAnswer: { '@type': 'Answer', text: f.r } })) },
+  { '@type': 'ItemList', name: 'Lezioni di yoga ad Alba', itemListElement: lezioni.map((l, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'Course', name: `${l.nome} ad Alba`, description: l.descrizione, provider: { '@type': 'Person', name: luogo.persona }, location: { '@type': 'Place', name: luogo.sede, address: { '@type': 'PostalAddress', addressLocality: luogo.citta, addressRegion: luogo.provincia, addressCountry: luogo.paese } } } })) },
+] };
 ---
 <Base titolo="Lezioni" descrizione="Lezioni di yoga ad Alba e online con Chiara Cortese: Ashtanga, Yoga 360, Aerial yoga.">
-  <PaginaTesta etichetta="Lezioni" titolo="Pratica" accento="con me." foto="lezioni" intro="Dal vivo ad Alba, da Lyra Benessere & Saune." />
+  <Fragment slot="head"><script type="application/ld+json" set:html={JSON.stringify(dati)} /></Fragment>
+  <PaginaTesta etichetta="Lezioni di yoga ad Alba" titolo="Pratica" accento="con me." foto="lezioni" intro="Lezioni di yoga dal vivo ad Alba (CN), da Lyra Benessere & Saune: Ashtanga, Yoga 360 e Aerial yoga." />
   <section class="sezione beige">
     <div class="wrap">
       <ul class="elenco">
@@ -21,6 +35,13 @@ import { contatti } from '../config/contatti';
       </ul>
       <p>Prezzi e prenotazione: <span class="da-cliente">[DA CLIENTE: prezzi e modalità]</span>. Per ora scrivimi su WhatsApp.</p>
       <Bottone href={contatti.whatsapp.url} esterno>Scrivimi su WhatsApp</Bottone>
+    </div>
+  </section>
+  <section class="sezione domande">
+    <div class="wrap">
+      <p class="etichetta">Domande frequenti</p>
+      <h2>Prima di iniziare</h2>
+      {faq.map((f) => (<details><summary>{f.d}</summary><p>{f.r}</p></details>))}
     </div>
   </section>
   <section class="sezione">
@@ -38,4 +59,8 @@ import { contatti } from '../config/contatti';
   .elenco h2 { font-size: var(--t-h3); }
   .quando { font-weight: 700; color: var(--terra); margin-bottom: .5rem; }
   .luogo { font-size: .95rem; }
+  .domande details { border-top: 1px solid color-mix(in srgb, var(--bosco) 25%, transparent); padding-block: 1rem; max-width: 46rem; }
+  .domande details:last-of-type { border-bottom: 1px solid color-mix(in srgb, var(--bosco) 25%, transparent); }
+  .domande summary { cursor: pointer; font: 400 var(--t-h3)/1.25 var(--font-titoli); font-variation-settings: 'opsz' 24; color: var(--bosco); }
+  .domande details p { margin: .75rem 0 0; }
 </style>
