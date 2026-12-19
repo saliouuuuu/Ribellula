@@ -25,6 +25,9 @@ const VUOTA = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAI
     <div class="scena" aria-hidden="true">
       <div class="mondo" data-mondo>
         <picture>
+          <!-- sui telefoni al massimo la versione da 2000 px: la 4K pesava 900 KB e rallentava la prima schermata -->
+          <source media="(max-width: 47.99rem)" type="image/avif" srcset="/img/scena/hero-mondo-1400.avif 1400w, /img/scena/hero-mondo-2000.avif 2000w" sizes="max(100vw, 178svh)" />
+          <source media="(max-width: 47.99rem)" type="image/webp" srcset="/img/scena/hero-mondo-1400.webp 1400w, /img/scena/hero-mondo-2000.webp 2000w" sizes="max(100vw, 178svh)" />
           <source type="image/avif" srcset="/img/scena/hero-mondo-1400.avif 1400w, /img/scena/hero-mondo-2000.avif 2000w, /img/scena/hero-mondo-2751.avif 2751w" sizes="max(100vw, 178svh)" />
           <source type="image/webp" srcset="/img/scena/hero-mondo-1400.webp 1400w, /img/scena/hero-mondo-2000.webp 2000w, /img/scena/hero-mondo-2751.webp 2751w" sizes="max(100vw, 178svh)" />
           <img src="/img/scena/hero-mondo-2000.webp" alt="" width="2751" height="5380" fetchpriority="high" decoding="async" />

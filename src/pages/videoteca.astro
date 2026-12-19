@@ -2,7 +2,8 @@
 import Base from '../layouts/Base.astro';
 import PaginaTesta from '../components/PaginaTesta.astro';
 import Bottone from '../components/Bottone.astro';
-import { link, prezzo, faqAccesso } from '../config/payhip';
+import Offerta from '../components/Offerta.astro';
+import { link, faqAccesso } from '../config/payhip';
 const faq = [
   { d: 'Abbonamento o pacchetto: che differenza c\'è?', r: 'Con l\'abbonamento mensile vedi tutta la videoteca, comprese le lezioni nuove. Il pacchetto raccoglie le registrazioni delle lezioni su Zoom e lo paghi una volta sola, senza rinnovi.' },
   { d: 'Come prenoto un workshop?', r: 'Scrivimi su WhatsApp: ti rispondo con i dettagli e con il modo per confermare il posto.' },
@@ -14,26 +15,7 @@ const faq = [
     <div class="cta"><Bottone href={link('negozio')} segnaposto="[DA CLIENTE: link Payhip]" esterno>Entra nella videoteca</Bottone></div>
   </PaginaTesta>
 
-  <section class="sezione beige">
-    <div class="wrap">
-      <p class="etichetta">Due formule, attive insieme</p>
-      <p>Il pacchetto raccoglie le lezioni registrate su Zoom e lo paghi una volta sola. L'abbonamento apre tutta la videoteca, con le lezioni nuove man mano che escono.</p>
-      <div class="formule">
-        <article>
-          <h2>Abbonamento mensile</h2>
-          <p class="prezzo">{prezzo('abbonamento') ?? <span class="da-cliente">[DA CLIENTE: prezzo]</span>}</p>
-          <p>Tutta la videoteca, sempre disponibile, con le lezioni nuove man mano che escono.</p>
-          <Bottone href={link('abbonamento')} segnaposto="[DA CLIENTE: link Payhip abbonamento]" esterno>Scegli l'abbonamento</Bottone>
-        </article>
-        <article>
-          <h2>Pacchetto lezioni</h2>
-          <p class="prezzo">{prezzo('pacchetto') ?? <span class="da-cliente">[DA CLIENTE: prezzo]</span>}</p>
-          <p>Le lezioni registrate su Zoom. Paghi una volta sola, senza rinnovo.</p>
-          <Bottone href={link('pacchetto')} segnaposto="[DA CLIENTE: link Payhip pacchetto]" tipo="secondario" esterno>Scegli il pacchetto</Bottone>
-        </article>
-      </div>
-    </div>
-  </section>
+  <Offerta id="s-formule" dalVivo={false} titolo="Due formule, attive insieme." intro="Il pacchetto raccoglie le lezioni registrate su Zoom e lo paghi una volta sola. L'abbonamento apre tutta la videoteca, con le lezioni nuove man mano che escono." />
 
   <section class="sezione">
     <div class="wrap">

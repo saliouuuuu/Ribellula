@@ -6,7 +6,7 @@ export const payhip = {
   pacchetto: '',    // link del pacchetto lezioni registrate su Zoom
 } as const;
 
-// Prezzi come li ha impostati Chiara su Payhip (testo libero, es. "€ 19 al mese"). Vuoto = segnaposto.
+// Prezzi come li ha impostati Chiara su Payhip: solo la cifra (es. "€ 19"); "/ mese" e "una volta" li aggiunge il sito. Vuoto = segnaposto.
 export const prezzi = {
   abbonamento: '',
   pacchetto: '',

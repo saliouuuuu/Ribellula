@@ -1,43 +1,112 @@
 ---
 import { contatti } from '../config/contatti';
+import { link } from '../config/payhip';
+const anno = new Date().getFullYear();
 ---
 <footer class="scuro foot">
   <div class="wrap">
-    <div class="riga">
-      <div>
-        <img class="logo-foot" src="/img/logo/libellula-chiaro-600.webp" srcset="/img/logo/libellula-chiaro-600.webp 600w, /img/logo/libellula-chiaro-1200.webp 1200w" sizes="168px" width="168" height="168" alt="Ribellula: libellula nel cerchio" loading="lazy" decoding="async" />
-        <p class="marchio">Ribellula</p>
+    <!-- invito: due strade, una per chi vuole venire in sala e una per chi pratica a casa -->
+    <div class="invito">
+      <p class="frase">Pratica con Chiara,<br /><em>ad Alba o a casa tua.</em></p>
+      <div class="strade">
+        {link('negozio')
+          ? <a class="strada" href={link('negozio')} target="_blank" rel="noopener"><span>Videoteca online</span><b>Entra e guarda subito</b><i aria-hidden="true">↗</i></a>
+          : <span class="strada vuota"><span>Videoteca online</span><b>Entra e guarda subito</b><small class="da-cliente">[DA CLIENTE: link Payhip]</small></span>}
+        <a class="strada" href={contatti.whatsapp.url} rel="noopener"><span>Lezioni ad Alba</span><b>Prenota su WhatsApp</b><i aria-hidden="true">→</i></a>
+      </div>
+    </div>
+
+    <div class="colonne">
+      <div class="marca">
+        <img class="logo-foot" src="/img/logo/libellula-chiaro-600.webp" srcset="/img/logo/libellula-chiaro-600.webp 600w, /img/logo/libellula-chiaro-1200.webp 1200w" sizes="88px" width="88" height="88" alt="Ribellula: libellula nel cerchio" loading="lazy" decoding="async" />
         <p class="sotto">Yoga, movimento e somatica con Chiara Cortese.<br />{contatti.citta}.</p>
       </div>
-      <nav aria-label="Contatti e social">
+      <nav aria-label="Pratica">
+        <p class="titolo-col">Pratica</p>
+        <ul>
+          <li><a href="/lezioni">Lezioni ad Alba</a></li>
+          <li><a href="/videoteca">Videoteca online</a></li>
+          <li><a href="/esperienze">Workshop ed eventi</a></li>
+          <li><a href="/appunti">Appunti</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Contatti">
+        <p class="titolo-col">Contatti</p>
         <ul>
           <li><a href={contatti.whatsapp.url} rel="noopener">WhatsApp {contatti.whatsapp.testo}</a></li>
           <li><a href={contatti.instagram.url} rel="noopener">Instagram {contatti.instagram.testo}</a></li>
           <li>{contatti.email ? <a href={`mailto:${contatti.email}`}>{contatti.email}</a> : <span class="da-cliente">[DA CLIENTE: email]</span>}</li>
+          <li class="dove">Lyra Benessere &amp; Saune, Alba (CN)</li>
         </ul>
       </nav>
-      <nav aria-label="Link legali">
+      <nav aria-label="Informazioni">
+        <p class="titolo-col">Ribellula</p>
         <ul>
+          <li><a href="/chi-sono">Chi sono</a></li>
+          <li><a href="/contatti">Contatti</a></li>
           <li><a href="/privacy">Privacy</a></li>
           <li><a href="/cookie">Cookie</a></li>
         </ul>
       </nav>
     </div>
-    <svg class="mega" viewBox="0 0 1000 205" aria-hidden="true" focusable="false"><text x="-6" y="180" textLength="1006" lengthAdjust="spacing">Ribellula</text></svg>
-    <p class="legale">© 2026 Ribellula · Chiara Cortese · <span class="da-cliente">[DA CLIENTE: P.IVA e dati legali]</span></p>
+
+    <p class="mega" aria-hidden="true">Ribellula</p>
+
+    <div class="fondo">
+      <p class="legale">© {anno} Ribellula · Chiara Cortese · <span class="da-cliente">[DA CLIENTE: P.IVA e dati legali]</span></p>
+      <p class="paga"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" /><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" /></svg>Pagamenti sicuri su Payhip</p>
+      <a class="su" href="#contenuto">Torna su <span aria-hidden="true">↑</span></a>
+    </div>
   </div>
 </footer>
 <style>
-  .foot { padding-block: clamp(3rem, 7vw, 5rem) 2rem; }
-  .riga { display: grid; gap: 2.5rem; }
-  @media (min-width: 48rem) { .riga { grid-template-columns: 1.4fr 1fr .6fr; } }
-  .logo-foot { width: 10.5rem; height: auto; margin: 0 0 1.25rem -.4rem; }
-  .marchio { font: 400 2.6rem/1 var(--font-titoli); font-variation-settings: 'opsz' 28; margin: 0 0 1rem; }
-  .sotto { color: color-mix(in srgb, var(--carta) 80%, transparent); }
-  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
-  a { color: var(--carta); }
-  a:hover { color: var(--ambra); }
-  .mega { display: block; width: 100%; height: auto; margin: clamp(3rem, 7vw, 5rem) 0 clamp(1rem, 2vw, 1.5rem); overflow: visible; }
-  .mega text { font: 300 232px var(--font-titoli); fill: color-mix(in srgb, var(--carta) 10%, transparent); }
-  .legale { margin: 0; padding-top: 1.5rem; border-top: 1px solid color-mix(in srgb, var(--carta) 20%, transparent); font-size: .95rem; max-width: none; color: color-mix(in srgb, var(--carta) 75%, transparent); }
+  /* il footer si disegna solo quando si avvicina: così la foto dentro la parola grande non ruba banda alla hero */
+  .foot { content-visibility: auto; contain-intrinsic-size: auto 60rem; position: relative; isolation: isolate; overflow: clip; padding-block: clamp(4rem, 8vw, 6.5rem) 1.75rem;
+    background: radial-gradient(60% 45% at 85% 0%, rgb(217 164 65 / .12), transparent 70%), radial-gradient(70% 60% at 0% 100%, rgb(79 93 47 / .45), transparent 70%), var(--bosco); }
+  a { color: var(--carta); text-decoration-color: color-mix(in srgb, var(--carta) 35%, transparent); text-underline-offset: .2em; }
+  a:hover { color: var(--ambra); text-decoration-color: currentColor; }
+
+  /* invito */
+  .invito { display: grid; gap: 2rem; padding-bottom: clamp(2.5rem, 5vw, 4rem); border-bottom: 1px solid color-mix(in srgb, var(--carta) 16%, transparent); }
+  @media (min-width: 60rem) { .invito { grid-template-columns: 1.1fr 1fr; align-items: end; gap: 4rem; } }
+  .frase { margin: 0; font: 400 clamp(2.1rem, 1.2rem + 3.4vw, 4.2rem)/1 var(--font-titoli); font-variation-settings: 'opsz' 60; letter-spacing: -.02em; color: var(--carta); max-width: none; }
+  .frase em { font-style: italic; color: var(--ambra); }
+  .strade { display: grid; gap: .8rem; }
+  @media (min-width: 40rem) { .strade { grid-template-columns: 1fr 1fr; } }
+  .strada { position: relative; display: grid; gap: .3rem; padding: 1.2rem 3rem 1.2rem 1.3rem; border-radius: 1.2rem; text-decoration: none; background: rgb(246 239 227 / .06); border: 1px solid rgb(246 239 227 / .16); box-shadow: inset 0 1px 0 rgb(246 239 227 / .08); transition: background .35s var(--ease), border-color .35s var(--ease), transform .35s var(--ease); }
+  .strada span { font: 700 .72rem/1.2 var(--font-testo); letter-spacing: .18em; text-transform: uppercase; color: var(--ambra); }
+  .strada b { font: 400 1.3rem/1.15 var(--font-titoli); font-variation-settings: 'opsz' 28; color: var(--carta); }
+  .strada i { position: absolute; right: 1.2rem; top: 50%; translate: 0 -50%; font-style: normal; font-size: 1.2rem; color: var(--ambra); transition: transform .35s var(--ease); }
+  .strada:hover { background: rgb(246 239 227 / .11); border-color: rgb(217 164 65 / .55); transform: translateY(-2px); }
+  .strada:hover i { transform: translateX(.25rem); }
+  .strada small { font-size: .72rem; }
+
+  /* in home la chiusura ha già i due inviti: qui non si ripetono */
+  :global(body[data-home]) .invito { display: none; }
+  :global(body[data-home]) .colonne { padding-top: 0; }
+
+  /* colonne */
+  .colonne { display: grid; gap: 2.25rem 1.5rem; padding-top: clamp(2.5rem, 5vw, 3.5rem); grid-template-columns: 1fr 1fr; }
+  @media (min-width: 60rem) { .colonne { grid-template-columns: 1.4fr 1fr 1.2fr .9fr; } }
+  .marca { grid-column: 1 / -1; display: flex; align-items: center; gap: 1.1rem; }
+  @media (min-width: 60rem) { .marca { grid-column: auto; align-items: flex-start; flex-direction: column; } }
+  .logo-foot { width: 5.5rem; height: auto; margin: 0; }
+  .sotto { margin: 0; font-size: .95rem; line-height: 1.5; color: color-mix(in srgb, var(--carta) 78%, transparent); }
+  .titolo-col { margin: 0 0 .9rem; font: 700 .72rem/1 var(--font-testo); letter-spacing: .2em; text-transform: uppercase; color: var(--ambra); }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; font-size: .98rem; }
+  .dove { color: color-mix(in srgb, var(--carta) 70%, transparent); font-size: .9rem; }
+
+  /* la parola grande: il bosco si vede attraverso le lettere, come nei titoli delle pagine */
+  .mega { margin: clamp(2.5rem, 6vw, 4.5rem) 0 0; font: 900 clamp(3.6rem, 16.2vw, 17.5rem)/.8 var(--font-titoli); font-variation-settings: 'opsz' 11; letter-spacing: -.045em; white-space: nowrap; text-align: center; color: color-mix(in srgb, var(--carta) 12%, transparent); user-select: none; max-width: none; padding-bottom: .1em; }
+  @supports ((background-clip: text) or (-webkit-background-clip: text)) {
+    .mega { color: transparent; background-image: linear-gradient(rgb(31 51 38 / .45), rgb(31 51 38 / .45)), url(/img/sito/videoteca-1600.webp); background-size: cover; background-position: 50% 40%; -webkit-background-clip: text; background-clip: text; opacity: .55; }
+  }
+
+  /* fondo */
+  .fondo { display: flex; flex-wrap: wrap; gap: .75rem 2rem; align-items: center; padding-top: 1.25rem; border-top: 1px solid color-mix(in srgb, var(--carta) 16%, transparent); font-size: .85rem; color: color-mix(in srgb, var(--carta) 70%, transparent); }
+  .fondo p { margin: 0; max-width: none; }
+  .legale { flex: 1 1 18rem; }
+  .paga { display: inline-flex; align-items: center; gap: .4rem; }
+  .paga svg { width: 1rem; height: 1rem; fill: none; stroke: var(--ambra); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .su { font-weight: 700; text-decoration: none; }
 </style>

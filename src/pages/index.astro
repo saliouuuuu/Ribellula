@@ -9,13 +9,13 @@ import Natura from '../components/Natura.astro';
 import { contatti } from '../config/contatti';
 import esperienze from '../data/esperienze.json';
 import Hero from '../components/Hero.astro';
-import { link, prezzo } from '../config/payhip';
-import lezioni from '../data/lezioni.json';
+import Offerta from '../components/Offerta.astro';
+import { link } from '../config/payhip';
 const discipline = ['Yoga', 'Movimento', 'Somatica', 'Anatomia', 'Neuroscienze', 'Ayurveda'];
 ---
 <Base titolo="Ribellula" descrizione="Yoga, movimento e somatica con Chiara Cortese. Ad Alba e online." heroHeader>
   <Fragment slot="head">
-    <link rel="preload" as="image" type="image/avif" media="(max-width: 47.99rem)" imagesrcset="/img/scena/hero-mondo-1400.avif 1400w, /img/scena/hero-mondo-2000.avif 2000w, /img/scena/hero-mondo-2751.avif 2751w" imagesizes="max(100vw, 178svh)" fetchpriority="high" />
+    <link rel="preload" as="image" type="image/avif" media="(max-width: 47.99rem)" imagesrcset="/img/scena/hero-mondo-1400.avif 1400w, /img/scena/hero-mondo-2000.avif 2000w" imagesizes="max(100vw, 178svh)" fetchpriority="high" />
     <link rel="preload" as="image" type="image/avif" media="(min-width: 48rem)" imagesrcset="/img/scena/hero-mondo-1400.avif 1400w, /img/scena/hero-mondo-2000.avif 2000w, /img/scena/hero-mondo-2751.avif 2751w" imagesizes="max(100vw, 178svh)" fetchpriority="high" />
   </Fragment>
   <Hero />
@@ -113,54 +113,7 @@ const discipline = ['Yoga', 'Movimento', 'Somatica', 'Anatomia', 'Neuroscienze',
 
   <!-- 04 · VIDEOTECA -->
   <!-- 04 · OFFERTA: il blocco dove si acquista, staccato dal resto -->
-  <section id="s-offerta" class="offerta" aria-labelledby="t-off">
-    <div class="wrap">
-      <header class="of-testa">
-        <p class="of-label">Dal vivo e online</p>
-        <h2 id="t-off" class="rivela">Scegli come praticare.</h2>
-        <p class="of-intro rivela">Tre modi per iniziare. Paghi, e si parte.</p>
-      </header>
-      <div class="piani">
-        <article class="piano rivela">
-          <p class="p-tag">Dal vivo · Alba</p>
-          <h3>Lezioni</h3>
-          <ul class="p-elenco">
-            {lezioni.map((l) => <li><b>{l.nome}</b><span>{l.giorno}{l.orario ? ` · ${l.orario}` : ''}</span></li>)}
-          </ul>
-          <p class="p-prezzo">{<span class="da-cliente">[DA CLIENTE: prezzi lezioni]</span>}</p>
-          <Bottone href={contatti.whatsapp.url} esterno forte>Prenota su WhatsApp</Bottone>
-        </article>
-        <article class="piano piano-top rivela">
-          <p class="p-tag p-tag-top">Sempre con te</p>
-          <h3>Abbonamento mensile</h3>
-          <ul class="p-elenco p-punti">
-            <li>Tutta la videoteca</li>
-            <li>Le lezioni nuove man mano che escono</li>
-            <li>Guardi anche dal telefono</li>
-          </ul>
-          <p class="p-prezzo">{prezzo('abbonamento') ?? <span class="da-cliente">[DA CLIENTE: prezzo]</span>}</p>
-          <Bottone href={link('abbonamento')} segnaposto="[DA CLIENTE: link Payhip abbonamento]" esterno forte>Scegli l'abbonamento</Bottone>
-        </article>
-        <article class="piano rivela">
-          <p class="p-tag">Una volta sola</p>
-          <h3>Pacchetto lezioni</h3>
-          <ul class="p-elenco p-punti">
-            <li>Le lezioni registrate su Zoom</li>
-            <li>Paghi una volta, senza rinnovo</li>
-            <li>Guardi anche dal telefono</li>
-          </ul>
-          <p class="p-prezzo">{prezzo('pacchetto') ?? <span class="da-cliente">[DA CLIENTE: prezzo]</span>}</p>
-          <Bottone href={link('pacchetto')} segnaposto="[DA CLIENTE: link Payhip pacchetto]" esterno>Scegli il pacchetto</Bottone>
-        </article>
-      </div>
-      <ol class="tre-passi rivela" aria-label="Come funziona">
-        <li><span>1</span>Scegli</li>
-        <li><span>2</span>Paghi online</li>
-        <li><span>3</span>Guardi subito</li>
-      </ol>
-      <p class="of-nota rivela">Il pagamento avviene online su Payhip. <a href="/videoteca">Come funziona <span aria-hidden="true">→</span></a></p>
-    </div>
-  </section>
+  <Offerta />
 
   <!-- 05 · ESPERIENZE -->
   <section id="s-esp" class="sezione esperienze" aria-labelledby="t-esp">
@@ -229,38 +182,6 @@ const discipline = ['Yoga', 'Movimento', 'Somatica', 'Anatomia', 'Neuroscienze',
   <div class="filo" aria-hidden="true"><i><Libellula cerchio={false} stella={false} /></i></div>
 </Base>
 <style>
-  /* OFFERTA: il blocco dove Chiara guadagna. Foglio verde che sale sopra la pagina, staccato dal resto */
-  .offerta { position: relative; z-index: 3; isolation: isolate; margin-top: -3rem; border-radius: 2.75rem 2.75rem 0 0; color: var(--carta); padding-block: clamp(4.5rem, 9vw, 8rem) clamp(7rem, 12vw, 10rem); overflow: clip;
-    background: radial-gradient(58% 46% at 86% 0%, rgb(217 164 65 / .2), transparent 70%), radial-gradient(70% 60% at 0% 100%, rgb(79 93 47 / .5), transparent 70%), var(--bosco);
-    box-shadow: 0 -30px 60px -28px rgb(10 14 9 / .55); }
-  .of-testa { display: grid; gap: .75rem; max-width: 46rem; margin-bottom: clamp(2.25rem, 5vw, 4rem); }
-  .of-label { margin: 0; font: 700 .78rem/1 var(--font-testo); letter-spacing: .22em; text-transform: uppercase; color: var(--ambra); }
-  .offerta h2 { margin: 0; color: var(--carta); font-size: clamp(2.7rem, 1rem + 6vw, 6.5rem); line-height: .95; letter-spacing: -.025em; }
-  .of-intro { margin: 0; font-size: clamp(1.15rem, 1rem + .5vw, 1.4rem); color: color-mix(in srgb, var(--carta) 86%, transparent); }
-  .piani { display: grid; gap: 1.1rem; align-items: stretch; }
-  @media (min-width: 60rem) { .piani { grid-template-columns: 1fr 1.12fr 1fr; gap: 1.4rem; } }
-  .piano { position: relative; display: flex; flex-direction: column; gap: .9rem; padding: clamp(1.5rem, 3vw, 2.2rem); border-radius: 1.6rem; background: rgb(246 239 227 / .07); border: 1px solid rgb(246 239 227 / .2); box-shadow: inset 0 1px 0 rgb(246 239 227 / .12), 0 2rem 3.5rem -2rem rgb(0 0 0 / .6); }
-  .piano h3 { margin: 0; font-size: clamp(1.7rem, 1.3rem + 1.2vw, 2.3rem); color: var(--carta); line-height: 1.05; }
-  .p-tag { margin: 0; font: 700 .72rem/1 var(--font-testo); letter-spacing: .18em; text-transform: uppercase; color: var(--ambra); }
-  .p-elenco { list-style: none; margin: .25rem 0 0; padding: 0; display: grid; gap: .6rem; flex: 1; align-content: start; }
-  .p-elenco li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .1rem .75rem; padding-bottom: .6rem; border-bottom: 1px solid rgb(246 239 227 / .14); color: color-mix(in srgb, var(--carta) 92%, transparent); }
-  .p-elenco li span { opacity: .75; font-size: .92rem; }
-  .p-punti li { display: block; position: relative; padding-left: 1.5rem; }
-  .p-punti li::before { content: ''; position: absolute; left: 0; top: .5em; width: .7rem; height: .4rem; border-left: 2px solid var(--ambra); border-bottom: 2px solid var(--ambra); transform: rotate(-45deg); }
-  .p-prezzo { margin: .4rem 0 .2rem; font: 400 clamp(1.8rem, 1.4rem + 1.4vw, 2.6rem)/1.1 var(--font-titoli); font-variation-settings: 'opsz' 28; color: var(--carta); }
-  .piano :global(.btn) { justify-content: center; width: 100%; }
-  /* il piano principale è in primo piano: carta chiara, ombra più forte, un poco rialzato */
-  .piano-top { background: var(--carta); color: var(--inchiostro); border-color: transparent; box-shadow: 0 2.5rem 4rem -1.75rem rgb(0 0 0 / .7); }
-  .piano-top h3, .piano-top .p-prezzo { color: var(--bosco); }
-  .piano-top .p-tag-top { color: var(--terra); }
-  .piano-top .p-elenco li { color: var(--inchiostro); border-color: rgb(31 51 38 / .16); }
-  @media (min-width: 60rem) { .piano-top { transform: translateY(-1.2rem); } }
-  @media (max-width: 59.99rem) { .piano-top { order: -1; } }
-  .tre-passi { list-style: none; margin: clamp(2.5rem, 5vw, 4rem) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .75rem 2.5rem; font: 400 clamp(1.25rem, 1rem + 1vw, 1.7rem)/1 var(--font-titoli); color: var(--carta); }
-  .tre-passi li { display: flex; align-items: center; gap: .7rem; }
-  .tre-passi span { display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 50%; border: 1px solid var(--ambra); color: var(--ambra); font: 700 .85rem/1 var(--font-testo); }
-  .of-nota { margin: 1.25rem 0 0; font-size: .95rem; color: color-mix(in srgb, var(--carta) 72%, transparent); }
-  .of-nota a { color: var(--carta); font-weight: 700; text-decoration-color: var(--ambra); }
   /* la sezione dopo sale a sua volta sopra il verde, così il blocco vendita resta un'isola */
   /* oggetti botanici che fluttuano: il bianco sparisce nella carta (multiply), ognuno scorre a una velocità diversa */
   :is(.pratiche, .chiara, .botanica, .esperienze) { position: relative; }
