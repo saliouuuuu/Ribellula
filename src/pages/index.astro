@@ -54,10 +54,14 @@ const discipline = ['Yoga', 'Movimento', 'Somatica', 'Anatomia', 'Neuroscienze',
 
   <!-- 02 · PRATICHE -->
   <section id="s-pratiche" class="sezione pratiche" aria-labelledby="t-prat">
+    <div class="sfondo-sez" aria-hidden="true"><picture>
+      <source type="image/avif" srcset="/img/sfondi/sfondo-prato-800.avif 800w, /img/sfondi/sfondo-prato-1400.avif 1400w" sizes="100vw" />
+      <img src="/img/sfondi/sfondo-prato-1400.webp" srcset="/img/sfondi/sfondo-prato-800.webp 800w, /img/sfondi/sfondo-prato-1400.webp 1400w" sizes="100vw" alt="" width="1400" height="2489" loading="lazy" decoding="async" />
+    </picture></div>
     <div class="fl fl-sassi" aria-hidden="true"><div class="fl-b"><Natura nome="fl-sassi" w={[600, 1000]} sizes="(min-width: 60rem) 24rem, 40vw" /></div></div>
     <div class="wrap">
       <figure class="stampa">
-        <Foto ruolo="affondo-chiara" sizes="(min-width: 60rem) 62rem, 100vw" />
+        <Foto ruolo="affondo-chiara-t" sizes="(min-width: 60rem) 62rem, 100vw" />
       </figure>
       <div class="testa-sez">
         <h2 id="t-prat" class="rivela">Tre modi per praticare.</h2>
@@ -72,6 +76,10 @@ const discipline = ['Yoga', 'Movimento', 'Somatica', 'Anatomia', 'Neuroscienze',
 
   <!-- 03 · CHIARA -->
   <section id="s-chiara" class="sezione chiara" aria-labelledby="t-chiara">
+    <div class="sfondo-sez" aria-hidden="true"><picture>
+      <source type="image/avif" srcset="/img/sfondi/sfondo-felci-800.avif 800w, /img/sfondi/sfondo-felci-1400.avif 1400w" sizes="100vw" />
+      <img src="/img/sfondi/sfondo-felci-1400.webp" srcset="/img/sfondi/sfondo-felci-800.webp 800w, /img/sfondi/sfondo-felci-1400.webp 1400w" sizes="100vw" alt="" width="1400" height="2489" loading="lazy" decoding="async" />
+    </picture></div>
     <div class="fl fl-legno" aria-hidden="true"><div class="fl-b"><Natura nome="fl-legno" w={[600, 1000]} sizes="(min-width: 60rem) 26rem, 46vw" /></div></div>
     <div class="wrap chiara-griglia">
       <figure class="ritratto">
@@ -203,8 +211,18 @@ const discipline = ['Yoga', 'Movimento', 'Somatica', 'Anatomia', 'Neuroscienze',
   :is(.pratiche, .chiara, .videoteca, .esperienze) > .wrap { position: relative; }
   .fl { position: absolute; pointer-events: none; mix-blend-mode: multiply; --da: 5rem; --a: -5rem; }
   .fl :global(img) { display: block; width: 100%; height: auto; }
+  /* sfondi di sezione: foto luminose che scorrono piano e si sciolgono nella carta, senza bordi */
+  .sfondo-sez { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+  .sfondo-sez :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; opacity: .9; }
+  .sfondo-sez::after { content: ''; position: absolute; inset: 0; background: linear-gradient(in oklab to bottom, var(--carta) 0, rgb(246 239 227 / 0) 22%, rgb(246 239 227 / 0) 72%, var(--carta) 100%); }
+  :is(.pratiche, .chiara) { isolation: isolate; }
+  .pratiche .sfondo-sez :global(img) { object-position: 50% 100%; }
+  .pratiche .sfondo-sez::after { background: linear-gradient(in oklab to bottom, var(--carta) 0, rgb(246 239 227 / 0) 20%, rgb(246 239 227 / 0) 30%, rgb(246 239 227 / .62) 52%, rgb(246 239 227 / .82) 80%, var(--carta) 100%); }
+  .chiara .sfondo-sez :global(img) { object-position: 50% 30%; opacity: .8; }
+  @supports (animation-timeline: view()) { :global(.js) .sfondo-sez :global(img) { animation-name: profondo; animation-duration: auto; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: view(); animation-range: cover 0% cover 100%; } }
   .fl-b { animation: galleggia 7s ease-in-out infinite alternate; }
   @keyframes galleggia { from { transform: translate3d(0, -.6rem, 0) rotate(-1.5deg); } to { transform: translate3d(0, .6rem, 0) rotate(1.5deg); } }
+  .fl-isola { mix-blend-mode: normal; }
   .fl-sassi { width: clamp(7rem, 24vw, 20rem); right: clamp(-1rem, -1vw, 0rem); top: clamp(11rem, 46vw, 26rem); }
   .fl-legno { width: clamp(8rem, 30vw, 20rem); right: -2.5rem; bottom: 1rem; --da: 9rem; --a: -9rem; }
   .fl-sfera { width: clamp(7rem, 30vw, 24rem); right: clamp(-1.5rem, -2vw, 2rem); top: clamp(-3rem, 8vw, 12rem); --da: 3rem; --a: -3rem; }
@@ -360,7 +378,7 @@ const discipline = ['Yoga', 'Movimento', 'Somatica', 'Anatomia', 'Neuroscienze',
   /* la foto in bianco e nero si stampa sulla carta: il bianco sparisce (multiply), i bordi si dissolvono */
   .stampa { position: relative; margin: calc(-1 * clamp(5rem, 10vw, 9rem)) 0 0 auto; width: min(100%, 62rem); --linea: var(--ocra); }
   .stampa :global(.foto), .stampa :global(img) { display: block; width: 100%; height: auto; }
-  .stampa :global(img) { aspect-ratio: 1000 / 618 !important; mix-blend-mode: multiply; filter: brightness(1.14) contrast(1.06); }
+  .stampa :global(img) { aspect-ratio: 1000 / 618 !important; -webkit-mask-image: radial-gradient(ellipse 62% 70% at 50% 42%, #000 45%, rgb(0 0 0 / .5) 72%, transparent 100%); mask-image: radial-gradient(ellipse 62% 70% at 50% 42%, #000 45%, rgb(0 0 0 / .5) 72%, transparent 100%); }
   .testa-sez { margin-top: clamp(-4rem, -5vw, -1.5rem); position: relative; }
   .testa-sez { display: grid; gap: .5rem 3rem; align-items: end; }
   @media (min-width: 60rem) { .testa-sez { grid-template-columns: 1fr 2fr; } .testa-sez h2 { grid-column: 2; grid-row: 1 / span 2; align-self: end; } }
@@ -549,7 +567,7 @@ const discipline = ['Yoga', 'Movimento', 'Somatica', 'Anatomia', 'Neuroscienze',
   .chiusura p { margin-inline: auto; }
   .chiusura .video-azioni { justify-content: center; }
   .chiusura :global(.ch-libellula) { width: 4.5rem; height: 4.5rem; color: color-mix(in srgb, var(--carta) 75%, transparent); margin-bottom: 1.5rem; }
-  .ch-fogliame { position: absolute; left: 0; right: 0; bottom: 0; z-index: -1; height: clamp(14rem, 34vw, 30rem); -webkit-mask-image: linear-gradient(to top, #000 55%, transparent); mask-image: linear-gradient(to top, #000 55%, transparent); }
+  .ch-fogliame { position: absolute; left: 0; right: 0; bottom: 0; top: 0; z-index: -1; -webkit-mask-image: linear-gradient(to top, #000 62%, rgb(0 0 0 / .35) 86%, rgb(0 0 0 / .18)); mask-image: linear-gradient(to top, #000 62%, rgb(0 0 0 / .35) 86%, rgb(0 0 0 / .18)); }
   .ch-fogliame picture, .ch-fogliame img { display: block; width: 100%; height: 100%; }
-  .ch-fogliame img { object-fit: cover; object-position: 50% 100%; filter: brightness(.7) saturate(.9); }
+  .ch-fogliame img { object-fit: cover; object-position: 50% 100%; filter: brightness(.55) saturate(.9); }
 </style>
