@@ -68,7 +68,7 @@ const anno = new Date().getFullYear();
 </script>
 <style>
   /* il footer si disegna solo quando si avvicina: così la foto dentro la parola grande non ruba banda alla hero */
-  .foot { content-visibility: auto; contain-intrinsic-size: auto 60rem; position: relative; isolation: isolate; overflow: clip; padding-block: clamp(4rem, 8vw, 6.5rem) 1.75rem;
+  .foot { position: relative; isolation: isolate; overflow: clip; padding-block: clamp(4rem, 8vw, 6.5rem) 1.75rem;
     background: radial-gradient(60% 45% at 85% 0%, rgb(217 164 65 / .12), transparent 70%), radial-gradient(70% 60% at 0% 100%, rgb(79 93 47 / .45), transparent 70%), var(--bosco); }
   a { color: var(--carta); text-decoration-color: color-mix(in srgb, var(--carta) 35%, transparent); text-underline-offset: .2em; }
   a:hover { color: var(--ambra); text-decoration-color: currentColor; }
@@ -112,7 +112,7 @@ const anno = new Date().getFullYear();
   .foto-ok .mega { background-image: linear-gradient(rgb(31 51 38 / .45), rgb(31 51 38 / .45)), url(/img/sito/videoteca-1600.webp); }
 
   /* fondo */
-  .fondo { display: flex; flex-wrap: wrap; gap: .75rem 2rem; align-items: center; padding-top: 1.25rem; border-top: 1px solid color-mix(in srgb, var(--carta) 16%, transparent); font-size: .85rem; color: color-mix(in srgb, var(--carta) 70%, transparent); }
+  .fondo { display: flex; flex-wrap: wrap; gap: .75rem 2rem; align-items: center; padding-top: 1.25rem; border-top: 1px solid color-mix(in srgb, var(--carta) 16%, transparent); font-size: .85rem; color: color-mix(in srgb, var(--carta) 86%, transparent); }
   .fondo p { margin: 0; max-width: none; }
   .legale { flex: 1 1 18rem; }
   .paga { display: inline-flex; align-items: center; gap: .4rem; }
