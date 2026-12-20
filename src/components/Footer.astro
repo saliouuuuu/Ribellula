@@ -59,6 +59,13 @@ const anno = new Date().getFullYear();
     </div>
   </div>
 </footer>
+<script is:inline>
+  (function () {
+    var f = document.querySelector('.foot'); if (!f) return;
+    if (!('IntersectionObserver' in window)) { f.classList.add('foto-ok'); return; }
+    new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { f.classList.add('foto-ok'); o.disconnect(); } }, { rootMargin: '600px 0px' }).observe(f);
+  })();
+</script>
 <style>
   /* il footer si disegna solo quando si avvicina: così la foto dentro la parola grande non ruba banda alla hero */
   .foot { content-visibility: auto; contain-intrinsic-size: auto 60rem; position: relative; isolation: isolate; overflow: clip; padding-block: clamp(4rem, 8vw, 6.5rem) 1.75rem;
@@ -99,8 +106,10 @@ const anno = new Date().getFullYear();
   /* la parola grande: il bosco si vede attraverso le lettere, come nei titoli delle pagine */
   .mega { margin: clamp(2.5rem, 6vw, 4.5rem) 0 0; font: 900 clamp(3.6rem, 16.2vw, 17.5rem)/.8 var(--font-titoli); font-variation-settings: 'opsz' 11; letter-spacing: -.045em; white-space: nowrap; text-align: center; color: color-mix(in srgb, var(--carta) 12%, transparent); user-select: none; max-width: none; padding-bottom: .1em; }
   @supports ((background-clip: text) or (-webkit-background-clip: text)) {
-    .mega { color: transparent; background-image: linear-gradient(rgb(31 51 38 / .45), rgb(31 51 38 / .45)), url(/img/sito/videoteca-1600.webp); background-size: cover; background-position: 50% 40%; -webkit-background-clip: text; background-clip: text; opacity: .55; }
+    .mega { color: transparent; background-image: linear-gradient(rgb(31 51 38 / .45), rgb(31 51 38 / .45)); background-size: cover; background-position: 50% 40%; -webkit-background-clip: text; background-clip: text; opacity: .55; }
   }
+
+  .foto-ok .mega { background-image: linear-gradient(rgb(31 51 38 / .45), rgb(31 51 38 / .45)), url(/img/sito/videoteca-1600.webp); }
 
   /* fondo */
   .fondo { display: flex; flex-wrap: wrap; gap: .75rem 2rem; align-items: center; padding-top: 1.25rem; border-top: 1px solid color-mix(in srgb, var(--carta) 16%, transparent); font-size: .85rem; color: color-mix(in srgb, var(--carta) 70%, transparent); }

@@ -15,7 +15,7 @@ const discipline = ['Yoga', 'Movimento', 'Somatica', 'Anatomia', 'Neuroscienze',
 ---
 <Base titolo="Ribellula" descrizione="Yoga, movimento e somatica con Chiara Cortese. Ad Alba e online." heroHeader>
   <Fragment slot="head">
-    <link rel="preload" as="image" type="image/avif" media="(max-width: 47.99rem)" imagesrcset="/img/scena/hero-mondo-1400.avif 1400w, /img/scena/hero-mondo-2000.avif 2000w" imagesizes="max(100vw, 178svh)" fetchpriority="high" />
+    <link rel="preload" as="image" type="image/avif" media="(max-width: 47.99rem)" imagesrcset="/img/scena/hero-mondo-1400.avif 1400w" imagesizes="1400px" fetchpriority="high" />
     <link rel="preload" as="image" type="image/avif" media="(min-width: 48rem)" imagesrcset="/img/scena/hero-mondo-1400.avif 1400w, /img/scena/hero-mondo-2000.avif 2000w, /img/scena/hero-mondo-2751.avif 2751w" imagesizes="max(100vw, 178svh)" fetchpriority="high" />
   </Fragment>
   <Hero />
@@ -68,9 +68,9 @@ const discipline = ['Yoga', 'Movimento', 'Somatica', 'Anatomia', 'Neuroscienze',
         <h2 id="t-prat" class="rivela">Tre modi per praticare.</h2>
       </div>
       <ol class="indice">
-        <li class="rivela"><a href="/lezioni"><span class="anteprima" aria-hidden="true"><Foto ruolo="pratica-dal-vivo" decorativa sizes="8rem" /></span><span class="t">Lezioni dal vivo</span><span class="d">Ad Alba, da Lyra Benessere &amp; Saune.</span><span class="m">Alba (CN)</span><span class="f" aria-hidden="true">→</span></a></li>
-        <li class="rivela"><a href="/lezioni"><span class="anteprima" aria-hidden="true"><Foto ruolo="pratica-online" decorativa sizes="8rem" /></span><span class="t">Online</span><span class="d"><span class="da-cliente">[DA CLIENTE: lezioni online dal vivo]</span></span><span class="m">Online</span><span class="f" aria-hidden="true">→</span></a></li>
-        <li class="rivela"><a href="/videoteca"><span class="anteprima" aria-hidden="true"><Foto ruolo="pratica-videoteca" decorativa sizes="8rem" /></span><span class="t">Videoteca</span><span class="d">Le lezioni registrate, sempre con te.</span><span class="m">Quando vuoi</span><span class="f" aria-hidden="true">→</span></a></li>
+        <li class="rivela"><a href="#s-offerta"><span class="anteprima" aria-hidden="true"><Foto ruolo="pratica-dal-vivo" decorativa sizes="8rem" /></span><span class="t">Lezioni dal vivo</span><span class="d">Ad Alba, da Lyra Benessere &amp; Saune.</span><span class="m">Alba (CN)</span><span class="f" aria-hidden="true">→</span></a></li>
+        <li class="rivela"><a href="#s-offerta"><span class="anteprima" aria-hidden="true"><Foto ruolo="pratica-online" decorativa sizes="8rem" /></span><span class="t">Online</span><span class="d"><span class="da-cliente">[DA CLIENTE: lezioni online dal vivo]</span></span><span class="m">Online</span><span class="f" aria-hidden="true">→</span></a></li>
+        <li class="rivela"><a href="#s-offerta"><span class="anteprima" aria-hidden="true"><Foto ruolo="pratica-videoteca" decorativa sizes="8rem" /></span><span class="t">Videoteca</span><span class="d">Le lezioni registrate, sempre con te.</span><span class="m">Quando vuoi</span><span class="f" aria-hidden="true">→</span></a></li>
       </ol>
     </div>
   </section>
@@ -117,7 +117,7 @@ const discipline = ['Yoga', 'Movimento', 'Somatica', 'Anatomia', 'Neuroscienze',
 
   <!-- 05 · ESPERIENZE -->
   <section id="s-esp" class="sezione esperienze" aria-labelledby="t-esp">
-    <div class="fl fl-isola" aria-hidden="true"><div class="fl-b"><Natura nome="fl-isola" w={[600, 1000]} sizes="(min-width: 60rem) 22rem, 40vw" /></div></div>
+    <div class="fl fl-isola" aria-hidden="true"><div class="fl-b"><Natura nome="fl-isola" w={[360, 600, 1000]} sizes="(min-width: 60rem) 22rem, 40vw" /></div></div>
     <div class="sfondo-foto sf-esp" aria-hidden="true"><Foto ruolo="esperienze-chiara" riempi decorativa sizes="100vw" /></div>
     <div class="wrap esp-griglia">
       <div>

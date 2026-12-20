@@ -1,6 +1,7 @@
 ---
 import Bottone from './Bottone.astro';
 import { link } from '../config/payhip';
+import Natura from './Natura.astro';
 
 const imm = (base: string, larghezze: number[]) => ({
   avif: larghezze.map((w) => `${base}-${w}.avif ${w}w`).join(', '),
@@ -25,9 +26,9 @@ const VUOTA = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAI
     <div class="scena" aria-hidden="true">
       <div class="mondo" data-mondo>
         <picture>
-          <!-- sui telefoni al massimo la versione da 2000 px: la 4K pesava 900 KB e rallentava la prima schermata -->
-          <source media="(max-width: 47.99rem)" type="image/avif" srcset="/img/scena/hero-mondo-1400.avif 1400w, /img/scena/hero-mondo-2000.avif 2000w" sizes="max(100vw, 178svh)" />
-          <source media="(max-width: 47.99rem)" type="image/webp" srcset="/img/scena/hero-mondo-1400.webp 1400w, /img/scena/hero-mondo-2000.webp 2000w" sizes="max(100vw, 178svh)" />
+          <!-- sui telefoni solo la versione da 1400 px (300 KB): la 4K pesava 900 KB e rallentava la prima schermata -->
+          <source media="(max-width: 47.99rem)" type="image/avif" srcset="/img/scena/hero-mondo-1400.avif 1400w" sizes="1400px" />
+          <source media="(max-width: 47.99rem)" type="image/webp" srcset="/img/scena/hero-mondo-1400.webp 1400w" sizes="1400px" />
           <source type="image/avif" srcset="/img/scena/hero-mondo-1400.avif 1400w, /img/scena/hero-mondo-2000.avif 2000w, /img/scena/hero-mondo-2751.avif 2751w" sizes="max(100vw, 178svh)" />
           <source type="image/webp" srcset="/img/scena/hero-mondo-1400.webp 1400w, /img/scena/hero-mondo-2000.webp 2000w, /img/scena/hero-mondo-2751.webp 2751w" sizes="max(100vw, 178svh)" />
           <img src="/img/scena/hero-mondo-2000.webp" alt="" width="2751" height="5380" fetchpriority="high" decoding="async" />
@@ -38,7 +39,7 @@ const VUOTA = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAI
         <div class="raggi lux"><div class="in"><picture>
           <source type="image/avif" srcset={raggi.avif} sizes="100vw" />
           <source type="image/webp" srcset={raggi.webp} sizes="100vw" />
-          <img src={raggi.src} alt="" width="1672" height="941" decoding="async" data-livello />
+          <img src={raggi.src} alt="" width="1672" height="941" fetchpriority="low" decoding="async" data-livello />
         </picture></div></div>
       </div>
       {lati.map((lato) => (
@@ -46,7 +47,7 @@ const VUOTA = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAI
           <picture>
             <source type="image/avif" srcset={tronchi.avif} sizes="100vw" />
             <source type="image/webp" srcset={tronchi.webp} sizes="100vw" />
-            <img src={tronchi.src} alt="" width="1672" height="941" decoding="async" data-livello />
+            <img src={tronchi.src} alt="" width="1672" height="941" fetchpriority="low" decoding="async" data-livello />
           </picture>
         </div></div>
       ))}
@@ -54,26 +55,26 @@ const VUOTA = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAI
         <picture>
           <source type="image/avif" srcset={acqua.avif} sizes="100vw" />
           <source type="image/webp" srcset={acqua.webp} sizes="100vw" />
-          <img src={acqua.src} alt="" width="1672" height="941" decoding="async" data-livello />
+          <img src={acqua.src} alt="" width="1672" height="941" fetchpriority="low" decoding="async" data-livello />
         </picture>
       </div></div>
       <div class="nebbia lux" aria-hidden="true">
         <div class="in a"><picture>
           <source type="image/avif" srcset={nebbia.avif} sizes="100vw" />
-          <img src={nebbia.src} alt="" width="1672" height="941" decoding="async" />
+          <img src={nebbia.src} alt="" width="1672" height="941" fetchpriority="low" decoding="async" />
         </picture></div>
       </div>
       <div class="sottobosco" data-sottobosco><div class="in">
         <picture>
           <source type="image/avif" srcset={sottobosco.avif} sizes="100vw" />
           <source type="image/webp" srcset={sottobosco.webp} sizes="100vw" />
-          <img src={sottobosco.src} alt="" width="1672" height="941" decoding="async" data-livello />
+          <img src={sottobosco.src} alt="" width="1672" height="941" fetchpriority="low" decoding="async" data-livello />
         </picture>
       </div></div>
       <div class="ragnatela lux"><div class="in"><picture>
         <source media="(max-width: 47.99rem)" srcset={VUOTA} />
         <source type="image/avif" srcset={ragnatela.avif} sizes="40vw" />
-        <img src={ragnatela.src} alt="" width="1672" height="941" decoding="async" loading="lazy" />
+        <img src={ragnatela.src} alt="" width="1672" height="941" fetchpriority="low" decoding="async" loading="lazy" />
       </picture></div></div>
       <canvas class="lucciole" data-lucciole></canvas>
       <img class="libellula" data-libellula src="/img/hero/hero-libellula-volo.webp" alt="" width="520" height="407" decoding="async" loading="lazy" />
@@ -82,31 +83,34 @@ const VUOTA = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAI
         <picture>
           <source type="image/avif" srcset={fogliame.avif} sizes="100vw" />
           <source type="image/webp" srcset={fogliame.webp} sizes="100vw" />
-          <img src={fogliame.src} alt="" width="1672" height="941" decoding="async" data-livello />
+          <img src={fogliame.src} alt="" width="1672" height="941" fetchpriority="low" decoding="async" data-livello />
         </picture>
       </div></div>
       <div class="ramo" data-ramo><div class="in">
         <picture>
           <source type="image/avif" srcset={ramo.avif} sizes="100vw" />
           <source type="image/webp" srcset={ramo.webp} sizes="100vw" />
-          <img src={ramo.src} alt="" width="1672" height="941" decoding="async" data-livello />
+          <img src={ramo.src} alt="" width="1672" height="941" fetchpriority="low" decoding="async" data-livello />
         </picture>
       </div></div>
       <div class="bokeh lux" data-bokeh><div class="in"><picture>
         <source type="image/avif" srcset={bokeh1.avif} sizes="100vw" />
-        <img src={bokeh1.src} alt="" width="1672" height="941" decoding="async" loading="lazy" />
+        <img src={bokeh1.src} alt="" width="1672" height="941" fetchpriority="low" decoding="async" loading="lazy" />
       </picture></div></div>
       <div class="velo"></div>
       <div class="suolo"></div>
     </div>
 
 
+    <div class="isola-h" aria-hidden="true"><div class="isola-b"><Natura nome="fl-isola" w={[360, 600, 1000]} sizes="(min-width: 60rem) 22rem, 46vw" /></div></div>
+
     <div class="wrap contenuto" data-testo>
       <h1 id="t-hero" class="parola">Ribellula<span class="solo-sr">: yoga, movimento e somatica con Chiara, ad Alba e online</span></h1>
       <div class="base">
         <p class="sub">Yoga e movimento ad Alba e online.</p>
         <div class="azioni">
-          <Bottone href={link('negozio')} segnaposto="[DA CLIENTE: link Payhip]" esterno>Entra nella videoteca</Bottone>
+          <Bottone href={link('negozio')} segnaposto="[DA CLIENTE: link Payhip]" esterno forte>Entra nella videoteca</Bottone>
+          <a class="link-freccia" href="#s-offerta">Come praticare <span aria-hidden="true">↓</span></a>
         </div>
       </div>
     </div>
@@ -206,6 +210,14 @@ const VUOTA = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAI
   .velo { position: absolute; inset: 0; background: linear-gradient(to bottom, rgb(10 12 8 / .6), transparent 22%), linear-gradient(90deg, rgb(10 12 8 / .66), rgb(10 12 8 / .34) 52%, transparent 85%), linear-gradient(to top, rgb(10 12 8 / .78), rgb(10 12 8 / .25) 48%, transparent 70%); }
 
   .contenuto { position: relative; }
+  /* l'isola di muschio: lo stesso oggetto che ritrovi più giù (Esperienze). Galleggia piano e sale con lo scorrimento */
+  .isola-h { position: absolute; z-index: 1; right: 5%; top: 19%; width: clamp(8.5rem, 40vw, 11rem); pointer-events: none; }
+  @media (min-width: 48rem) { .isola-h { right: auto; left: 61%; top: 17%; width: clamp(13rem, 23vw, 23rem); } }
+  .isola-h::before { content: ''; position: absolute; inset: -30% -25% -10%; background: radial-gradient(closest-side, rgb(217 164 65 / .28), transparent 72%); z-index: -1; }
+  .isola-b { animation: isola-galleggia 8s ease-in-out infinite alternate; filter: brightness(.9) saturate(.95) drop-shadow(0 1.6rem 1.4rem rgb(0 0 0 / .5)); }
+  .isola-b :global(img) { display: block; width: 100%; height: auto; }
+  @keyframes isola-galleggia { from { transform: translate3d(0, -.5rem, 0) rotate(-2deg); } to { transform: translate3d(0, .6rem, 0) rotate(2deg); } }
+  @media (prefers-reduced-motion: reduce) { .isola-b { animation: none; } }
   .claim { margin: 0 0 1rem; font: italic 400 clamp(1.15rem, 1rem + .8vw, 1.7rem)/1.3 var(--font-titoli); color: color-mix(in srgb, var(--carta) 90%, transparent); max-width: 30ch; }
   .parola { margin: 0; font-family: var(--font-titoli); font-weight: 300; font-size: clamp(4.4rem, 1rem + 15.5vw, 17.5rem); line-height: .82; letter-spacing: -.035em; color: var(--carta); margin-left: -.04em; text-shadow: 0 .02em .3em rgb(0 0 0 / .18); }
   .base { display: grid; gap: 1.5rem 3rem; margin-top: clamp(1.5rem, 3vw, 2.5rem); padding-top: clamp(1.25rem, 2vw, 1.75rem); border-top: 1px solid color-mix(in srgb, var(--carta) 26%, transparent); align-items: center; }
@@ -254,19 +266,20 @@ const VUOTA = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAI
     :global(.js) .velo { animation-name: s-velo; }
     :global(.js) .suolo { animation-name: s-suolo; }
     :global(.js) .contenuto { animation-name: s-testo; }
+    :global(.js) .isola-h { animation-name: s-isola; }
     :global(.js) .anello { animation-name: s-anello; }
     :global(.js) .cue { animation-name: s-cue; }
-    :global(.js) :is(.mondo, .cam, .luna, .tr-sx, .tr-dx, .acqua, .sottobosco, .sfila, .ramo, .ragnatela picture, .luce, .velo, .suolo, .contenuto, .anello, .cue) {
+    :global(.js) :is(.mondo, .cam, .luna, .tr-sx, .tr-dx, .acqua, .sottobosco, .sfila, .ramo, .ragnatela picture, .luce, .velo, .suolo, .contenuto, .isola-h, .anello, .cue) {
       animation-duration: 1s; animation-timing-function: linear; animation-fill-mode: both;
     }
     @supports (animation-timeline: view()) {
       :global(.js) .pin { view-timeline: --bosco block; view-timeline-inset: 0px; }
-      :global(.js) :is(.mondo, .cam, .luna, .tr-sx, .tr-dx, .acqua, .sottobosco, .sfila, .ramo, .ragnatela picture, .luce, .velo, .suolo, .contenuto, .anello, .cue) {
+      :global(.js) :is(.mondo, .cam, .luna, .tr-sx, .tr-dx, .acqua, .sottobosco, .sfila, .ramo, .ragnatela picture, .luce, .velo, .suolo, .contenuto, .isola-h, .anello, .cue) {
         animation-duration: auto; animation-timeline: --bosco; animation-range: contain 0% contain 100%;
       }
     }
     @supports not (animation-timeline: view()) {
-      :global(.js) :is(.mondo, .cam, .luna, .tr-sx, .tr-dx, .acqua, .sottobosco, .sfila, .ramo, .ragnatela picture, .luce, .velo, .suolo, .contenuto, .anello, .cue) {
+      :global(.js) :is(.mondo, .cam, .luna, .tr-sx, .tr-dx, .acqua, .sottobosco, .sfila, .ramo, .ragnatela picture, .luce, .velo, .suolo, .contenuto, .isola-h, .anello, .cue) {
         animation-play-state: paused; animation-delay: calc(var(--p, 0) * -1s);
       }
     }
@@ -291,6 +304,7 @@ const VUOTA = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAI
   @keyframes s-suolo { 0%, 45% { opacity: 0; } 100% { opacity: 1; } }
   @keyframes s-testo { 0% { opacity: 1; transform: none; } 22% { opacity: 0; transform: translate3d(0, -15px, 0); } 100% { opacity: 0; transform: translate3d(0, -70px, 0); } }
   @keyframes s-anello { 0% { opacity: .9; transform: none; } 22% { opacity: 0; transform: translate3d(0, 6px, 0); } 100% { opacity: 0; transform: translate3d(0, 28px, 0); } }
+  @keyframes s-isola { 0% { opacity: 1; transform: none; } 30% { opacity: 1; } 100% { opacity: 0; transform: translate3d(0, -140px, 0) rotate(4deg); } }
   @keyframes s-cue { 0% { opacity: 1; } 8%, 100% { opacity: 0; } }
 
   .lucciole { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
@@ -314,11 +328,12 @@ const VUOTA = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAI
     addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(leggi); } }, { passive: true });
     addEventListener('resize', () => { misura(); leggi(); });
   }
-  /* ---------- entrata: parte quando i livelli sono decodificati (al massimo dopo 1,5 s) ---------- */
+  /* ---------- entrata: parte quando la scena di base è decodificata ---------- */
   if (!reduced) {
     hero.classList.add('attesa');
-    const livelli = [...hero.querySelectorAll<HTMLImageElement>('[data-livello]')];
-    Promise.race([Promise.all(livelli.map((i) => i.decode().catch(() => {}))), new Promise((ok) => setTimeout(ok, 1500))])
+    // parte appena la scena di base è pronta (al massimo dopo 1,2 s); gli strati leggeri entrano da soli quando arrivano
+    const base = hero.querySelector<HTMLImageElement>('.mondo img');
+    Promise.race([base ? base.decode().catch(() => {}) : Promise.resolve(), new Promise((ok) => setTimeout(ok, 1200))])
       .then(() => requestAnimationFrame(() => { hero.classList.remove('attesa'); hero.classList.add('pronta'); }));
   }
 
