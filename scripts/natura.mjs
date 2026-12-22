@@ -6,7 +6,7 @@ const IN = new URL('../foto-originali/elementi/', import.meta.url).pathname;
 const OUT = new URL('../public/img/natura/', import.meta.url).pathname;
 const SOGLIA = 236, ANELLO = 3, AMPIA = 60;
 await mkdir(OUT, { recursive: true });
-for (const f of await readdir(OUT)) if (/^natura-/.test(f)) await unlink(OUT + f);
+for (const f of await readdir(OUT)) if (/^natura-(?!fl-)/.test(f)) await unlink(OUT + f);
 async function ritaglia(file, { anello = ANELLO, morbido = false } = {}) {
   const { data, info } = await sharp(file).removeAlpha().raw().toBuffer({ resolveWithObject: true });
   const { width: W, height: H } = info, N = W * H;

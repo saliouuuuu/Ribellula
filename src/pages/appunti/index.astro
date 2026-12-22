@@ -2,22 +2,34 @@
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import PaginaTesta from '../../components/PaginaTesta.astro';
+import DaCliente from '../../components/DaCliente.astro';
+import { contatti } from '../../config/contatti';
 const articoli = (await getCollection('appunti', (a) => !a.data.bozza)).sort((a, b) => +b.data.data - +a.data.data);
 const fmt = (d: Date) => new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 'long', year: 'numeric' }).format(d);
 ---
 <Base titolo="Appunti" descrizione="Appunti di Chiara Cortese su yoga, movimento e somatica.">
-  <PaginaTesta etichetta="Appunti" titolo="Appunti dal" accento="corpo." foto="appunti" />
-  <section class="sezione beige">
+  <PaginaTesta titolo="Appunti" accento="dal corpo." seo="yoga, movimento e somatica" foto="appunti" intro="Yoga, movimento e somatica, da leggere con calma." />
+  <section class="sezione beige" aria-label="Articoli">
     <div class="wrap">
       {articoli.length ? (
-        <ul class="lista">{articoli.map((a) => <li><a href={`/appunti/${a.id}`}><h2>{a.data.titolo}</h2></a><p class="data">{fmt(a.data.data)}</p><p>{a.data.descrizione}</p></li>)}</ul>
-      ) : <p><span class="da-cliente">[DA CLIENTE: primi articoli — titolo, data, testo, immagine]</span></p>}
+        <ul>{articoli.map((a) => <li class="rivela"><a href={`/appunti/${a.id}`}><h2>{a.data.titolo}</h2><p>{a.data.descrizione}</p><p class="data">{fmt(a.data.data)}</p></a></li>)}</ul>
+      ) : (
+        <div class="vuoto">
+          <h2 class="rivela">Il primo sta arrivando.</h2>
+          <p class="rivela">Intanto mi trovi su Instagram.</p>
+          <p class="rivela"><a class="vai" href={contatti.instagram.url} rel="noopener">{contatti.instagram.testo} <span aria-hidden="true">→</span></a></p>
+          <DaCliente cosa="primi articoli: titolo, data, testo, immagine" />
+        </div>
+      )}
     </div>
   </section>
 </Base>
 <style>
-  .lista { list-style: none; padding: 0; display: grid; gap: 2.5rem; }
-  .lista h2 { font-size: var(--t-h3); }
-  .lista a { text-decoration: none; }
-  .data { font-weight: 700; color: var(--terra); margin-bottom: .4rem; }
+  ul { list-style: none; padding: 0; margin: 0; }
+  li { border-top: 1px solid color-mix(in srgb, var(--bosco) 26%, transparent); }
+  li a { display: block; padding-block: 1.75rem; color: inherit; text-decoration: none; }
+  li h2, .vuoto h2 { font-size: clamp(2rem, 1.3rem + 2.6vw, 3.8rem); margin: 0 0 .5rem; }
+  li p { margin: 0; }
+  .data { margin-top: .5rem; color: var(--terra); }
+  .vuoto { min-height: 16rem; }
 </style>

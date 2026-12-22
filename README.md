@@ -2,7 +2,7 @@
 
 Sito di Ribellula (yoga, movimento e somatica). Astro statico, pubblicato come asset di un Cloudflare Worker.
 
-Repository pubblico: qui non vanno foto, brief, prezzi o dati della cliente. I contenuti mancanti sono segnati nel sito come `[DA CLIENTE: …]`.
+Repository pubblico: qui non vanno foto, brief, prezzi o dati della cliente. Il sito esce sempre pulito; con `PUBLIC_BOZZA=1 npm run build` compaiono in giallo, come `[DA CLIENTE: …]`, i contenuti che mancano ancora.
 
 ## Comandi
 - `npm run dev` anteprima di sviluppo
@@ -13,7 +13,7 @@ Repository pubblico: qui non vanno foto, brief, prezzi o dati della cliente. I c
 Originali in `foto-originali/sito/<nome>.png` (fuori da git). `npm run img` li converte in AVIF + WebP (800, 1200, 1600 px) in `public/img/sito/`. Ruolo, file, testo alternativo e proporzione di ogni immagine sono in `src/data/immagini.json`; il componente `Foto` mostra il segnaposto finché il file non c'è (es. `ritratto-chiara`, che aspetta le foto del fotografo).
 
 ## Dove si cambiano le cose
-- Link Payhip: `src/config/payhip.ts` (vuoto = il bottone mostra il segnaposto)
+- Link Payhip: `src/config/payhip.ts` (vuoto = il pulsante apre WhatsApp con il messaggio già scritto)
 - Contatti: `src/config/contatti.ts`; newsletter: `src/config/newsletter.ts`
 - Lezioni ed esperienze: `src/data/*.json`
 - Articoli: file Markdown in `content/appunti/`
@@ -32,7 +32,7 @@ Originali in `foto-originali/hero/` e `foto-originali/hero/extra/` (fuori da git
 Originali in `foto-originali/sito/<nome>.png` (fuori da git). `npm run img` li converte in AVIF + WebP (800, 1200, 1600 px) in `public/img/sito/`. Ruolo, file, testo alternativo e proporzione di ogni immagine sono in `src/data/immagini.json`; il componente `Foto` mostra il segnaposto finché il file non c'è (es. `ritratto-chiara`, che aspetta le foto del fotografo).
 
 ## Dove si cambiano le cose
-- Link Payhip: `src/config/payhip.ts` (vuoto = il bottone mostra il segnaposto)
+- Link Payhip: `src/config/payhip.ts` (vuoto = il pulsante apre WhatsApp con il messaggio già scritto)
 - Contatti: `src/config/contatti.ts`; newsletter: `src/config/newsletter.ts`
 - Lezioni ed esperienze: `src/data/*.json`
 - Articoli: file Markdown in `content/appunti/`

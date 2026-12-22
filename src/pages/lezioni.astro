@@ -2,40 +2,76 @@
 import Base from '../layouts/Base.astro';
 import PaginaTesta from '../components/PaginaTesta.astro';
 import Bottone from '../components/Bottone.astro';
+import DaCliente from '../components/DaCliente.astro';
+import Domande from '../components/Domande.astro';
+import Foto from '../components/Foto.astro';
 import lezioni from '../data/lezioni.json';
-import { contatti } from '../config/contatti';
+import { waLezioni } from '../config/contatti';
+import { conPayhip } from '../config/payhip';
+import { luogo } from '../config/seo';
+const faq = [
+  { d: 'Dove si fa yoga ad Alba con Ribellula?', r: 'Le lezioni dal vivo si tengono ad Alba (CN), da Lyra Benessere & Saune. Puoi praticare anche a casa tua con la videoteca online di lezioni registrate.' },
+  { d: 'Che differenza c\'è tra Ashtanga e Yoga 360?', r: 'L\'Ashtanga è una sequenza dinamica guidata dal respiro, fatta di forza, concentrazione e continuità. Lo Yoga 360 è una pratica completa che unisce movimento, respiro e ascolto.' },
+  { d: 'Cos\'è l\'aerial yoga?', r: 'È yoga con un\'amaca sospesa. L\'amaca alleggerisce la schiena e rende più accessibili le inversioni.' },
+  { d: 'Cos\'è la somatica?', r: 'È un approccio che parte da come senti il corpo dall\'interno: percezione, movimento e respiro, per capire dove lasciare andare la tensione che non serve.' },
+  { d: 'Come prenoto una lezione?', r: 'Scrivi a Chiara su WhatsApp: ti risponde lei con prezzi e disponibilità.' },
+  { d: 'Come funziona la videoteca online?', r: `Scegli l'abbonamento mensile o il pacchetto di lezioni registrate${conPayhip ? ', paghi online e guardi subito' : ' e scrivi a Chiara per l\'accesso'}. Le lezioni si vedono anche dal telefono.` },
+];
+const dati = { '@context': 'https://schema.org', '@graph': [
+  { '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.d, acceptedAnswer: { '@type': 'Answer', text: f.r } })) },
+  { '@type': 'ItemList', name: 'Lezioni di yoga ad Alba', itemListElement: lezioni.map((l, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'Course', name: `${l.nome} ad Alba`, description: l.descrizione, provider: { '@type': 'Person', name: luogo.persona }, location: { '@type': 'Place', name: luogo.sede, address: { '@type': 'PostalAddress', addressLocality: luogo.citta, addressRegion: luogo.provincia, addressCountry: luogo.paese } } } })) },
+] };
 ---
 <Base titolo="Lezioni" descrizione="Lezioni di yoga ad Alba e online con Chiara Cortese: Ashtanga, Yoga 360, Aerial yoga.">
-  <PaginaTesta etichetta="Lezioni" titolo="Pratica" accento="con me." foto="lezioni" intro="Dal vivo ad Alba, da Lyra Benessere & Saune." />
-  <section class="sezione beige">
+  <Fragment slot="head"><script type="application/ld+json" set:html={JSON.stringify(dati)} /></Fragment>
+  <PaginaTesta titolo="Pratica" accento="con me." seo="lezioni di yoga ad Alba" foto="lezioni" intro="Lezioni di yoga dal vivo ad Alba (CN), da Lyra Benessere & Saune." />
+
+  <section class="sezione beige settimana" aria-labelledby="t-sett">
     <div class="wrap">
-      <ul class="elenco">
+      <h2 id="t-sett" class="rivela">Tre giorni a settimana.</h2>
+      <ol>
         {lezioni.map((l) => (
-          <li>
-            <h2>{l.nome}</h2>
-            <p class="quando">{l.giorno} · {l.orario ? l.orario : <span class="da-cliente">[DA CLIENTE: orario]</span>}</p>
-            <p>{l.descrizione}</p>
-            <p class="luogo">{l.luogo} · <span class="da-cliente">[DA CLIENTE: indirizzo completo]</span></p>
+          <li class="rivela">
+            <p class="giorno">{l.giorno}</p>
+            <div>
+              <h3>{l.nome}</h3>
+              <p>{l.descrizione}</p>
+            </div>
+            <p class="ora">{l.orario || 'Chiedimi l\'orario'}</p>
           </li>
         ))}
-      </ul>
-      <p>Prezzi e prenotazione: <span class="da-cliente">[DA CLIENTE: prezzi e modalità]</span>. Per ora scrivimi su WhatsApp.</p>
-      <Bottone href={contatti.whatsapp.url} esterno>Scrivimi su WhatsApp</Bottone>
+      </ol>
+      <div class="prenota rivela">
+        <div class="tondo" aria-hidden="true"><Foto ruolo="pratica-dal-vivo" decorativa riempi sizes="9rem" /></div>
+        <p>Scrivimi quale giorno ti interessa. Ti rispondo io, con prezzi e disponibilità. <DaCliente cosa="prezzi lezioni, orario Aerial yoga, indirizzo completo" /></p>
+        <Bottone href={waLezioni} esterno forte>Prenota su WhatsApp</Bottone>
+      </div>
+      <DaCliente cosa="lezioni online dal vivo: esistono? giorni, orari, piattaforma" />
     </div>
   </section>
-  <section class="sezione">
-    <div class="wrap">
-      <p class="etichetta">Online</p>
-      <h2>Lezioni online</h2>
-      <p><span class="da-cliente">[DA CLIENTE: lezioni online dal vivo — esistono? giorni, orari, piattaforma, prenotazione]</span></p>
+
+  <section class="foglio sezione faq" aria-labelledby="t-faq">
+    <div class="wrap due">
+      <h2 id="t-faq" class="rivela">Prima di iniziare.</h2>
+      <Domande voci={faq} />
     </div>
   </section>
 </Base>
 <style>
-  .elenco { list-style: none; padding: 0; margin: 0 0 3rem; display: grid; gap: 2.5rem; }
-  @media (min-width: 56rem) { .elenco { grid-template-columns: repeat(3, 1fr); } }
-  .elenco li { border-top: 1px solid color-mix(in srgb, var(--bosco) 30%, transparent); padding-top: 1.25rem; }
-  .elenco h2 { font-size: var(--t-h3); }
-  .quando { font-weight: 700; color: var(--terra); margin-bottom: .5rem; }
-  .luogo { font-size: .95rem; }
+  .settimana h2 { font-size: clamp(2.4rem, 1.2rem + 4.4vw, 5.4rem); line-height: .98; letter-spacing: -.02em; margin: 0 0 clamp(2rem, 4vw, 3.5rem); }
+  ol { list-style: none; margin: 0; padding: 0; }
+  li { display: grid; gap: .6rem 2.5rem; padding-block: clamp(1.75rem, 3.5vw, 2.75rem); border-top: 1px solid color-mix(in srgb, var(--bosco) 26%, transparent); }
+  li:last-child { border-bottom: 1px solid color-mix(in srgb, var(--bosco) 26%, transparent); }
+  @media (min-width: 56rem) { li { grid-template-columns: 1fr 1.6fr 9rem; align-items: baseline; } }
+  .giorno { margin: 0; font: 400 clamp(2.2rem, 1.6rem + 2.4vw, 3.8rem)/1 var(--font-titoli); font-variation-settings: 'opsz' 40; letter-spacing: -.02em; color: var(--terra); }
+  h3 { margin: 0 0 .5rem; font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); }
+  li div p { margin: 0; max-width: 40ch; }
+  .ora { margin: 0; font-weight: 700; font-size: 1.15rem; color: var(--bosco); font-variant-numeric: tabular-nums; }
+  @media (min-width: 56rem) { .ora { text-align: right; } }
+  .prenota { display: grid; gap: 1.5rem 2rem; justify-items: start; align-items: center; margin-top: clamp(2.5rem, 5vw, 4rem); }
+  .prenota p { margin: 0; max-width: 34ch; font-size: 1.15rem; }
+  @media (min-width: 56rem) { .prenota { grid-template-columns: auto 1fr auto; } }
+  .tondo { width: 6.5rem; aspect-ratio: 1; border-radius: 50%; overflow: clip; }
+  .tondo :global(img) { object-position: 50% 30%; }
+  .faq { background: var(--carta); }
 </style>

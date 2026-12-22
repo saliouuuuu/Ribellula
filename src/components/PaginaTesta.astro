@@ -1,42 +1,44 @@
 ---
-import Foto from './Foto.astro';
+// Testata delle pagine interne: la foto si vede attraverso le lettere del titolo; il contenuto sale sopra come un foglio.
 import immagini from '../data/immagini.json';
-interface Props { etichetta: string; titolo: string; intro?: string; foto?: keyof typeof immagini; accento?: string }
-const { etichetta, titolo, intro, foto, accento } = Astro.props;
+interface Props { titolo: string; accento?: string; seo?: string; intro?: string; foto?: keyof typeof immagini }
+const { titolo, accento, seo, intro, foto } = Astro.props;
+const voce = foto ? (immagini[foto] as { file: string; cartella?: string }) : null;
+const img = voce ? `/img/${voce.cartella ?? 'sito'}/${voce.file}` : '';
+// il corpo si regola sulla parola più lunga, così il titolo non si spezza mai
+const lunga = Math.max(...`${titolo} ${accento ?? ''}`.split(/\s+/).map((p) => p.length));
 ---
-{foto ? (
-  <section class="testa-foto">
-    <div class="tf-img" aria-hidden="true"><Foto ruolo={foto} riempi decorativa caricamento="eager" sizes="100vw" /></div>
-    <div class="wrap tf-testo">
-      <p class="etichetta">{etichetta}</p>
-      <h1>{titolo}{accento && <> <em>{accento}</em></>}</h1>
-      {intro && <p class="intro">{intro}</p>}
-      <slot />
-    </div>
-  </section>
-) : (
-  <section class="testa sezione">
-    <div class="wrap">
-      <p class="etichetta">{etichetta}</p>
-      <h1>{titolo}{accento && <> <em>{accento}</em></>}</h1>
-      {intro && <p class="intro">{intro}</p>}
-      <slot />
-    </div>
-  </section>
-)}
+<section class:list={['testa', { 'testa-foto': !!img }]} style={img ? `--img:url(${img}-1600.webp);--img-p:url(${img}-800.webp);--n:${lunga}` : undefined}>
+  <div class="wrap testa-dentro">
+    <h1><span>{titolo}</span>{accento && <>{' '}<span>{accento}</span></>}{seo && <span class="solo-sr">: {seo}</span>}</h1>
+    {intro && <p class="intro">{intro}</p>}
+    <slot />
+  </div>
+</section>
 <style>
-  .testa { padding-bottom: clamp(2rem, 5vw, 4rem); }
-  .intro { font-size: clamp(1.2rem, 1.05rem + .6vw, 1.5rem); max-width: 38ch; color: var(--terra); }
-  h1 { font-weight: 350; letter-spacing: -.02em; }
-  h1 em { font-style: italic; font-weight: 300; }
+  .testa { position: relative; background: var(--carta); padding-block: clamp(3.5rem, 9vw, 7rem) clamp(4.5rem, 9vw, 7.5rem); overflow: clip; }
+  h1 { margin: 0; font-weight: 350; letter-spacing: -.02em; }
+  .testa-dentro > * { animation: testa-entra var(--tempo) var(--ease) backwards; }
+  .testa-dentro > :nth-child(2) { animation-delay: calc(var(--passo) * 2); }
+  .testa-dentro > :nth-child(3) { animation-delay: calc(var(--passo) * 3); }
+  @keyframes testa-entra { from { opacity: 0; transform: translate3d(0, var(--salto), 0); } }
+  .intro { margin: 1.5rem 0 0; font-size: clamp(1.2rem, 1.05rem + .6vw, 1.5rem); line-height: 1.5; max-width: 34ch; color: color-mix(in srgb, var(--inchiostro) 82%, transparent); }
 
-  .testa-foto { position: relative; isolation: isolate; min-height: min(78svh, 46rem); display: grid; align-content: end; padding-block: clamp(6rem, 12vw, 9rem) clamp(2.5rem, 6vw, 4.5rem); color: var(--carta); overflow: clip; background: #12160f; }
-  .tf-img { position: absolute; inset: 0; z-index: -1; }
-  .tf-img :global(img) { object-position: 50% 45%; animation: respiro 24s ease-in-out infinite alternate; }
-  @keyframes respiro { from { transform: scale(1); } to { transform: scale(1.06); } }
-  @media (prefers-reduced-motion: reduce) { .tf-img :global(img) { animation: none; } }
-  .tf-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(10 13 9 / .72), rgb(10 13 9 / .3) 60%, transparent), linear-gradient(to top, rgb(10 13 9 / .75), transparent 60%); }
-  .tf-testo .etichetta { color: var(--ambra); }
-  .tf-testo h1 { color: var(--carta); font-size: clamp(2.8rem, 1rem + 7vw, 7.5rem); line-height: .95; margin: .5rem 0 1rem; max-width: 14ch; }
-  .tf-testo .intro { color: color-mix(in srgb, var(--carta) 90%, transparent); }
+  .testa-foto { padding-block: clamp(4.5rem, 9vw, 7.5rem) clamp(6rem, 11vw, 9rem); }
+  .testa-foto h1 { width: fit-content; max-width: 100%; color: var(--bosco); font: 900 min(clamp(3.4rem, 1rem + 13vw, 12.5rem), calc((100vw - 2 * var(--gutter)) / (var(--n) * .6)))/.86 var(--font-titoli); font-variation-settings: 'opsz' 11; letter-spacing: -.04em; padding: 0 .06em .14em 0; text-wrap: initial; }
+  .testa-foto h1 span:not(.solo-sr) { display: block; }
+  @supports ((background-clip: text) or (-webkit-background-clip: text)) {
+    .testa-foto h1 { color: transparent; background-image: linear-gradient(rgb(31 51 38 / .42), rgb(31 51 38 / .42)), var(--img-p); background-size: cover; background-position: 50% 30%; -webkit-background-clip: text; background-clip: text; }
+    @media (min-width: 48rem) { .testa-foto h1 { background-image: linear-gradient(rgb(31 51 38 / .42), rgb(31 51 38 / .42)), var(--img); } }
+  }
+  /* il foglio dopo sale sopra; la testata resta indietro e scende un poco, come sotto una coperta */
+  :global(.testa + section) { position: relative; z-index: 1; margin-top: calc(-1 * var(--piega)); border-radius: var(--piega) var(--piega) 0 0; box-shadow: 0 -1.8rem 3.6rem -1.8rem rgb(31 51 38 / .3); }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .testa-foto { view-timeline: --testa block; }
+      :global(.js) .testa-dentro { animation-name: testa-resta; animation-duration: auto; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: --testa; animation-range: exit 0% exit 100%; }
+      @keyframes testa-resta { to { transform: translate3d(0, 9rem, 0); } }
+    }
+  }
+  @media (prefers-reduced-motion: reduce) { .testa-dentro > * { animation: none; } }
 </style>

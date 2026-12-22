@@ -2,55 +2,31 @@
 import Base from '../layouts/Base.astro';
 import PaginaTesta from '../components/PaginaTesta.astro';
 import Bottone from '../components/Bottone.astro';
-import { link, prezzo, faqAccesso } from '../config/payhip';
+import DaCliente from '../components/DaCliente.astro';
+import Domande from '../components/Domande.astro';
+import Offerta from '../components/Offerta.astro';
+import { link, faqAccesso, conPayhip } from '../config/payhip';
 const faq = [
   { d: 'Abbonamento o pacchetto: che differenza c\'è?', r: 'Con l\'abbonamento mensile vedi tutta la videoteca, comprese le lezioni nuove. Il pacchetto raccoglie le registrazioni delle lezioni su Zoom e lo paghi una volta sola, senza rinnovi.' },
-  { d: 'Come prenoto un workshop?', r: 'Scrivimi su WhatsApp: ti rispondo con i dettagli e con il modo per confermare il posto.' },
-  { d: 'Come accedo e come disdico?', r: faqAccesso || '[DA CLIENTE: accesso ai video e disdetta su Payhip]' },
+  { d: 'Come mi iscrivo?', r: conPayhip ? 'Scegli la formula, paghi su Payhip e ricevi l\'accesso per email.' : 'Scegli la formula e scrivi a Chiara su WhatsApp: ti risponde lei con prezzo e accesso.' },
+  ...(faqAccesso ? [{ d: 'Come accedo e come disdico?', r: faqAccesso }] : []),
 ];
 ---
 <Base titolo="Videoteca" descrizione="La videoteca online di Ribellula: lezioni registrate di yoga, movimento e somatica, sempre con te.">
-  <PaginaTesta etichetta="Videoteca online" titolo="Pratica," accento="quando vuoi." foto="videoteca" intro="Le lezioni registrate, sempre con te. Paghi online e guardi subito, anche dal telefono.">
-    <div class="cta"><Bottone href={link('negozio')} segnaposto="[DA CLIENTE: link Payhip]" esterno>Entra nella videoteca</Bottone></div>
+  <PaginaTesta titolo="Pratica," accento="quando vuoi." seo="videoteca di yoga online" foto="videoteca" intro="Le lezioni registrate, sempre con te. Anche dal telefono.">
+    <p class="cta"><Bottone href={link('negozio') || '#s-formule'} esterno={!!link('negozio')}>{link('negozio') ? 'Entra nella videoteca' : 'Guarda le due formule'}</Bottone></p>
   </PaginaTesta>
 
-  <section class="sezione beige">
-    <div class="wrap">
-      <p class="etichetta">Due formule, attive insieme</p>
-      <p>Il pacchetto raccoglie le lezioni registrate su Zoom e lo paghi una volta sola. L'abbonamento apre tutta la videoteca, con le lezioni nuove man mano che escono.</p>
-      <div class="formule">
-        <article>
-          <h2>Abbonamento mensile</h2>
-          <p class="prezzo">{prezzo('abbonamento') ?? <span class="da-cliente">[DA CLIENTE: prezzo]</span>}</p>
-          <p>Tutta la videoteca, sempre disponibile, con le lezioni nuove man mano che escono.</p>
-          <Bottone href={link('abbonamento')} segnaposto="[DA CLIENTE: link Payhip abbonamento]" esterno>Scegli l'abbonamento</Bottone>
-        </article>
-        <article>
-          <h2>Pacchetto lezioni</h2>
-          <p class="prezzo">{prezzo('pacchetto') ?? <span class="da-cliente">[DA CLIENTE: prezzo]</span>}</p>
-          <p>Le lezioni registrate su Zoom. Paghi una volta sola, senza rinnovo.</p>
-          <Bottone href={link('pacchetto')} segnaposto="[DA CLIENTE: link Payhip pacchetto]" tipo="secondario" esterno>Scegli il pacchetto</Bottone>
-        </article>
-      </div>
-    </div>
-  </section>
+  <Offerta id="s-formule" dalVivo={false} titolo="Due formule, attive insieme." intro="Il pacchetto raccoglie le lezioni registrate su Zoom. L'abbonamento apre tutta la videoteca, con le lezioni nuove man mano che escono." />
 
-  <section class="sezione">
-    <div class="wrap">
-      <p class="etichetta">Come funziona</p>
-      <ol class="passi"><li><strong>Scegli</strong> abbonamento o pacchetto.</li><li><strong>Paghi</strong> online.</li><li><strong>Guardi</strong> subito, anche dal telefono.</li></ol>
-      <p class="etichetta" style="margin-top:4rem">Domande frequenti</p>
-      {faq.map((f) => (<details><summary>{f.d}</summary><p set:html={f.r.replace(/\[DA CLIENTE:([^\]]*)\]/, '<span class="da-cliente">[DA CLIENTE:$1]</span>')} /></details>))}
+  <section class="foglio sezione faq" aria-labelledby="t-faq">
+    <div class="wrap due">
+      <h2 id="t-faq" class="rivela">Prima di scegliere.</h2>
+      <div><Domande voci={faq} /><DaCliente cosa="accesso ai video e disdetta su Payhip" /></div>
     </div>
   </section>
 </Base>
 <style>
-  .formule { display: grid; gap: 1.5rem; margin-top: 2.5rem; }
-  @media (min-width: 48rem) { .formule { grid-template-columns: 1fr 1fr; } }
-  .formule article { background: var(--carta); padding: clamp(1.5rem, 4vw, 2.5rem); border-radius: 1.5rem 3rem 1.5rem 3rem; }
-  .formule h2 { font-size: var(--t-h3); }
-  .prezzo { font-size: 1.4rem; }
-  .passi { padding-left: 1.25rem; display: grid; gap: .6rem; }
-  details { border-top: 1px solid color-mix(in srgb, var(--bosco) 25%, transparent); padding-block: 1rem; max-width: 46rem; }
-  summary { cursor: pointer; font: 400 var(--t-h3)/1.25 var(--font-titoli); font-variation-settings: 'opsz' 24; color: var(--bosco); }
+  .cta { margin: 2rem 0 0; }
+  .faq { z-index: 4; background: var(--carta); }
 </style>

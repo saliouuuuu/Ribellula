@@ -8,17 +8,33 @@ import titoliLatin from '@fontsource-variable/bodoni-moda/files/bodoni-moda-lati
 import testoLatin from '@fontsource-variable/dm-sans/files/dm-sans-latin-opsz-normal.woff2?url';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import { seo, luogo } from '../config/seo';
+import { contatti } from '../config/contatti';
 
 interface Props { titolo: string; descrizione: string; heroHeader?: boolean }
-const { titolo, descrizione, heroHeader = false } = Astro.props;
-const completo = titolo === 'Ribellula' ? titolo : `${titolo} · Ribellula`;
-const url = new URL(Astro.url.pathname, Astro.site);
+const props = Astro.props;
+const heroHeader = props.heroHeader ?? false;
+const chiave = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '').replace(/\/$/, '') || '/';
+const voce = seo[chiave];
+const titolo = voce?.titolo ?? props.titolo;
+const descrizione = voce?.descrizione ?? props.descrizione;
+const completo = voce?.completo ? titolo : titolo === 'Ribellula' ? titolo : voce ? `${titolo} · Ribellula` : `${titolo} · Ribellula`;
+const url = new URL(chiave, Astro.site);
 const indicizza = import.meta.env.PUBLIC_INDICIZZA === '1';
 const og = new URL('/og.jpg', Astro.site);
 const dati = {
   '@context': 'https://schema.org',
   '@graph': [
     { '@type': 'WebSite', '@id': new URL('/#sito', Astro.site).href, url: new URL('/', Astro.site).href, name: 'Ribellula', inLanguage: 'it-IT' },
+    ...(chiave === '/' ? [{
+      '@type': ['SportsActivityLocation', 'HealthAndBeautyBusiness'], '@id': new URL('/#attivita', Astro.site).href, name: luogo.nome,
+      description: 'Lezioni di yoga, movimento e somatica ad Alba (CN) e online con Chiara Cortese.',
+      url: new URL('/', Astro.site).href, image: new URL('/og.jpg', Astro.site).href, telephone: '+393459916715',
+      address: { '@type': 'PostalAddress', addressLocality: luogo.citta, addressRegion: luogo.provincia, addressCountry: luogo.paese },
+      areaServed: [{ '@type': 'City', name: 'Alba' }, { '@type': 'AdministrativeArea', name: 'Provincia di Cuneo' }, { '@type': 'AdministrativeArea', name: 'Piemonte' }],
+      founder: { '@id': new URL('/#chiara', Astro.site).href }, sameAs: [contatti.instagram.url],
+      knowsAbout: ['yoga', 'Ashtanga yoga', 'Aerial yoga', 'movimento', 'somatica', 'ayurveda'],
+    }] : []),
     { '@type': 'Person', '@id': new URL('/#chiara', Astro.site).href, name: 'Chiara Cortese', jobTitle: 'Insegnante di yoga, movimento e somatica', workLocation: { '@type': 'Place', name: 'Alba (CN)' }, url: new URL('/', Astro.site).href },
   ],
 };
@@ -40,6 +56,8 @@ const dati = {
     <link rel="preload" href={testoLatin} as="font" type="font/woff2" crossorigin />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="it_IT" />
+    <meta name="geo.region" content="IT-CN" />
+    <meta name="geo.placename" content="Alba" />
     <meta property="og:title" content={completo} />
     <meta property="og:description" content={descrizione} />
     <meta property="og:url" content={url} />
@@ -59,16 +77,21 @@ const dati = {
     <Footer />
     <script is:inline>
       (function () {
-        var els = document.querySelectorAll('.rivela, .svela');
+        var els = document.querySelectorAll('.rivela');
         if (!els.length) return;
-        if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
-          els.forEach(function (e) { e.classList.add('visto'); }); return;
-        }
+        function tutti() { els.forEach(function (e) { e.classList.add('visto'); }); }
+        if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return tutti();
+        var vivo = false;
+        // chi entra nello stesso momento entra a passo sfalsato, dall'alto in basso
         var io = new IntersectionObserver(function (en) {
-          en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('visto'); io.unobserve(x.target); } });
-        }, { rootMargin: '0px 0px -8% 0px' });
+          vivo = true; var n = 0;
+          en.forEach(function (x) {
+            if (!x.isIntersecting && x.boundingClientRect.top > 0) return;
+            x.target.style.setProperty('--i', x.isIntersecting ? Math.min(n++, 6) : 0); x.target.classList.add('visto'); io.unobserve(x.target);
+          });
+        }, { rootMargin: '0px 0px -10% 0px' });
         els.forEach(function (e) { io.observe(e); });
-        setTimeout(function () { els.forEach(function (e) { e.classList.add('visto'); }); }, 4000);
+        setTimeout(function () { if (!vivo) tutti(); }, 3000);
       })();
     </script>
   </body>

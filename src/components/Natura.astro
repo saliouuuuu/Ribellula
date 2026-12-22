@@ -1,10 +1,13 @@
 ---
+import sharp from 'sharp';
 // Elemento naturale ritagliato (public/img/natura/natura-<nome>-<larghezza>.{avif,webp}), decorativo.
 interface Props { nome: string; w: number[]; sizes?: string }
 const { nome, w, sizes = '100vw' } = Astro.props;
 const set = (e: string) => w.map((x) => `/img/natura/natura-${nome}-${x}.${e} ${x}w`).join(', ');
+// le misure vere evitano che la pagina si sposti quando l'immagine arriva
+const { width, height } = await sharp(`public/img/natura/natura-${nome}-${w[w.length - 1]}.webp`).metadata();
 ---
 <picture>
   <source type="image/avif" srcset={set('avif')} sizes={sizes} />
-  <img src={`/img/natura/natura-${nome}-${w[w.length - 1]}.webp`} srcset={set('webp')} sizes={sizes} alt="" loading="lazy" decoding="async" />
+  <img src={`/img/natura/natura-${nome}-${w[w.length - 1]}.webp`} srcset={set('webp')} sizes={sizes} alt="" width={width} height={height} loading="lazy" decoding="async" />
 </picture>
