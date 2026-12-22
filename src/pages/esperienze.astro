@@ -1,23 +1,38 @@
 ---
 import Base from '../layouts/Base.astro';
 import PaginaTesta from '../components/PaginaTesta.astro';
+import Prossimo from '../components/Prossimo.astro';
+import Foto from '../components/Foto.astro';
 import esperienze from '../data/esperienze.json';
 const fmt = (d: string) => new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(d));
 const passate = esperienze.filter((e) => e.passato);
-const prossime = esperienze.filter((e) => !e.passato);
 ---
 <Base titolo="Esperienze" descrizione="Workshop ed esperienze dal vivo con Chiara Cortese ad Alba.">
-  <PaginaTesta etichetta="Esperienze dal vivo" titolo="Workshop" accento="ed eventi." foto="esperienze" />
-  <section class="sezione beige">
-    <div class="wrap">
-      <p class="etichetta">Prossimo appuntamento</p>
-      {prossime.length ? prossime.map((e) => <article><h2>{e.titolo}</h2><p>{fmt(e.data)} · {e.luogo}</p></article>) : <p><span class="da-cliente">[DA CLIENTE: prossimo evento — titolo, data, orari, luogo, quota, prenotazione, foto]</span></p>}
-    </div>
+  <PaginaTesta titolo="Workshop" accento="ed eventi." seo="yoga e movimento dal vivo ad Alba" foto="esperienze" intro="Esperienze dal vivo di yoga, movimento e somatica, ad Alba." />
+  <section class="prossima" aria-label="Prossimo appuntamento">
+    <div class="fondo" aria-hidden="true"><Foto ruolo="esperienze-chiara" riempi decorativa sizes="100vw" class="scorre" /></div>
+    <div class="wrap"><Prossimo class="rivela" titolo="h2" /></div>
   </section>
-  <section class="sezione">
-    <div class="wrap">
-      <p class="etichetta">Archivio</p>
-      {passate.map((e) => <article><h2>{e.titolo}</h2><p>{e.sottotitolo}<br />{fmt(e.data)} · {e.luogo}</p></article>)}
+  <section class="foglio sezione passate" aria-labelledby="t-pass">
+    <div class="wrap due">
+      <h2 id="t-pass" class="rivela">Quelle già fatte.</h2>
+      <ul>
+        {passate.map((e) => <li class="rivela"><h3>{e.titolo}</h3><p>{e.sottotitolo}.</p><p class="quando">{fmt(e.data)}, {e.luogo}</p></li>)}
+      </ul>
     </div>
   </section>
 </Base>
+<style>
+  .prossima { isolation: isolate; overflow: clip; display: grid; align-items: end; min-height: min(52rem, 100svh); padding-block: clamp(16rem, 40vw, 20rem) clamp(5.5rem, 9vw, 8rem); }
+  .prossima > .wrap > :global(*) { max-width: 30rem; }
+  .fondo { position: absolute; inset: 0; z-index: -1; overflow: clip; }
+  .fondo :global(.foto) { --da: -6%; --a: 6%; --s0: 1.14; --s1: 1.14; }
+  .fondo :global(img) { object-position: 74% 38%; }
+  .passate { z-index: 2; background: var(--carta); }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { padding-block: 1.75rem; border-top: 1px solid color-mix(in srgb, var(--bosco) 24%, transparent); }
+  li:last-child { border-bottom: 1px solid color-mix(in srgb, var(--bosco) 24%, transparent); }
+  h3 { font-size: clamp(1.8rem, 1.4rem + 1.4vw, 2.6rem); margin: 0 0 .4rem; }
+  li p { margin: 0; }
+  .quando { color: var(--terra); font-weight: 700; margin-top: .5rem; }
+</style>

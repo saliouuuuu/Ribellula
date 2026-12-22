@@ -26,7 +26,7 @@ export const seo: Record<string, { titolo: string; descrizione: string; parole: 
   },
   '/esperienze': {
     titolo: 'Workshop ed eventi di yoga ad Alba',
-    descrizione: 'Workshop, ritiri e esperienze dal vivo di yoga, movimento e somatica con Chiara Cortese ad Alba. Date, luoghi e prenotazione.',
+    descrizione: 'Workshop ed esperienze dal vivo di yoga, movimento e somatica con Chiara Cortese ad Alba. Date, luoghi e prenotazione.',
     parole: ['workshop yoga Alba', 'eventi yoga Piemonte', 'esperienze yoga', 'somatica workshop'],
   },
   '/appunti': {

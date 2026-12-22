@@ -1,18 +1,20 @@
 ---
 import { contatti } from '../config/contatti';
-import { link } from '../config/payhip';
+import { getCollection } from 'astro:content';
+import DaCliente from './DaCliente.astro';
+import { waLezioni } from '../config/contatti';
+import { link, videoteca, conPayhip } from '../config/payhip';
+const conAppunti = (await getCollection('appunti', (a) => !a.data.bozza)).length > 0;
 const anno = new Date().getFullYear();
 ---
-<footer class="scuro foot">
+<footer class="scuro foglio foot">
   <div class="wrap">
     <!-- invito: due strade, una per chi vuole venire in sala e una per chi pratica a casa -->
-    <div class="invito">
+    <div class="invito rivela">
       <p class="frase">Pratica con Chiara,<br /><em>ad Alba o a casa tua.</em></p>
       <div class="strade">
-        {link('negozio')
-          ? <a class="strada" href={link('negozio')} target="_blank" rel="noopener"><span>Videoteca online</span><b>Entra e guarda subito</b><i aria-hidden="true">↗</i></a>
-          : <span class="strada vuota"><span>Videoteca online</span><b>Entra e guarda subito</b><small class="da-cliente">[DA CLIENTE: link Payhip]</small></span>}
-        <a class="strada" href={contatti.whatsapp.url} rel="noopener"><span>Lezioni ad Alba</span><b>Prenota su WhatsApp</b><i aria-hidden="true">→</i></a>
+        <a class="strada" href={videoteca} {...(link('negozio') ? { target: '_blank', rel: 'noopener' } : {})}><b>Videoteca online</b><span>Le lezioni registrate, quando vuoi</span><i aria-hidden="true">→</i></a>
+        <a class="strada" href={waLezioni} rel="noopener"><b>Lezioni ad Alba</b><span>Prenota su WhatsApp</span><i aria-hidden="true">→</i></a>
       </div>
     </div>
 
@@ -27,15 +29,15 @@ const anno = new Date().getFullYear();
           <li><a href="/lezioni">Lezioni ad Alba</a></li>
           <li><a href="/videoteca">Videoteca online</a></li>
           <li><a href="/esperienze">Workshop ed eventi</a></li>
-          <li><a href="/appunti">Appunti</a></li>
+          {conAppunti && <li><a href="/appunti">Appunti</a></li>}
         </ul>
       </nav>
       <nav aria-label="Contatti">
         <p class="titolo-col">Contatti</p>
         <ul>
-          <li><a href={contatti.whatsapp.url} rel="noopener">WhatsApp {contatti.whatsapp.testo}</a></li>
-          <li><a href={contatti.instagram.url} rel="noopener">Instagram {contatti.instagram.testo}</a></li>
-          <li>{contatti.email ? <a href={`mailto:${contatti.email}`}>{contatti.email}</a> : <span class="da-cliente">[DA CLIENTE: email]</span>}</li>
+          <li><a href={contatti.whatsapp.url} rel="noopener">WhatsApp</a></li>
+          <li><a href={contatti.instagram.url} rel="noopener">Instagram</a></li>
+          <li>{contatti.email ? <a href={`mailto:${contatti.email}`}>{contatti.email}</a> : <DaCliente cosa="email" />}</li>
           <li class="dove">Lyra Benessere &amp; Saune, Alba (CN)</li>
         </ul>
       </nav>
@@ -53,8 +55,8 @@ const anno = new Date().getFullYear();
     <p class="mega" aria-hidden="true">Ribellula</p>
 
     <div class="fondo">
-      <p class="legale">© {anno} Ribellula · Chiara Cortese · <span class="da-cliente">[DA CLIENTE: P.IVA e dati legali]</span></p>
-      <p class="paga"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" /><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" /></svg>Pagamenti sicuri su Payhip</p>
+      <p class="legale">© {anno} Ribellula · Chiara Cortese <DaCliente cosa="P.IVA e dati legali" /></p>
+      {conPayhip && <p class="paga"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" /><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" /></svg>Pagamenti sicuri su Payhip</p>}
       <a class="su" href="#contenuto">Torna su <span aria-hidden="true">↑</span></a>
     </div>
   </div>
@@ -67,8 +69,8 @@ const anno = new Date().getFullYear();
   })();
 </script>
 <style>
-  /* il footer si disegna solo quando si avvicina: così la foto dentro la parola grande non ruba banda alla hero */
-  .foot { position: relative; isolation: isolate; overflow: clip; padding-block: clamp(4rem, 8vw, 6.5rem) 1.75rem;
+  /* la foto dentro la parola grande arriva solo quando il footer si avvicina: non ruba banda alla hero */
+  .foot { z-index: 5; isolation: isolate; overflow: clip; padding-block: clamp(4rem, 8vw, 6.5rem) 1.75rem;
     background: radial-gradient(60% 45% at 85% 0%, rgb(217 164 65 / .12), transparent 70%), radial-gradient(70% 60% at 0% 100%, rgb(79 93 47 / .45), transparent 70%), var(--bosco); }
   a { color: var(--carta); text-decoration-color: color-mix(in srgb, var(--carta) 35%, transparent); text-underline-offset: .2em; }
   a:hover { color: var(--ambra); text-decoration-color: currentColor; }
@@ -81,12 +83,11 @@ const anno = new Date().getFullYear();
   .strade { display: grid; gap: .8rem; }
   @media (min-width: 40rem) { .strade { grid-template-columns: 1fr 1fr; } }
   .strada { position: relative; display: grid; gap: .3rem; padding: 1.2rem 3rem 1.2rem 1.3rem; border-radius: 1.2rem; text-decoration: none; background: rgb(246 239 227 / .06); border: 1px solid rgb(246 239 227 / .16); box-shadow: inset 0 1px 0 rgb(246 239 227 / .08); transition: background .35s var(--ease), border-color .35s var(--ease), transform .35s var(--ease); }
-  .strada span { font: 700 .72rem/1.2 var(--font-testo); letter-spacing: .18em; text-transform: uppercase; color: var(--ambra); }
-  .strada b { font: 400 1.3rem/1.15 var(--font-titoli); font-variation-settings: 'opsz' 28; color: var(--carta); }
+  .strada span { font-size: .95rem; color: color-mix(in srgb, var(--carta) 78%, transparent); }
+  .strada b { font: 400 1.6rem/1.1 var(--font-titoli); font-variation-settings: 'opsz' 28; color: var(--carta); }
   .strada i { position: absolute; right: 1.2rem; top: 50%; translate: 0 -50%; font-style: normal; font-size: 1.2rem; color: var(--ambra); transition: transform .35s var(--ease); }
   .strada:hover { background: rgb(246 239 227 / .11); border-color: rgb(217 164 65 / .55); transform: translateY(-2px); }
   .strada:hover i { transform: translateX(.25rem); }
-  .strada small { font-size: .72rem; }
 
   /* in home la chiusura ha già i due inviti: qui non si ripetono */
   :global(body[data-home]) .invito { display: none; }
@@ -99,17 +100,17 @@ const anno = new Date().getFullYear();
   @media (min-width: 60rem) { .marca { grid-column: auto; align-items: flex-start; flex-direction: column; } }
   .logo-foot { width: 5.5rem; height: auto; margin: 0; }
   .sotto { margin: 0; font-size: .95rem; line-height: 1.5; color: color-mix(in srgb, var(--carta) 78%, transparent); }
-  .titolo-col { margin: 0 0 .9rem; font: 700 .72rem/1 var(--font-testo); letter-spacing: .2em; text-transform: uppercase; color: var(--ambra); }
+  .titolo-col { margin: 0 0 .9rem; font: 400 1.4rem/1.1 var(--font-titoli); font-variation-settings: 'opsz' 28; color: var(--carta); }
   ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; font-size: .98rem; }
   .dove { color: color-mix(in srgb, var(--carta) 70%, transparent); font-size: .9rem; }
 
   /* la parola grande: il bosco si vede attraverso le lettere, come nei titoli delle pagine */
-  .mega { margin: clamp(2.5rem, 6vw, 4.5rem) 0 0; font: 900 clamp(3.6rem, 16.2vw, 17.5rem)/.8 var(--font-titoli); font-variation-settings: 'opsz' 11; letter-spacing: -.045em; white-space: nowrap; text-align: center; color: color-mix(in srgb, var(--carta) 12%, transparent); user-select: none; max-width: none; padding-bottom: .1em; }
+  .mega { margin: clamp(2.5rem, 6vw, 4.5rem) 0 0; font: 900 min(19.2vw, 17.6rem)/.8 var(--font-titoli); font-variation-settings: 'opsz' 11; letter-spacing: -.045em; white-space: nowrap; text-align: center; color: color-mix(in srgb, var(--carta) 12%, transparent); user-select: none; max-width: none; padding-bottom: .1em; }
   @supports ((background-clip: text) or (-webkit-background-clip: text)) {
-    .mega { color: transparent; background-image: linear-gradient(rgb(31 51 38 / .45), rgb(31 51 38 / .45)); background-size: cover; background-position: 50% 40%; -webkit-background-clip: text; background-clip: text; opacity: .55; }
+    .mega { color: transparent; background-image: linear-gradient(rgb(31 51 38 / .45), rgb(31 51 38 / .45)); background-size: cover; background-position: 50% 62%; -webkit-background-clip: text; background-clip: text; }
   }
 
-  .foto-ok .mega { background-image: linear-gradient(rgb(31 51 38 / .45), rgb(31 51 38 / .45)), url(/img/sito/videoteca-1600.webp); }
+  .foto-ok .mega { background-image: linear-gradient(rgb(31 51 38 / .2), rgb(31 51 38 / .2)), url(/img/sito/lezioni-1200.webp); }
 
   /* fondo */
   .fondo { display: flex; flex-wrap: wrap; gap: .75rem 2rem; align-items: center; padding-top: 1.25rem; border-top: 1px solid color-mix(in srgb, var(--carta) 16%, transparent); font-size: .85rem; color: color-mix(in srgb, var(--carta) 86%, transparent); }

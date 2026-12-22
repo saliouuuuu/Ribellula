@@ -1,0 +1,7 @@
+---
+// Segnaposto di lavoro: compare solo nel build di bozza (PUBLIC_BOZZA=1).
+import { bozza } from '../config/bozza';
+interface Props { cosa: string }
+const { cosa } = Astro.props;
+---
+{bozza && <span class="da-cliente">[DA CLIENTE: {cosa}]</span>}

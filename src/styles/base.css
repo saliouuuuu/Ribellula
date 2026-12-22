@@ -13,14 +13,6 @@ body {
 main { flex: 1; }
 img, svg { max-width: 100%; display: block; }
 
-/* grana di carta, sopra tutto, non intercetta i click */
-body::before {
-  content: '';
-  position: fixed; inset: 0; z-index: 100; pointer-events: none;
-  opacity: .05; mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
 h1, h2, h3 {
   font-family: var(--font-titoli);
   font-variation-settings: 'opsz' 40;
@@ -49,13 +41,6 @@ a:hover { color: var(--bosco); }
 .scuro a { color: var(--ambra); }
 .beige { background: var(--beige); }
 
-.etichetta {
-  font: 700 var(--t-label)/1.2 var(--font-testo);
-  letter-spacing: .16em; text-transform: uppercase;
-  color: var(--terra); margin: 0 0 1.25rem;
-}
-.scuro .etichetta { color: var(--ambra); }
-.num { font-family: var(--font-titoli); font-size: 1rem; margin-right: .75em; letter-spacing: .04em; }
 .accento { font-style: italic; }
 .da-cliente { background: color-mix(in srgb, var(--ambra) 28%, transparent); padding: 0 .3em; border-radius: 3px; font-size: .92em; }
 .scuro .da-cliente { background: color-mix(in srgb, var(--ambra) 22%, transparent); }
@@ -64,18 +49,57 @@ a:hover { color: var(--bosco); }
 .salta { position: absolute; left: 1rem; top: -4rem; z-index: 200; background: var(--bosco); color: var(--carta); padding: .6rem 1rem; }
 .salta:focus { top: 1rem; }
 
-/* comparsa allo scroll: attiva solo se JS presente e movimento consentito */
-.js .rivela { opacity: 0; transform: translateY(18px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
+/* ---------- MOVIMENTO: una lingua sola ----------
+   Tutto sale dal basso, con la stessa curva e la stessa distanza; chi sta insieme entra a passo sfalsato (--i lo mette lo script in Base).
+   .rivela = entra una volta. .scorre = profondità legata allo scroll: un'unica animazione, cambiano solo partenza e arrivo (--da, --a, --s0, --s1).
+   Nota: i contenitori devono avere overflow: clip, non hidden, altrimenti la profondità non si lega alla pagina. */
+.js .rivela { opacity: 0; transform: translate3d(0, var(--salto), 0); transition: opacity var(--tempo) var(--ease), transform var(--tempo) var(--ease); transition-delay: calc(var(--i, 0) * var(--passo)); }
 .js .rivela.visto { opacity: 1; transform: none; }
-/* le immagini emergono con la stessa lingua dei testi: dissolvenza lunga e un piccolo salto, senza tagli rettangolari */
-.js .svela { opacity: 0; transform: translateY(26px) scale(.985); transition: opacity 1.4s var(--ease), transform 1.6s var(--ease); }
-.js .svela.visto { opacity: 1; transform: none; }
+
+.scorre { --da: 0rem; --a: 0rem; --s0: 1; --s1: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .js .scorre { animation-name: scorre; animation-duration: 1s; animation-timing-function: linear; animation-fill-mode: both; animation-play-state: paused; will-change: transform; }
+  @supports (animation-timeline: view()) {
+    .js .scorre { animation-duration: auto; animation-play-state: running; animation-timeline: view(); animation-range: cover 0% cover 100%; }
+  }
+}
+@keyframes scorre { from { transform: translate3d(0, var(--da), 0) scale(var(--s0)); } to { transform: translate3d(0, var(--a), 0) scale(var(--s1)); } }
+/* il respiro degli oggetti sospesi: uguale per tutti, sfasato con --d */
+.sospeso { animation: sospeso 8s ease-in-out var(--d, 0s) infinite alternate; }
+@keyframes sospeso { from { transform: translate3d(0, -.55rem, 0) rotate(-1.4deg); } to { transform: translate3d(0, .55rem, 0) rotate(1.4deg); } }
+
+/* FOGLIO: ogni blocco importante sale come un foglio sopra quello prima, sempre con lo stesso bordo */
+.foglio { position: relative; z-index: 2; margin-top: calc(-1 * var(--piega)); border-radius: var(--piega) var(--piega) 0 0; box-shadow: 0 -1.8rem 3.6rem -1.8rem rgb(10 14 9 / .38); }
+
+/* da una pagina all'altra: la vecchia si posa, la nuova sale, la testata resta ferma */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .testata { view-transition-name: testata; }
+  ::view-transition-old(root) { animation: pagina-via .3s var(--ease) both; }
+  ::view-transition-new(root) { animation: pagina-entra .7s var(--ease) both; }
+  @keyframes pagina-via { to { opacity: 0; } }
+  @keyframes pagina-entra { from { opacity: 0; transform: translate3d(0, 1.5rem, 0); } }
+}
 
 @media (prefers-reduced-motion: reduce) {
-  .js .svela { opacity: 1; transform: none; transition: none; }
   .js .rivela { opacity: 1; transform: none; transition: none; }
+  .sospeso { animation: none; }
   html { scroll-behavior: auto; }
 }
+
+/* titolo a sinistra che resta fermo, contenuto a destra che scorre */
+.due { display: grid; gap: 2rem 4rem; }
+.due > h2 { margin: 0; line-height: .98; letter-spacing: -.02em; font-size: clamp(2.4rem, 1.2rem + 4vw, 4.8rem); }
+@media (min-width: 60rem) { .due { grid-template-columns: 1fr 1.5fr; align-items: start; } .due > h2 { position: sticky; top: 8rem; } }
+
+/* freccia-link, uguale ovunque */
+.vai { display: inline-flex; gap: .45rem; align-items: baseline; color: var(--bosco); text-decoration: none; font-weight: 700; letter-spacing: .01em; border-bottom: 1px solid color-mix(in srgb, currentColor 55%, transparent); padding-bottom: .15rem; transition: color .4s var(--ease), border-color .4s var(--ease); }
+.vai span { display: inline-block; transition: transform .4s var(--ease); }
+.vai:hover { color: var(--terra); }
+.vai:hover span { transform: translateX(.3rem); }
+.vai.giu:hover span { transform: translateY(.25rem); }
+.scuro .vai, .vai.chiaro { color: var(--carta); }
+.scuro .vai:hover, .vai.chiaro:hover { color: var(--ambra); }
 
 /* grana di carta: toglie l'effetto piatto dei fondi pieni */
 body::after { content: ''; position: fixed; inset: 0; z-index: 70; pointer-events: none; background: url(/img/grana.png); opacity: .5; }

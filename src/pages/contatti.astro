@@ -2,22 +2,38 @@
 import Base from '../layouts/Base.astro';
 import PaginaTesta from '../components/PaginaTesta.astro';
 import Bottone from '../components/Bottone.astro';
-import { contatti } from '../config/contatti';
+import DaCliente from '../components/DaCliente.astro';
+import { contatti, wa } from '../config/contatti';
+const vie = [
+  { nome: 'WhatsApp', testo: contatti.whatsapp.testo, href: wa('Ciao Chiara, ') },
+  { nome: 'Instagram', testo: contatti.instagram.testo, href: contatti.instagram.url },
+  ...(contatti.email ? [{ nome: 'Email', testo: contatti.email, href: `mailto:${contatti.email}` }] : []),
+];
 ---
 <Base titolo="Contatti" descrizione="Contatta Chiara Cortese su WhatsApp o Instagram. Alba (CN) e online.">
-  <PaginaTesta etichetta="Contatti" titolo="Scrivimi," accento="ti rispondo io." foto="contatti" />
-  <section class="sezione beige">
+  <PaginaTesta titolo="Scrivimi." seo="contatti di Chiara Cortese, yoga ad Alba" foto="contatti" intro="Ti rispondo io.">
+    <p class="cta"><Bottone href={wa('Ciao Chiara, ')} esterno>Apri WhatsApp</Bottone></p>
+  </PaginaTesta>
+  <section class="sezione beige" aria-label="Contatti">
     <div class="wrap">
       <ul>
-        <li><a href={contatti.whatsapp.url} rel="noopener">WhatsApp {contatti.whatsapp.testo}</a></li>
-        <li><a href={contatti.instagram.url} rel="noopener">Instagram {contatti.instagram.testo}</a></li>
-        <li>{contatti.email ? <a href={`mailto:${contatti.email}`}>{contatti.email}</a> : <span class="da-cliente">[DA CLIENTE: email]</span>}</li>
-        <li>{contatti.citta}</li>
+        {vie.map((v) => <li class="rivela"><a href={v.href} rel="noopener"><span class="nome">{v.nome}</span><span class="dato">{v.testo}</span><span class="f" aria-hidden="true">→</span></a></li>)}
+        <li class="rivela dove"><span class="nome">Dove</span><span class="dato">Lyra Benessere &amp; Saune, Alba (CN)</span></li>
       </ul>
-      <Bottone href={contatti.whatsapp.url} esterno>Scrivimi su WhatsApp</Bottone>
+      <DaCliente cosa="email" />
     </div>
   </section>
 </Base>
 <style>
-  ul { list-style: none; padding: 0; margin: 0 0 2rem; display: grid; gap: .75rem; font-size: 1.3rem; }
+  .cta { margin: 2rem 0 0; }
+  ul { list-style: none; padding: 0; margin: 0; border-top: 1px solid color-mix(in srgb, var(--bosco) 26%, transparent); }
+  li { border-bottom: 1px solid color-mix(in srgb, var(--bosco) 26%, transparent); }
+  li a, .dove { display: grid; grid-template-columns: 1fr auto; gap: .35rem 1.5rem; align-items: baseline; padding-block: clamp(1.4rem, 3vw, 2.25rem); color: var(--inchiostro); text-decoration: none; }
+  @media (min-width: 56rem) { li a, .dove { grid-template-columns: 1fr 1fr 2rem; } }
+  .nome { font: 400 clamp(1.9rem, 1.2rem + 2.6vw, 3.6rem)/1.05 var(--font-titoli); font-variation-settings: 'opsz' 28; letter-spacing: -.015em; color: var(--bosco); transition: transform .6s var(--ease); }
+  .dato { grid-row: 2; font-size: 1.15rem; }
+  @media (min-width: 56rem) { .dato { grid-row: auto; } }
+  .f { font-size: 1.5rem; transition: transform .6s var(--ease); }
+  a:hover .nome { transform: translateX(.6rem); }
+  a:hover .f { transform: translateX(-.4rem); color: var(--terra); }
 </style>

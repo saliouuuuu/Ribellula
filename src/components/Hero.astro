@@ -1,6 +1,6 @@
 ---
 import Bottone from './Bottone.astro';
-import { link } from '../config/payhip';
+import { link, videoteca } from '../config/payhip';
 
 const imm = (base: string, larghezze: number[]) => ({
   avif: larghezze.map((w) => `${base}-${w}.avif ${w}w`).join(', '),
@@ -101,27 +101,23 @@ const VUOTA = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAI
     </div>
 
 
-    <!-- didascalie numerate sparse attorno al ramo, come una tavola botanica -->
-    <div class="edit" aria-label="In breve">
-      <div class="nota n1"><span class="num" aria-hidden="true">01</span><p class="nt">Lezioni ad Alba</p><p class="tx">Ashtanga, Yoga 360 e Aerial yoga, da Lyra Benessere &amp; Saune.</p></div>
-      <div class="nota n2"><span class="num" aria-hidden="true">02</span><p class="nt">Videoteca online</p><p class="tx">Le lezioni registrate, quando vuoi. Anche dal telefono.</p></div>
-      <div class="nota n3"><span class="num" aria-hidden="true">03</span><p class="nt">Somatica</p><p class="tx">Percezione, anatomia e respiro, per capire dove lasciare andare la tensione che non serve.</p></div>
-      <p class="lato" aria-hidden="true">Alba (CN)</p>
-    </div>
+    <!-- tavola botanica: tre voci nel bosco, ognuna porta alla sua sezione -->
+    <nav class="edit" aria-label="Cosa trovi qui" data-hero-voci>
+      <a class="nota n1" href="#s-offerta-vivo"><span class="num" aria-hidden="true">1</span><span class="nt">Lezioni ad Alba</span><span class="tx">Ashtanga, Yoga 360 e Aerial yoga, da Lyra Benessere &amp; Saune.</span></a>
+      <a class="nota n2" href="#s-offerta"><span class="num" aria-hidden="true">2</span><span class="nt">Videoteca online</span><span class="tx">Le lezioni registrate, quando vuoi. Anche dal telefono.</span></a>
+      <a class="nota n3" href="#s-filo"><span class="num" aria-hidden="true">3</span><span class="nt">Somatica</span><span class="tx">Percezione, anatomia e respiro, per capire dove lasciare andare la tensione che non serve.</span></a>
+    </nav>
 
     <div class="wrap contenuto" data-testo>
-      <p class="pre">Yoga e <span class="capsula"><em>movimento</em></span></p>
       <h1 id="t-hero" class="parola">Ribellula<span class="solo-sr">: yoga, movimento e somatica con Chiara, ad Alba e online</span></h1>
       <div class="base">
-        <p class="sub">Ad Alba e online, con Chiara.</p>
+        <p class="sub">Yoga e <span class="capsula"><em>movimento</em></span> con Chiara,<br />ad Alba e online.</p>
         <div class="azioni">
-          <Bottone href={link('negozio')} segnaposto="[DA CLIENTE: link Payhip]" esterno forte>Entra nella videoteca</Bottone>
-          <a class="link-freccia" href="#s-offerta">Come praticare <span aria-hidden="true">↓</span></a>
+          <Bottone href={videoteca} esterno={!!link('negozio')} forte>Entra nella videoteca</Bottone>
+          <a class="vai chiaro giu" href="#s-offerta">Come praticare <span aria-hidden="true">↓</span></a>
         </div>
       </div>
     </div>
-    <div class="angoli" aria-hidden="true"><span>Ribellula © 2026</span><span>Alba (CN) e online</span><span>Scorri ↓</span></div>
-    <p class="cue" data-cue aria-hidden="true"><span>Scorri</span><i></i></p>
   </section>
 </div>
 
@@ -217,56 +213,31 @@ const VUOTA = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAI
   .velo { position: absolute; inset: 0; background: radial-gradient(70% 60% at 68% 46%, transparent 0, rgb(8 10 6 / .42) 100%), linear-gradient(to bottom, rgb(10 12 8 / .7), transparent 26%), linear-gradient(90deg, rgb(10 12 8 / .72), rgb(10 12 8 / .4) 55%, rgb(10 12 8 / .15) 90%), linear-gradient(to top, rgb(10 12 8 / .82), rgb(10 12 8 / .3) 48%, transparent 72%); }
 
   .contenuto { position: relative; }
-  /* tavola botanica: numeri sottili, didascalie piccole, capsula di vetro che brilla */
-  .edit { position: absolute; z-index: 2; inset: 0; pointer-events: none; }
-  .nota { position: absolute; display: grid; grid-template-columns: auto 1fr; column-gap: .9rem; max-width: 15rem; }
-  .nota .num { grid-row: 1 / span 3; font: 300 clamp(2.6rem, 2rem + 2.2vw, 4rem)/.9 var(--font-titoli); font-variation-settings: 'opsz' 96; letter-spacing: .02em; color: color-mix(in srgb, var(--carta) 92%, transparent); }
-  .nota .nt { margin: .35rem 0 .55rem; font: 700 .66rem/1.2 var(--font-testo); letter-spacing: .22em; text-transform: uppercase; color: var(--ambra); }
-  .nota .tx { margin: 0; font-size: .78rem; line-height: 1.55; color: color-mix(in srgb, var(--carta) 78%, transparent); max-width: 14rem; }
-  .n1 { left: var(--gutter); top: 18%; }
-  .n2, .n3 { display: none; }
-  @media (min-width: 60rem) { .n1 { top: 21%; } .n2, .n3 { display: grid; } .n2 { left: calc(var(--gutter) + 13%); top: 38%; } .n3 { left: calc(var(--gutter) + 33%); top: 27%; } }
-  .lato { position: absolute; left: .9rem; top: 50%; margin: 0; writing-mode: vertical-rl; rotate: 180deg; translate: 0 50%; font: 600 .66rem/1 var(--font-testo); letter-spacing: .3em; text-transform: uppercase; color: color-mix(in srgb, var(--carta) 55%, transparent); }
-  @media (max-width: 59.99rem) { .lato { display: none; } }
-  .angoli { position: absolute; z-index: 2; left: var(--gutter); right: var(--gutter); bottom: .85rem; display: flex; justify-content: space-between; gap: 1rem; font: 600 .6rem/1 var(--font-testo); letter-spacing: .24em; text-transform: uppercase; color: color-mix(in srgb, var(--carta) 50%, transparent); pointer-events: none; }
-  .cue { display: none !important; }
-  .angoli span:nth-child(2) { display: none; }
-  @media (min-width: 48rem) { .angoli span:nth-child(2) { display: inline; } }
-  .pre { margin: 0 0 clamp(.5rem, 1.4vw, 1rem); display: flex; align-items: center; flex-wrap: wrap; gap: .6rem; font: 300 clamp(1.15rem, .9rem + 1.1vw, 1.9rem)/1.2 var(--font-titoli); font-variation-settings: 'opsz' 40; color: color-mix(in srgb, var(--carta) 90%, transparent); }
-  .capsula { position: relative; display: inline-block; padding: .12em .62em .2em; border-radius: 999px; background: linear-gradient(180deg, rgb(246 239 227 / .14), rgb(246 239 227 / .04)); border: 1px solid rgb(246 239 227 / .3); box-shadow: inset 0 1px 0 rgb(246 239 227 / .35), 0 0 1.6rem rgb(217 164 65 / .38), 0 0 .4rem rgb(217 164 65 / .25); }
-  .capsula::after { content: ''; position: absolute; left: 18%; right: 18%; bottom: .2em; height: 1px; background: linear-gradient(90deg, transparent, rgb(246 239 227 / .8), transparent); }
-  .capsula em { font-style: italic; color: #fff; text-shadow: 0 0 .7em rgb(255 232 180 / .85), 0 0 .2em rgb(255 255 255 / .6); }
+  .edit { position: absolute; z-index: 2; inset: 0; width: min(100% - 2 * var(--gutter), 78rem); margin-inline: auto; display: none; pointer-events: none; }
+  @media (min-width: 60rem) and (min-height: 44rem) { .edit { display: block; } }
+  .nota { position: absolute; display: grid; grid-template-columns: max-content 1fr; column-gap: .9rem; width: 16.5rem; color: var(--carta); text-decoration: none; pointer-events: auto; transition: transform .6s var(--ease); }
+  .nota .num { grid-row: 1 / span 2; font: 300 clamp(3.4rem, 2rem + 2.6vw, 4.8rem)/.82 var(--font-titoli); font-variation-settings: 'opsz' 96; transition: color .6s var(--ease); }
+  .nota .nt { margin: .1rem 0 .4rem; font: 400 1.4rem/1.05 var(--font-titoli); font-variation-settings: 'opsz' 28; }
+  .nota .tx { font-size: .9rem; line-height: 1.5; color: color-mix(in srgb, var(--carta) 80%, transparent); }
+  .hero.pronta .nota { animation: nota-entra var(--tempo) var(--ease) calc(1s + var(--i) * var(--passo) * 1.5) backwards; }
+  :global(.js) .hero.attesa .nota { opacity: 0; }
+  @keyframes nota-entra { from { opacity: 0; transform: translate3d(0, var(--salto), 0); } }
+  .nota:hover { transform: translate3d(0, -.3rem, 0); color: var(--carta); }
+  .nota:hover .num { color: var(--ambra); }
+  .n1 { left: 0; top: 19%; --i: 0; } .n2 { left: 25%; top: 30%; --i: 1; } .n3 { left: 50%; top: 19%; --i: 2; }
+  .capsula { position: relative; display: inline-block; padding: 0 .6em .1em; margin-inline: .12em; border-radius: 999px; background: linear-gradient(180deg, rgb(246 239 227 / .14), rgb(246 239 227 / .04)); border: 1px solid rgb(246 239 227 / .3); box-shadow: inset 0 1px 0 rgb(246 239 227 / .35), 0 0 1.6rem rgb(217 164 65 / .38), 0 0 .4rem rgb(217 164 65 / .25); }
+  .capsula em { font: italic 400 1.05em/1.25 var(--font-titoli); font-variation-settings: 'opsz' 28; color: #fff; text-shadow: 0 0 .7em rgb(255 232 180 / .85), 0 0 .2em rgb(255 255 255 / .6); }
   /* pulsante di vetro caldo, come nei riferimenti: luce ambra che sfuma in rosa */
   .azioni :global(.btn-primario) { background: linear-gradient(120deg, #f6efe3 0%, #e9c57a 45%, #dca98a 100%); color: var(--inchiostro); box-shadow: inset 0 1px 0 rgb(255 255 255 / .75), 0 0 0 1px rgb(255 255 255 / .35), 0 .9rem 2.2rem -.6rem rgb(217 164 65 / .65); }
   .azioni :global(.btn-primario:hover) { filter: brightness(1.06); }
-  .claim { margin: 0 0 1rem; font: italic 400 clamp(1.15rem, 1rem + .8vw, 1.7rem)/1.3 var(--font-titoli); color: color-mix(in srgb, var(--carta) 90%, transparent); max-width: 30ch; }
   .parola { margin: 0; font-family: var(--font-titoli); font-weight: 300; font-size: clamp(4.4rem, 1rem + 15.5vw, 17.5rem); line-height: .82; letter-spacing: -.035em; color: var(--carta); margin-left: -.04em; text-shadow: 0 .02em .3em rgb(0 0 0 / .18); }
   .base { display: grid; gap: 1.5rem 3rem; margin-top: clamp(1.5rem, 3vw, 2.5rem); padding-top: clamp(1.25rem, 2vw, 1.75rem); border-top: 1px solid color-mix(in srgb, var(--carta) 26%, transparent); align-items: center; }
   @media (min-width: 60rem) { .base { grid-template-columns: 1.1fr auto 1fr; } }
-  .sub { margin: 0; font-size: clamp(1.1rem, 1rem + .4vw, 1.3rem); line-height: 1.45; max-width: 30ch; color: color-mix(in srgb, var(--carta) 92%, transparent); }
-  .dove { color: var(--ambra); }
+  .sub { margin: 0; font-size: clamp(1.15rem, 1rem + .55vw, 1.45rem); line-height: 1.5; max-width: none; color: color-mix(in srgb, var(--carta) 92%, transparent); }
   .azioni { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; }
-  .link-freccia { color: var(--carta); text-decoration: none; font-weight: 700; letter-spacing: .02em; border-bottom: 1px solid color-mix(in srgb, var(--carta) 45%, transparent); padding-bottom: .15rem; }
-  .link-freccia span { display: inline-block; transition: transform .4s var(--ease); }
-  .link-freccia:hover { color: var(--ambra); border-color: var(--ambra); }
-  .link-freccia:hover span { transform: translateX(.3rem); }
-  .meta { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; justify-content: flex-start; font: 700 .78rem/1.2 var(--font-testo); letter-spacing: .14em; text-transform: uppercase; color: color-mix(in srgb, var(--carta) 82%, transparent); }
-  @media (min-width: 60rem) { .meta { justify-content: flex-end; } }
-  .meta span { color: var(--ambra); margin-right: .45rem; font-family: var(--font-titoli); letter-spacing: .04em; }
-  @media (max-width: 47.99rem) { .meta { display: none; } }
 
-  /* anello sottile come quello del logo, attorno alla luce */
-  .anello { position: absolute; z-index: 0; top: 13%; left: 58%; width: min(34vw, 62vh); aspect-ratio: 1; color: color-mix(in srgb, var(--carta) 34%, transparent); pointer-events: none; opacity: .9; }
-  .anello svg { width: 100%; height: 100%; overflow: visible; animation: gira 90s linear infinite; }
-  @keyframes gira { to { transform: rotate(360deg); } }
-  @media (max-width: 47.99rem) { .anello { top: 10%; left: 38%; width: 70vw; } }
-  @media (prefers-reduced-motion: reduce) { .anello svg { animation: none; } }
-  .cue { position: absolute; right: var(--gutter); bottom: auto; top: 50%; translate: 0 -50%; writing-mode: vertical-rl; margin: 0; display: grid; justify-items: center; gap: .4rem; font: 700 .72rem/1 var(--font-testo); letter-spacing: .2em; text-transform: uppercase; pointer-events: none; }
-  .cue i { width: 1px; height: 3rem; background: linear-gradient(var(--ambra), transparent); animation: cue 2.2s ease-in-out infinite; transform-origin: top; }
-  @keyframes cue { 0%, 100% { transform: scaleY(.3); opacity: .5; } 50% { transform: scaleY(1); opacity: 1; } }
-  @media (max-width: 47.99rem) { .cue { display: none; } }
-  @media (prefers-reduced-motion: reduce) { .cue { display: none; } .cue i { animation: none; } .lucciole, .libellula { display: none; } .in, .mondo img, .contenuto > * { animation: none !important; } }
-  .hero.fuori .scena *, .hero.fuori .cue i { animation-play-state: paused; }
+  @media (prefers-reduced-motion: reduce) { .lucciole, .libellula { display: none; } .in, .mondo img, .contenuto > *, .nota { animation: none !important; } }
+  .hero.fuori .scena * { animation-play-state: paused; }
 
 
   /* ---------- scroll: animazioni legate allo scorrimento, eseguite dal compositor (60 fps anche con il thread principale occupato).
@@ -286,20 +257,18 @@ const VUOTA = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAI
     :global(.js) .luce { animation-name: s-luce; }
     :global(.js) .velo { animation-name: s-velo; }
     :global(.js) .suolo { animation-name: s-suolo; }
-    :global(.js) .contenuto { animation-name: s-testo; }
-    :global(.js) .anello { animation-name: s-anello; }
-    :global(.js) .cue { animation-name: s-cue; }
-    :global(.js) :is(.mondo, .cam, .luna, .tr-sx, .tr-dx, .acqua, .sottobosco, .sfila, .ramo, .ragnatela picture, .luce, .velo, .suolo, .contenuto, .edit, .anello, .cue) {
+    :global(.js) :is(.contenuto, .edit) { animation-name: s-testo; }
+    :global(.js) :is(.mondo, .cam, .luna, .tr-sx, .tr-dx, .acqua, .sottobosco, .sfila, .ramo, .ragnatela picture, .luce, .velo, .suolo, .contenuto, .edit) {
       animation-duration: 1s; animation-timing-function: linear; animation-fill-mode: both;
     }
     @supports (animation-timeline: view()) {
       :global(.js) .pin { view-timeline: --bosco block; view-timeline-inset: 0px; }
-      :global(.js) :is(.mondo, .cam, .luna, .tr-sx, .tr-dx, .acqua, .sottobosco, .sfila, .ramo, .ragnatela picture, .luce, .velo, .suolo, .contenuto, .edit, .anello, .cue) {
+      :global(.js) :is(.mondo, .cam, .luna, .tr-sx, .tr-dx, .acqua, .sottobosco, .sfila, .ramo, .ragnatela picture, .luce, .velo, .suolo, .contenuto, .edit) {
         animation-duration: auto; animation-timeline: --bosco; animation-range: contain 0% contain 100%;
       }
     }
     @supports not (animation-timeline: view()) {
-      :global(.js) :is(.mondo, .cam, .luna, .tr-sx, .tr-dx, .acqua, .sottobosco, .sfila, .ramo, .ragnatela picture, .luce, .velo, .suolo, .contenuto, .edit, .anello, .cue) {
+      :global(.js) :is(.mondo, .cam, .luna, .tr-sx, .tr-dx, .acqua, .sottobosco, .sfila, .ramo, .ragnatela picture, .luce, .velo, .suolo, .contenuto, .edit) {
         animation-play-state: paused; animation-delay: calc(var(--p, 0) * -1s);
       }
     }
@@ -322,9 +291,7 @@ const VUOTA = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAI
   @keyframes s-luce { to { opacity: .5; } }
   @keyframes s-velo { to { opacity: .3; } }
   @keyframes s-suolo { 0%, 45% { opacity: 0; } 100% { opacity: 1; } }
-  @keyframes s-testo { 0% { opacity: 1; transform: none; } 22% { opacity: 0; transform: translate3d(0, -15px, 0); } 100% { opacity: 0; transform: translate3d(0, -70px, 0); } }
-  @keyframes s-anello { 0% { opacity: .9; transform: none; } 22% { opacity: 0; transform: translate3d(0, 6px, 0); } 100% { opacity: 0; transform: translate3d(0, 28px, 0); } }
-  @keyframes s-cue { 0% { opacity: 1; } 8%, 100% { opacity: 0; } }
+  @keyframes s-testo { 0% { opacity: 1; transform: none; visibility: visible; } 30% { opacity: 0; transform: translate3d(0, -2.5rem, 0); visibility: visible; } 31%, 100% { opacity: 0; transform: translate3d(0, -2.5rem, 0); visibility: hidden; } }
 
   .lucciole { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 

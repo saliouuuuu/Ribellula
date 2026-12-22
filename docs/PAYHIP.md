@@ -15,5 +15,6 @@ Aprire `src/config/payhip.ts` e compilare `payhip` (3 link), `prezzi` (2 testi) 
 
 ## Controlli prima della pubblicazione
 - I tre bottoni "Entra nella videoteca / Scegli l'abbonamento / Scegli il pacchetto" aprono la pagina giusta (home e Videoteca).
-- Nessun `[DA CLIENTE: …]` resta nelle pagine Payhip-related.
+- Finché i link mancano, i pulsanti aprono WhatsApp con il messaggio pronto: dopo averli compilati verificare che nessuno porti più lì.
+- `PUBLIC_BOZZA=1 npm run build` mostra in giallo tutto quello che manca ancora.
 - Termini, privacy e cookie citano Payhip come fornitore del pagamento e dell'area video.

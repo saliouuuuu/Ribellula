@@ -1,0 +1,35 @@
+---
+// Prossimo appuntamento: si compila da solo da src/data/esperienze.json (passato: false). Senza date invita a scrivere.
+import esperienze from '../data/esperienze.json';
+import DaCliente from './DaCliente.astro';
+import { wa } from '../config/contatti';
+interface Props { class?: string; titolo?: 'h2' | 'h3' }
+const { class: cls, titolo: H = 'h3' } = Astro.props;
+type E = { titolo: string; sottotitolo?: string; data: string; luogo: string; passato: boolean };
+const tutte = esperienze as E[];
+const fmt = (d: string) => new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(d));
+const e = tutte.filter((x) => !x.passato).sort((a, b) => a.data.localeCompare(b.data))[0];
+const ultima = tutte.filter((x) => x.passato).sort((a, b) => b.data.localeCompare(a.data))[0];
+---
+<article class:list={['prossimo', cls]}>
+  {e ? (
+    <>
+      <H class="p-titolo">{e.titolo}</H>
+      <p>{e.sottotitolo && <>{e.sottotitolo}.<br /></>}{fmt(e.data)}, {e.luogo}.</p>
+      <p><a class="vai" href={wa(`Ciao Chiara, vorrei partecipare a ${e.titolo}.`)} rel="noopener">Prenota su WhatsApp <span aria-hidden="true">→</span></a></p>
+    </>
+  ) : (
+    <>
+      <H class="p-titolo">Vuoi sapere quando c'è il prossimo?</H>
+      <p>Scrivimi su WhatsApp e ti avviso quando esce una data.</p>
+      <p><a class="vai" href={wa('Ciao Chiara, mi avvisi quando c\'è il prossimo workshop?')} rel="noopener">Avvisami <span aria-hidden="true">→</span></a></p>
+      <DaCliente cosa="prossimo evento: titolo, data, orari, luogo, quota, foto" />
+    </>
+  )}
+  {ultima && <p class="p-ultima">L'ultimo è stato <strong>{ultima.titolo}</strong>: {ultima.sottotitolo?.toLowerCase()}, {ultima.luogo}.</p>}
+</article>
+<style>
+  .prossimo { background: linear-gradient(150deg, rgb(255 255 255 / .9), rgb(255 255 255 / .62)); border: 1px solid rgb(255 255 255 / .9); border-radius: 1.6rem; box-shadow: inset 0 1px 0 #fff, 0 1.75rem 3rem -1.75rem rgb(90 62 43 / .45); padding: clamp(1.6rem, 3vw, 2.4rem); }
+  .p-titolo { margin: 0 0 .75rem; font: 400 clamp(1.8rem, 1.4rem + 1.4vw, 2.6rem)/1.05 var(--font-titoli); font-variation-settings: 'opsz' 28; letter-spacing: -.015em; color: var(--bosco); }
+  .p-ultima { margin: 1.75rem 0 0; padding-top: 1.25rem; border-top: 1px solid color-mix(in srgb, var(--bosco) 18%, transparent); font-size: .98rem; color: var(--terra); }
+</style>

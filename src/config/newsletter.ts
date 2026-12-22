@@ -1,5 +1,4 @@
-// Endpoint e testi del form newsletter, in un solo punto. Provider ancora da definire.
+// Iscrizione agli appunti. Finché l'indirizzo del servizio è vuoto il sito non invita a iscriversi: la chiusura porta alla pratica.
 export const newsletter = {
-  endpoint: '', // [DA CLIENTE: provider]
-  titolo: '[DA CLIENTE: nome della newsletter]',
+  endpoint: '', // provider da definire con Chiara
 } as const;

@@ -14,14 +14,15 @@ const data = new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 'long', y
 <Base titolo={a.data.titolo} descrizione={a.data.descrizione}>
   <article class="sezione">
     <div class="wrap testo">
-      <p class="etichetta">Appunti · {data} · {minuti} min di lettura</p>
       <h1>{a.data.titolo}</h1>
+      <p class="quando">{data}, {minuti} min di lettura</p>
       <Content />
-      <p class="fine"><a href="/appunti">← Tutti gli appunti</a></p>
+      <p class="fine"><a class="vai" href="/appunti">Tutti gli appunti <span aria-hidden="true">→</span></a></p>
     </div>
   </article>
 </Base>
 <style>
   .testo { max-width: 46rem; }
+  .quando { color: var(--terra); margin-bottom: 2.5rem; }
   .fine { margin-top: 3rem; }
 </style>

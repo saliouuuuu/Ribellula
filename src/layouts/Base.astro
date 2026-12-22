@@ -8,7 +8,6 @@ import titoliLatin from '@fontsource-variable/bodoni-moda/files/bodoni-moda-lati
 import testoLatin from '@fontsource-variable/dm-sans/files/dm-sans-latin-opsz-normal.woff2?url';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import RamoViaggio from '../components/RamoViaggio.astro';
 import { seo, luogo } from '../config/seo';
 import { contatti } from '../config/contatti';
 
@@ -74,21 +73,25 @@ const dati = {
   <body data-home={heroHeader ? '' : undefined}>
     <a class="salta" href="#contenuto">Vai al contenuto</a>
     <Header />
-    <RamoViaggio home={heroHeader} />
     <main id="contenuto"><slot /></main>
     <Footer />
     <script is:inline>
       (function () {
-        var els = document.querySelectorAll('.rivela, .svela');
+        var els = document.querySelectorAll('.rivela');
         if (!els.length) return;
-        if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
-          els.forEach(function (e) { e.classList.add('visto'); }); return;
-        }
+        function tutti() { els.forEach(function (e) { e.classList.add('visto'); }); }
+        if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return tutti();
+        var vivo = false;
+        // chi entra nello stesso momento entra a passo sfalsato, dall'alto in basso
         var io = new IntersectionObserver(function (en) {
-          en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('visto'); io.unobserve(x.target); } });
-        }, { rootMargin: '0px 0px -8% 0px' });
+          vivo = true; var n = 0;
+          en.forEach(function (x) {
+            if (!x.isIntersecting && x.boundingClientRect.top > 0) return;
+            x.target.style.setProperty('--i', x.isIntersecting ? Math.min(n++, 6) : 0); x.target.classList.add('visto'); io.unobserve(x.target);
+          });
+        }, { rootMargin: '0px 0px -10% 0px' });
         els.forEach(function (e) { io.observe(e); });
-        setTimeout(function () { els.forEach(function (e) { e.classList.add('visto'); }); }, 4000);
+        setTimeout(function () { if (!vivo) tutti(); }, 3000);
       })();
     </script>
   </body>

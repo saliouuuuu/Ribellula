@@ -1,25 +1,43 @@
 ---
 import Base from '../layouts/Base.astro';
 import PaginaTesta from '../components/PaginaTesta.astro';
+import DaCliente from '../components/DaCliente.astro';
 import Foto from '../components/Foto.astro';
+import Ritratto from '../components/Ritratto.astro';
 ---
 <Base titolo="Chi sono" descrizione="Chiara Cortese: yoga, movimento e somatica ad Alba e online.">
-  <PaginaTesta etichetta="Chi sono" titolo="Ciao, sono" accento="Chiara." foto="chi-sono" />
-  <section class="sezione beige">
+  <PaginaTesta titolo="Ciao, sono" accento="Chiara." seo="Chiara Cortese, insegnante di yoga ad Alba" foto="chi-sono" />
+  <section class="sezione beige io">
     <div class="wrap griglia">
-      <div class="foto"><Foto ruolo="ritratto-chiara" sizes="(min-width: 56rem) 40vw, 100vw" /></div>
-      <div>
-        <p>Insegno yoga e movimento ad Alba, dal vivo e online. Unisco la pratica all'anatomia, alle neuroscienze e all'ayurveda, per capire come sentiamo, come rispondiamo e dove lasciare andare la tensione che non serve.</p>
-        <p><span class="da-cliente">[DA CLIENTE: storia di Chiara, percorso]</span></p>
-        <p><span class="da-cliente">[DA CLIENTE: formazione e certificazioni reali]</span></p>
-        <div class="ala"><Foto ruolo="dettaglio-ala" sizes="(min-width: 56rem) 18rem, 60vw" /></div>
+      <Ritratto />
+      <div class="testo">
+        <p class="grande rivela">Insegno yoga e movimento ad Alba, dal vivo e online.</p>
+        <p class="rivela">Unisco la pratica all'anatomia, alle neuroscienze e all'ayurveda, per capire come sentiamo, come rispondiamo e dove lasciare andare la tensione che non serve.</p>
+        <DaCliente cosa="storia di Chiara, percorso" /> <DaCliente cosa="formazione e certificazioni reali" />
       </div>
+    </div>
+  </section>
+  <section class="foglio limite" aria-labelledby="t-limite">
+    <div class="fondo" aria-hidden="true"><Foto ruolo="dettaglio-ala" riempi decorativa sizes="100vw" class="scorre" /></div>
+    <div class="wrap">
+      <h2 id="t-limite" class="rivela">Ci sono limiti che appartengono al corpo. <em>E limiti che iniziano molto prima.</em></h2>
+      <p class="rivela">Davanti a qualcosa di difficile, il cervello non aspetta di scoprire cosa succederà: prova a prevederlo.</p>
+      <p class="rivela"><a class="vai chiaro" href="/lezioni">Vieni a praticare <span aria-hidden="true">→</span></a></p>
     </div>
   </section>
 </Base>
 <style>
-  .griglia { display: grid; gap: 2.5rem 4rem; }
-  @media (min-width: 56rem) { .griglia { grid-template-columns: 5fr 6fr; align-items: start; } }
-  .foto { max-width: 26rem; }
-  .ala { width: min(18rem, 60vw); margin-top: 2.5rem; border-radius: 50%; overflow: hidden; }
+  .io { overflow-x: clip; padding-bottom: clamp(8rem, 13vw, 12rem); }
+  .griglia { display: grid; gap: clamp(3.5rem, 7vw, 6rem); align-items: center; }
+  @media (min-width: 60rem) { .griglia { grid-template-columns: 7fr 5fr; } }
+  .grande { font: 400 clamp(1.8rem, 1.3rem + 2vw, 3rem)/1.12 var(--font-titoli); font-variation-settings: 'opsz' 28; letter-spacing: -.015em; color: var(--bosco); text-wrap: balance; }
+  .testo p:not(.grande) { font-size: clamp(1.15rem, 1.05rem + .4vw, 1.35rem); }
+  /* l'ala della libellula, da vicino: il nome del sito come fondo */
+  .limite { z-index: 2; isolation: isolate; overflow: clip; background: #10130d; color: var(--carta); padding-block: clamp(7rem, 14vw, 12rem) clamp(8rem, 15vw, 13rem); }
+  .fondo { position: absolute; inset: 0; z-index: -1; overflow: clip; }
+  .fondo :global(.foto) { --da: -6%; --a: 6%; --s0: 1.14; --s1: 1.14; }
+  .fondo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(10 14 9 / .88), rgb(10 14 9 / .55) 60%, rgb(10 14 9 / .3)); }
+  .limite h2 { color: var(--carta); font-size: clamp(2.2rem, 1.2rem + 3.8vw, 4.8rem); line-height: 1.02; letter-spacing: -.02em; max-width: 17ch; margin: 0 0 1.75rem; }
+  .limite h2 em { color: var(--ambra); font-weight: 300; }
+  .limite p { font-size: clamp(1.15rem, 1rem + .5vw, 1.4rem); max-width: 32rem; }
 </style>

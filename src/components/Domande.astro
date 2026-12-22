@@ -1,0 +1,25 @@
+---
+// Domande e risposte: si aprono con la stessa curva del resto del sito
+interface Props { voci: { d: string; r: string }[] }
+const { voci } = Astro.props;
+---
+<div class="domande">
+  {voci.map((v) => (
+    <details class="rivela"><summary><span>{v.d}</span><i aria-hidden="true"></i></summary><p>{v.r}</p></details>
+  ))}
+</div>
+<style>
+  .domande { border-bottom: 1px solid color-mix(in srgb, var(--bosco) 22%, transparent); interpolate-size: allow-keywords; }
+  details { border-top: 1px solid color-mix(in srgb, var(--bosco) 22%, transparent); }
+  details::details-content { block-size: 0; overflow: clip; opacity: 0; transition: block-size .6s var(--ease), opacity .6s var(--ease), content-visibility .6s allow-discrete; }
+  details[open]::details-content { block-size: auto; opacity: 1; }
+  summary { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding-block: 1.35rem; cursor: pointer; list-style: none; font: 400 clamp(1.35rem, 1.15rem + .9vw, 1.9rem)/1.2 var(--font-titoli); font-variation-settings: 'opsz' 28; color: var(--bosco); }
+  summary::-webkit-details-marker { display: none; }
+  summary i { position: relative; flex: none; width: 1.1rem; height: 1.1rem; color: var(--ocra); transition: transform .6s var(--ease); }
+  summary i::before, summary i::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 1.5px; background: currentColor; }
+  summary i::after { transform: rotate(90deg); transition: transform .6s var(--ease); }
+  details[open] summary i { transform: rotate(180deg); }
+  details[open] summary i::after { transform: rotate(0); }
+  p { margin: 0; padding-bottom: 1.6rem; max-width: 40rem; color: color-mix(in srgb, var(--inchiostro) 84%, transparent); }
+  @media (prefers-reduced-motion: reduce) { details::details-content, summary i, summary i::after { transition: none; } }
+</style>
