@@ -31,6 +31,7 @@ I ritagli e le foto stanno in `foto-originali/` e le versioni per il sito con Ch
 
 - `scripts/scene.mjs` trasforma i ritagli in AVIF e WebP nelle varie misure e scrive `src/data/scene.json`. `npm run img -- roccia luna` rifà solo quelle
 - `scripts/scontorni/` è il metodo dei ritagli, tutto in locale: `matte.py` (contorno con BiRefNet), `figura.py` (colore o bianco e nero), `buco.py`, `nebbia.py` (la nebbia), `bianco.mjs` (oggetti su fondo bianco)
+- `scripts/campana.py` è il suono della campana (`public/suoni/campana.mp3`)
 - `scripts/og.mjs` rifà l'immagine che compare quando si condivide il link
 
 ## Logo
