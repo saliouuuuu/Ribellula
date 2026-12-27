@@ -1,4 +1,5 @@
 ---
+import { existsSync } from 'node:fs';
 import '@fontsource-variable/mona-sans/wght.css';
 import '../styles/token.css';
 import '../styles/base.css';
@@ -17,7 +18,8 @@ const descrizione = voce?.descrizione ?? props.descrizione;
 const completo = voce?.completo ? titolo : titolo === 'Ribellula' ? titolo : voce ? `${titolo} · Ribellula` : `${titolo} · Ribellula`;
 const url = new URL(chiave, Astro.site);
 const indicizza = import.meta.env.PUBLIC_INDICIZZA === '1';
-const og = new URL('/og.jpg', Astro.site);
+// la versione con Chiara non sta nel repository (scripts/og.mjs): se manca si usa quella senza foto
+const og = new URL(existsSync('public/img/foto/og.jpg') ? '/img/foto/og.jpg' : '/og.jpg', Astro.site);
 const dati = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -25,7 +27,7 @@ const dati = {
     ...(chiave === '/' ? [{
       '@type': ['SportsActivityLocation', 'HealthAndBeautyBusiness'], '@id': new URL('/#attivita', Astro.site).href, name: luogo.nome,
       description: 'Lezioni di yoga, movimento e somatica ad Alba (CN) e online con Chiara Cortese.',
-      url: new URL('/', Astro.site).href, image: new URL('/og.jpg', Astro.site).href, telephone: '+393459916715',
+      url: new URL('/', Astro.site).href, image: og.href, telephone: '+393459916715',
       address: { '@type': 'PostalAddress', addressLocality: luogo.citta, addressRegion: luogo.provincia, addressCountry: luogo.paese },
       areaServed: [{ '@type': 'City', name: 'Alba' }, { '@type': 'AdministrativeArea', name: 'Provincia di Cuneo' }, { '@type': 'AdministrativeArea', name: 'Piemonte' }],
       founder: { '@id': new URL('/#chiara', Astro.site).href }, sameAs: [contatti.instagram.url],
@@ -62,7 +64,7 @@ const dati = {
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json" set:html={JSON.stringify(dati)} />
-    <script is:inline>document.documentElement.classList.add('js');</script>
+    <script is:inline>(function (h) { h.classList.add('js'); addEventListener('pagereveal', function (e) { if (e.viewTransition) h.classList.add('arrivo'); }); })(document.documentElement);</script>
     <slot name="head" />
   </head>
   <body>

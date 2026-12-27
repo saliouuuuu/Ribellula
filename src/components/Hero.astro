@@ -8,6 +8,7 @@ import Bottone from './Bottone.astro';
 ---
 <div class="pin pin-hero">
   <section class="scena hero" aria-labelledby="t-hero" data-hero>
+    <script is:inline>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.currentScript.parentNode.classList.add('attesa');</script>
     <div class="s l-parola" aria-hidden="true"><div class="m" style="--f:.4"><div class="entra e-parola"><p class="parolona"><span>Ribellula</span></p><Insetto class="ins-hero" /></div></div></div>
     <div class="s l-velo"><Nebbia tipo="velo" durata={46} /></div>
     <div class="s l-chiara"><div class="m" style="--f:.9"><div class="entra e-chiara"><Ritaglio nome="roccia" subito sizes="(min-width: 48rem) 86vw, 130vw" alt="Chiara in equilibrio sulle mani, sopra una roccia" /></div></div></div>
@@ -22,13 +23,21 @@ import Bottone from './Bottone.astro';
         </div>
       </div>
     </div>
+    <script is:inline>
+      // la scena si apre quando la foto di Chiara è pronta, e comunque entro un secondo e mezzo
+      (function (h) {
+        var im = h.querySelector('.l-chiara img'), fatto = false;
+        function apri() { if (fatto) return; fatto = true; requestAnimationFrame(function () { requestAnimationFrame(function () { h.classList.remove('attesa'); }); }); }
+        setTimeout(apri, 1500); if (im && im.decode) im.decode().then(apri, apri); else apri();
+      })(document.currentScript.parentNode);
+    </script>
   </section>
 </div>
 <style>
   .pin-hero { --corsa: 165svh; }
   .hero { --u: min(100vw, 52svh); --pav: 11.25rem; min-height: 35rem;
     background: radial-gradient(75% 38% at 0% 34%, rgb(244 222 202 / .95), rgb(244 222 202 / 0) 72%), radial-gradient(80% 40% at 92% 16%, rgb(236 239 233 / .9), rgb(236 239 233 / 0) 70%), linear-gradient(#bfc5bb, #d0d4cb 38%, #e6e8e2 66%, var(--luce) 86%); }
-  @media (min-width: 48rem) and (min-aspect-ratio: 1) { .hero { --u: min(100vw, 168svh); --pav: 9.5rem; } .pin-hero { --corsa: 175svh; } }
+  @media (min-aspect-ratio: 1) { .hero { --u: min(100vw, 168svh); --pav: 9.5rem; } .pin-hero { --corsa: 175svh; } }
   .hero > div { position: absolute; }
   .m { translate: calc(var(--mx, 0) * var(--f) * -14px) calc(var(--my, 0) * var(--f) * -8px); }
 
@@ -43,7 +52,8 @@ import Bottone from './Bottone.astro';
   .l-velo :global(.nebbia) { left: -40%; width: 190%; }
   /* la nebbia davanti sale di uno schermo intero e copre la scena */
   .l-banco { inset: 0; --y: -112svh; }
-  .l-banco::after { content: ''; position: absolute; left: 0; right: 0; top: calc(100% - 1px); height: 125svh; background: var(--luce); }
+  /* sotto alla nebbia c'è sempre bianco pieno: sia quando sale con lo scroll, sia nell'apertura */
+  .l-banco::after, .e-banco::after { content: ''; position: absolute; left: 0; right: 0; top: calc(100% - 1px); height: 125svh; background: var(--luce); }
   .e-banco { position: absolute; inset: 0; }
 
   .l-testo { inset: auto 0 0; }
@@ -60,7 +70,7 @@ import Bottone from './Bottone.astro';
   .azioni :global(.btn) { white-space: nowrap; }
   @media (max-width: 47.99rem) { .suona-link span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
 
-  @media (min-width: 48rem) and (min-aspect-ratio: 1) {
+  @media (min-aspect-ratio: 1) {
     .l-parola { top: 11.5svh; }
     .l-parola .parolona { font-size: calc(var(--u) * .243); }
     .l-parola :global(.ins-hero) { --ins: calc(var(--u) * .088); left: 25.4%; top: 8%; --verso: 1; --zampe: -73.9%; }
@@ -69,8 +79,14 @@ import Bottone from './Bottone.astro';
     .hero-testo { display: flex; align-items: end; justify-content: space-between; gap: 3rem; padding-bottom: max(1.75rem, 4svh); }
     .azioni { flex: none; gap: 1.75rem; }
   }
-  /* schermi larghi e bassi: la roccia a destra si perde nella nebbia invece di finire di netto */
-  @media (min-width: 48rem) and (min-aspect-ratio: 166/100) { .e-chiara { -webkit-mask-image: linear-gradient(90deg, #000 78%, transparent 99%); mask-image: linear-gradient(90deg, #000 78%, transparent 99%); } }
+  /* telefono girato in orizzontale: la scena sta tutta nello schermo, testo compreso */
+  @media (max-height: 35rem) and (min-aspect-ratio: 1) {
+    .hero { min-height: 0; --pav: 5.75rem; }
+    .hero-testo { gap: 1.5rem; padding-bottom: 1rem; } h1 { font-size: 1.45rem; } .azioni { gap: 1rem; }
+    .suona-link i { width: 2.9rem; height: 2.9rem; } .suona-link span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  }
+  /* schermi larghi e bassi: ai lati la roccia si perde nella nebbia invece di finire di netto */
+  @media (min-aspect-ratio: 166/100) { .e-chiara { --m: linear-gradient(90deg, transparent, #000 9%, #000 78%, transparent 99%); -webkit-mask-image: var(--m); mask-image: var(--m); } }
   /* entrata: la nebbia si apre e la scena si compone */
   @media (prefers-reduced-motion: no-preference) {
     :global(.js) .entra { transition: transform 1.9s var(--ease), opacity 1.4s var(--ease); }
@@ -87,10 +103,6 @@ import Bottone from './Bottone.astro';
   import { ridotto } from '../scripts/regia';
   const hero = document.querySelector<HTMLElement>('[data-hero]');
   if (hero && !ridotto) {
-    hero.classList.add('attesa');
-    const im = hero.querySelector<HTMLImageElement>('.l-chiara img');
-    Promise.race([im ? im.decode().catch(() => {}) : Promise.resolve(), new Promise((ok) => setTimeout(ok, 1400))])
-      .then(() => requestAnimationFrame(() => requestAnimationFrame(() => hero.classList.remove('attesa'))));
     // con il mouse i piani si spostano appena, ognuno secondo la sua distanza
     if (matchMedia('(hover: hover) and (min-width: 60rem)').matches) {
       let tx = 0, ty = 0, x = 0, y = 0, raf = 0;

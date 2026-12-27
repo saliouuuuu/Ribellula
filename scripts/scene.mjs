@@ -2,7 +2,7 @@
 // node scripts/scene.mjs [nome…]   senza nomi le rifà tutte
 import sharp from 'sharp';
 import { mkdirSync, readFileSync, writeFileSync, existsSync, statSync } from 'node:fs';
-const C = 'foto-originali/chiara/', R = C + 'ritagli/', S = 'foto-originali/scene/', E = 'foto-originali/elementi/';
+const C = 'foto-originali/chiara/', R = C + 'ritagli/', S = 'foto-originali/scene/';
 // nome: [sorgente, cartella, larghezze, qualità avif, ritaglio opzionale { left, top, width, height } in frazioni]
 const lavori = {
   roccia: [R + 'roccia.png', 'foto', [900, 1500, 2400], 56],
@@ -28,12 +28,13 @@ const lavori = {
   'giorno-mare': [C + 'DSCF8604.jpg', 'foto', [600, 1000], 50],
   'giorno-cielo': [C + 'DSCF9046.jpg', 'foto', [600, 1000], 50],
   'giorno-filari': [C + 'DSCF9134.jpg', 'foto', [900, 1500], 50],
-  crinale: [S + 'crinale.png', 'scene', [900, 1700, 2800], 50],
+  crinale: [S + 'crinale.png', 'scene', [900, 1300, 1700, 2200, 2800], 50],
   'libellula-ali': [S + 'libellula-ali.png', 'scene', [320, 640], 62],
   'libellula-corpo': [S + 'libellula-corpo.png', 'scene', [320, 640], 62],
-  luna: [S + 'luna.png', 'scene', [360, 720], 58],
-  banco: [S + 'banco.png', 'scene', [1400], 60],
-  velo: [S + 'velo.png', 'scene', [1400], 60],
+  luna: [S + 'luna.png', 'scene', [720], 58],
+  campana: [S + 'campana.png', 'scene', [800, 1600], 52],
+  banco: [S + 'banco.png', 'scene', [900, 1400], 60],
+  velo: [S + 'velo.png', 'scene', [700, 1400], 42],
 };
 const F = 'src/data/scene.json', misure = existsSync(F) ? JSON.parse(readFileSync(F, 'utf8')) : {};
 const voglio = process.argv.slice(2);

@@ -3,24 +3,30 @@
 // h = altezza rispetto alla figura in piedi. ombre = [sinistra %, larghezza %, altezza da terra %] dove il corpo tocca.
 import Ritaglio from './Ritaglio.astro';
 const passi = [
-  { n: 'affondo', p: 'Yoga', h: .67, alt: 'Chiara in affondo, con la schiena inarcata', ombre: [[-2, 22, 0], [44, 58, 0]] },
-  { n: 'laterale', p: 'Movimento', h: 1, alt: 'Chiara in appoggio su una mano, con una gamba tesa verso l\'alto', ombre: [[-3, 20, 1], [80, 24, 0]] },
-  { n: 'spaccata', p: 'Somatica', h: .5, alt: 'Chiara in spaccata, con lo sguardo verso l\'alto', ombre: [[1, 98, 0]] },
-  { n: 'mezzaluna', p: 'Anatomia', h: 1.02, alt: 'Chiara in equilibrio su una gamba, con una mano a terra', ombre: [[-3, 22, 8], [62, 28, 0]] },
-  { n: 'testa', p: 'Neuroscienze', h: .76, alt: 'Chiara in verticale sulla testa, con le gambe raccolte', ombre: [[4, 34, 0], [34, 62, 4]] },
-  { n: 'verticale', p: 'Ayurveda', h: 1.24, alt: 'Chiara in verticale sulle mani, con le gambe aperte', ombre: [[9, 24, 2], [39, 24, 0]] },
+  { p: 'Yoga', f: [{ n: 'affondo', h: .67, alt: 'Chiara in affondo, con la schiena inarcata', ombre: [[-2, 22, 0], [44, 58, 0]] }] },
+  { p: 'Movimento', f: [{ n: 'laterale', h: 1, alt: 'Chiara in appoggio su una mano, con una gamba tesa verso l\'alto', ombre: [[-3, 20, 1], [80, 24, 0]] }] },
+  { p: 'Somatica', f: [{ n: 'spaccata', h: .5, alt: 'Chiara in spaccata, con lo sguardo verso l\'alto', ombre: [[1, 98, 0]] }] },
+  { p: 'Anatomia', f: [{ n: 'mezzaluna', h: 1.02, alt: 'Chiara in equilibrio su una gamba, con una mano a terra', ombre: [[-3, 22, 8], [62, 28, 0]] }] },
+  // la parola più lunga ha due figure, il passaggio dal corvo alla verticale: così non resta mai uno schermo senza Chiara
+  { p: 'Neuroscienze', f: [
+    { n: 'corvo', h: .6, alt: 'Chiara raccolta in equilibrio sulle mani', ombre: [[14, 40, 1]] },
+    { n: 'testa', h: .76, alt: 'Chiara in verticale sulla testa, con le gambe raccolte', ombre: [[4, 34, 0], [34, 62, 4]] },
+  ] },
+  { p: 'Ayurveda', f: [{ n: 'verticale', h: 1.24, alt: 'Chiara in verticale sulle mani, con le gambe aperte', ombre: [[9, 24, 2], [39, 24, 0]] }] },
 ] as const;
 ---
 <section class="pin pin-seq" data-seq aria-label="Le discipline che unisco">
   <div class="scena seq">
     <ol class="s fregio" data-fregio>
       {passi.map((v) => (
-        <li style={`--h:${v.h}`}>
+        <li>
           <p class="parolona"><span>{v.p}</span></p>
-          <div class="figura">
-            {v.ombre.map(([l, w, b]) => <i style={`left:${l}%;width:${w}%;bottom:${b}%`}></i>)}
-            <Ritaglio nome={v.n} alt={v.alt} sizes="(min-width: 60rem) 34rem, 80vw" />
-          </div>
+          <div class="figure">{v.f.map((x) => (
+            <div class="figura" style={`--h:${x.h}`}>
+              {x.ombre.map(([l, w, b]) => <i style={`left:${l}%;width:${w}%;bottom:${b}%`}></i>)}
+              <Ritaglio nome={x.n} alt={x.alt} sizes="(min-width: 60rem) 34rem, 80vw" />
+            </div>
+          ))}</div>
         </li>
       ))}
     </ol>
@@ -34,14 +40,19 @@ const passi = [
   li { position: relative; display: grid; justify-items: center; align-items: end; flex: none; }
   li > * { grid-area: 1 / 1; }
   .parolona { font-size: calc(var(--uh) * .31); margin-bottom: calc(var(--uh) * .46); }
+  .figure { display: flex; align-items: flex-end; gap: calc(var(--uh) * .46); }
   .figura { position: relative; height: calc(var(--uh) * var(--h)); }
   .figura :global(.rit), .figura :global(img) { height: 100%; width: auto; max-width: none; }
   .figura i { position: absolute; height: calc(var(--uh) * .075); translate: 0 52%; border-radius: 50%; background: radial-gradient(closest-side, rgb(27 32 22 / .5), rgb(27 32 22 / .17) 55%, transparent); }
   .seq-testo { position: absolute; left: 0; right: 0; bottom: max(1.75rem, 4svh); }
   .seq-testo p { margin: 0; max-width: 34em; font-size: clamp(1.0625rem, 1rem + .35vw, 1.3rem); line-height: 1.45; }
   @media (min-width: 60rem) { .seq { --terra: 9.5rem; --uh: min(56svh, 36rem); } }
-  /* senza scorrimento animato il fregio si sfoglia con il dito */
-  @media (prefers-reduced-motion: reduce) { .seq { overflow-x: auto; } .seq-testo { position: sticky; left: 0; top: 80svh; } }
+  @media (max-height: 35rem) and (min-aspect-ratio: 1) { .seq { min-height: 0; --terra: 6.75rem; --uh: 53svh; } .seq-testo { bottom: .9rem; } .seq-testo p { max-width: none; font-size: 1rem; line-height: 1.4; } }
+  /* senza scorrimento animato il fregio si sfoglia con il dito, il testo resta fermo in basso */
+  @media (prefers-reduced-motion: reduce) {
+    .seq { display: flex; align-items: flex-end; overflow: auto clip; } .seq-testo { position: sticky; left: var(--gutter); flex: none; width: calc(100vw - 2 * var(--gutter)); margin: 0; padding-bottom: max(1.75rem, 4svh); }
+  }
+  :global(html:not(.js)) .seq { overflow: auto clip; }
 </style>
 <script>
   import { segui } from '../scripts/regia';

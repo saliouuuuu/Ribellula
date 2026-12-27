@@ -44,7 +44,8 @@ if (!ridotto && !conTimeline) {
   }, ({ vh }) => {
     voci = [...document.querySelectorAll<HTMLElement>('.pin, .scorre')].map((el) => {
       const pin = el.classList.contains('pin'), r = (pin ? el : el.parentElement ?? el).getBoundingClientRect(), su = r.top + scrollY;
-      return pin ? { el, da: su, a: su + r.height - vh } : { el, da: su - vh, a: su + r.height };
+      if (pin) return { el, da: su, a: su + r.height - vh };
+      return { el, da: el.classList.contains('esce') ? Math.max(su, su + r.height - vh) : su - vh, a: su + r.height };
     });
   });
 }

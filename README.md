@@ -8,41 +8,32 @@ Repository pubblico: qui non vanno foto, brief, prezzi o dati della cliente. Il 
 - `npm run dev` anteprima di sviluppo
 - `npm run build` genera `dist/`
 - `npm run preview` serve `dist/` con Wrangler (stesso comportamento del deploy)
-
-## Immagini
-Originali in `foto-originali/sito/<nome>.png` (fuori da git). `npm run img` li converte in AVIF + WebP (800, 1200, 1600 px) in `public/img/sito/`. Ruolo, file, testo alternativo e proporzione di ogni immagine sono in `src/data/immagini.json`; il componente `Foto` mostra il segnaposto finché il file non c'è (es. `ritratto-chiara`, che aspetta le foto del fotografo).
+- `npm run img` rifà le immagini dai ritagli (vedi sotto)
 
 ## Dove si cambiano le cose
-- Link Payhip: `src/config/payhip.ts` (vuoto = il pulsante apre WhatsApp con il messaggio già scritto)
+- Link Payhip: `src/config/payhip.ts` (vuoto = il pulsante apre WhatsApp con il messaggio già scritto). Guida: `docs/PAYHIP.md`
 - Contatti: `src/config/contatti.ts`; newsletter: `src/config/newsletter.ts`
-- Lezioni ed esperienze: `src/data/*.json`
-- Articoli: file Markdown in `content/appunti/`
-- Livelli della hero: originali in `foto-originali/hero/` (fuori da git), poi `node scripts/hero.mjs` li ritaglia e scrive `public/img/hero/`
+- Titoli e descrizioni per Google: `src/config/seo.ts`. Guida: `docs/SEO.md`
+- Lezioni ed esperienze: `src/data/lezioni.json`, `src/data/esperienze.json`
+- Articoli: file Markdown in `content/appunti/`. La voce "Appunti" compare nel menu con il primo articolo pubblicato
+- Colori, caratteri, spazi, tempi delle animazioni: `src/styles/token.css`
 
-`archivio/demo-2026-11/` contiene la demo precedente, non più pubblicata da questo ramo.
+## Com'è fatto
+Pagina chiara, una parola bianca enorme dietro a una figura ritagliata di Chiara, un pavimento di nebbia dove sta il testo.
 
-## Logo
-Il logo completo (incisione) sta in `foto-originali/logo-libellula.png` (fuori da git). `node scripts/logo.mjs` ricava le versioni trasparenti per fondi chiari e scuri in `public/img/logo/`. Il marchio semplificato (header, favicon, divisori) è `src/components/Libellula.astro`. Per cambiare logo: sostituire il PNG e rilanciare lo script.
-
-## Hero: livelli, luce e movimento
-La hero è fatta di livelli sopra l'immagine del sentiero (`public/img/scena/`): tronchi, acqua, fogliame, ramo alto e sottobosco (ritagliati da sfondo bianco), raggi, nebbia, bokeh, luna e ragnatela (luce su sfondo nero, convertita in trasparenza), foglie che cadono e libellula in volo. All'apertura la scena si compone; scorrendo i livelli si separano (profondità) e la camera avanza.
-Originali in `foto-originali/hero/` e `foto-originali/hero/extra/` (fuori da git). `node scripts/hero.mjs` genera tutto in `public/img/hero/` (e la posizione della luna in `src/data/hero-luna.json`); `node scripts/hero-scena.mjs` l'immagine del sentiero.
+- **Home**: `Hero` → `Inchiostro` (la frase che prende colore) → `Sequenza` (il fregio delle posizioni) → `Mazzo` (Lezioni, Videoteca, Workshop) → `Respira` → `Io`
+- **Pagine interne**: stessa testata (`PaginaTesta`); la scheda della home diventa la testata della pagina
+- **Fine di ogni pagina**: `Chiusura`, con la fase vera della luna di stasera
+- **Movimento**: tre classi in `src/styles/base.css` (`.rivela`, `.pin`/`.s`, `.scorre`), legate allo scroll dal browser. Dove manca il supporto (Safari prima della 26) ci pensa `src/scripts/regia.ts`. Con "riduci movimento" resta tutto fermo e leggibile
 
 ## Immagini
-Originali in `foto-originali/sito/<nome>.png` (fuori da git). `npm run img` li converte in AVIF + WebP (800, 1200, 1600 px) in `public/img/sito/`. Ruolo, file, testo alternativo e proporzione di ogni immagine sono in `src/data/immagini.json`; il componente `Foto` mostra il segnaposto finché il file non c'è (es. `ritratto-chiara`, che aspetta le foto del fotografo).
+I ritagli e le foto stanno in `foto-originali/` e le versioni per il sito con Chiara in `public/img/foto/`: entrambe **fuori da git**. Senza quei file il sito si costruisce lo stesso, ma le figure non compaiono.
 
-## Dove si cambiano le cose
-- Link Payhip: `src/config/payhip.ts` (vuoto = il pulsante apre WhatsApp con il messaggio già scritto)
-- Contatti: `src/config/contatti.ts`; newsletter: `src/config/newsletter.ts`
-- Lezioni ed esperienze: `src/data/*.json`
-- Articoli: file Markdown in `content/appunti/`
-- Livelli della hero: originali in `foto-originali/hero/` (fuori da git), poi `node scripts/hero.mjs` li ritaglia e scrive `public/img/hero/`
-
-`archivio/demo-2026-11/` contiene la demo precedente, non più pubblicata da questo ramo.
+- `scripts/scene.mjs` trasforma i ritagli in AVIF e WebP nelle varie misure e scrive `src/data/scene.json`. `npm run img -- roccia luna` rifà solo quelle
+- `scripts/scontorni/` è il metodo dei ritagli, tutto in locale: `matte.py` (contorno con BiRefNet), `figura.py` (colore o bianco e nero), `buco.py`, `nebbia.py` (la nebbia), `bianco.mjs` (oggetti su fondo bianco)
+- `scripts/og.mjs` rifà l'immagine che compare quando si condivide il link
 
 ## Logo
-Il logo completo (incisione) sta in `foto-originali/logo-libellula.png` (fuori da git). `node scripts/logo.mjs` ricava le versioni trasparenti per fondi chiari e scuri in `public/img/logo/`. Il marchio semplificato (header, favicon, divisori) è `src/components/Libellula.astro`. Per cambiare logo: sostituire il PNG e rilanciare lo script.
+L'incisione completa sta in `foto-originali/logo-libellula.png` (fuori da git); `node scripts/logo.mjs` ricava le versioni trasparenti in `public/img/logo/`. Il marchio semplificato di testata e favicon è `src/components/Libellula.astro`.
 
-## Hero: immagine e ingresso nel bosco
-La hero usa una sola immagine (`public/img/scena/`) con raggi di luce, nebbia, lucciole e polvere (un solo canvas). Scorrendo, la camera "avanza" (zoom) e il fogliame sfila ai bordi.
-Per cambiare immagine: mettere il file in `foto-originali/hero/scena-sentiero.jpg` (fuori da git) e lanciare `node scripts/hero-scena.mjs`. Il fogliame che sfila viene da `foto-originali/hero/primo-piano.png` con `node scripts/hero.mjs`.
+`archivio/demo-2026-11/` contiene la demo precedente, non più pubblicata da questo ramo.

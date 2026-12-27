@@ -78,7 +78,8 @@ const pA = prezzo('abbonamento'), pP = prezzo('pacchetto');
   .scenetta { position: relative; display: grid; justify-items: center; align-items: end; min-height: 0; margin-top: .75rem; }
   .scenetta > *, .scenetta :global(.telefono) { grid-area: 1 / 1; }
   .scenetta .parolona { align-self: start; margin-top: .06em; font-size: min(36vw, 21svh); }
-  #modi-workshop .parolona { font-size: min(24vw, 15svh); margin-top: min(17vw, 9svh); }
+  /* «Insieme» parte dalla schiena di Chiara: altezza della figura meno quanto la parola ci sta dietro */
+  #modi-workshop .parolona { font-size: min(24vw, 15svh); align-self: end; margin: 0 0 calc(min(112vw - 2.8rem, 36rem) * .59 - 1.5rem - .4em); }
   .fig { position: relative; height: 100%; min-height: 0; }
   .fig :global(.rit), .fig :global(img) { height: 100%; width: auto; max-width: none; }
   .fig i { position: absolute; bottom: -1.2%; height: 5.5%; border-radius: 50%; background: radial-gradient(closest-side, rgb(27 32 22 / .45), rgb(27 32 22 / .14) 60%, transparent); }
@@ -115,7 +116,7 @@ const pA = prezzo('abbonamento'), pP = prezzo('pacchetto');
     header { grid-area: h; padding-inline: 2rem; } header p { font-size: 1.2rem; }
     .scenetta { grid-area: f; margin: 0; }
     .scenetta .parolona { font-size: min(19vw, 34svh); margin-top: .02em; }
-    #modi-workshop .parolona { font-size: min(14.5vw, 26svh); margin-top: .02em; }
+    #modi-workshop .parolona { font-size: min(14.5vw, 26svh); align-self: start; margin: .02em 0 0; }
     .pannello { grid-area: p; align-self: end; gap: 1rem; padding: 1.5rem; }
     .f-alta { margin-bottom: 0; height: 100%; }
     .f-arco { width: 106%; margin-bottom: -.8rem; justify-self: end; margin-right: -.75rem; }

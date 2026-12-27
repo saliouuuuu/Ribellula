@@ -32,7 +32,8 @@ button { font: inherit; color: inherit; }
 .due > h2 { font-size: var(--t-1); letter-spacing: -.05em; }
 @media (min-width: 60rem) { .due { grid-template-columns: 1fr 1.35fr; align-items: start; } .due > h2 { position: sticky; top: 6rem; } }
 
-/* PAVIMENTO: un banco di nebbia che in basso diventa bianco pieno. Copre la base delle scene, sopra ci sta il testo */
+/* PAVIMENTO: un banco di nebbia che in basso diventa bianco pieno. Copre la base delle scene, sopra ci sta il testo.
+   Perché il bianco sia pieno prima del bordo, --pav deve essere almeno il 22% di --hf */
 .pavimento { --hf: 17rem; --wf: max(140vw, 60rem); position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--pav, 0rem) + var(--hf) * .74); pointer-events: none; }
 .pavimento .nebbia { top: 0; left: calc(50% - var(--wf) / 2); width: var(--wf); height: var(--hf); }
 .pavimento :is(.nebbia-m, .rit, img) { height: 100%; }
@@ -41,7 +42,7 @@ button { font: inherit; color: inherit; }
 /* ---------- MOVIMENTO ----------
    .rivela  entra una volta quando arriva a schermo; chi sta insieme entra a passo sfalsato (--i lo mette lo script in Base).
    .pin     tiene ferma una .scena alta uno schermo mentre si scorre; ogni figlio .s si sposta da qui a (--x, --y, --k, --o) con l'avanzamento.
-   .scorre  profondità mentre un elemento attraversa lo schermo, da --da ad --a.
+   .scorre  profondità mentre un elemento attraversa lo schermo, da --da ad --a. Con .esce si muove solo mentre se ne va (testate).
    Tutto è legato allo scroll dal browser (animation-timeline); dove non c'è ci pensa src/scripts/regia.ts con --p. */
 .js .rivela { opacity: 0; transform: translate3d(0, var(--salto), 0); transition: opacity var(--tempo) var(--ease), transform var(--tempo) var(--ease); transition-delay: calc(var(--i, 0) * var(--passo)); }
 .js .rivela.visto { opacity: 1; transform: none; }
@@ -63,12 +64,18 @@ button { font: inherit; color: inherit; }
     .js :is(.s, .scorre) { animation-duration: auto; animation-play-state: running; animation-delay: 0s; }
     .js .s { animation-timeline: --pin; animation-range: contain 0% contain 100%; }
     .js .scorre { animation-timeline: view(block 0px); animation-range: cover 0% cover 100%; }
+    .js .scorre.esce { animation-range: exit 0% exit 100%; }
   }
   @view-transition { navigation: auto; }
   .testata { view-transition-name: testata; }
   ::view-transition-old(root) { animation: pagina-via .28s var(--ease) both; }
   ::view-transition-new(root) { animation: pagina-entra .6s var(--ease) both; }
   ::view-transition-group(*) { animation-duration: .7s; animation-timing-function: cubic-bezier(.22, .7, .2, 1); }
+  /* dalla scheda alla pagina: la scena nuova è già intera sotto, quella vecchia si scioglie sopra, poi arriva il titolo */
+  ::view-transition-new(scena-lezioni), ::view-transition-new(scena-videoteca), ::view-transition-new(scena-esperienze) { animation: none; mix-blend-mode: normal; }
+  ::view-transition-old(scena-lezioni), ::view-transition-old(scena-videoteca), ::view-transition-old(scena-esperienze) { z-index: 1; animation: pagina-via .4s var(--ease) both; mix-blend-mode: normal; }
+  ::view-transition-new(testo) { animation: pagina-entra .55s var(--ease) .2s both; }
+  ::view-transition-old(testo) { animation: pagina-via .2s var(--ease) both; }
   @keyframes pagina-via { to { opacity: 0; } }
   @keyframes pagina-entra { from { opacity: 0; } }
 }

@@ -4,7 +4,7 @@ import Ritaglio from './Ritaglio.astro';
 interface Props { tipo?: 'banco' | 'velo'; durata?: number; rovescia?: boolean; class?: string }
 const { tipo = 'banco', durata = 38, rovescia = false, class: cls } = Astro.props;
 ---
-<div class:list={['nebbia', cls]} aria-hidden="true"><div class="nebbia-m" style={`--t:${durata}s;--v:${rovescia ? -1 : 1}`}><Ritaglio nome={tipo} sizes="(min-width: 60rem) 90rem, 56rem" /></div></div>
+<div class:list={['nebbia', cls]} aria-hidden="true"><div class="nebbia-m" style={`--t:${durata}s;--v:${rovescia ? -1 : 1}`}><Ritaglio nome={tipo} sizes={tipo === 'velo' ? '(min-width: 48rem) 90rem, 14rem' : '(min-width: 48rem) 90rem, 24rem'} /></div></div>
 <style is:global>
   .nebbia { position: absolute; pointer-events: none; }
   .nebbia-m { animation: nebbia var(--t) ease-in-out infinite alternate; }

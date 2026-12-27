@@ -30,7 +30,7 @@ const sizes = '(min-width: 60rem) 83rem, 200vw';
   .io-testo { display: grid; gap: 1.25rem; padding: 1.5rem 1.25rem 1.6rem; }
   h2 { font-size: clamp(2.5rem, 1.6rem + 4vw, 5rem); letter-spacing: -.05em; }
   p { margin: 0 0 .5rem; font-size: 1.15rem; line-height: 1.42; max-width: 24em; }
-  @media (min-width: 60rem) {
+  @media (min-width: 60rem), (min-width: 40rem) and (min-aspect-ratio: 1) {
     .foto { aspect-ratio: 1000 / 618; }
     .foto :global(.rit img) { object-position: 50% 30%; }
     .spirale :global(.sp-l) { display: block; } .spirale :global(.sp-p) { display: none; }

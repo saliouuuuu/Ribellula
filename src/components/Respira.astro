@@ -1,14 +1,14 @@
 ---
 // La parola respira davvero: il carattere si allarga in 4 secondi e si stringe in 6. Toccando la campana suona (sintetizzata, nessun file audio).
-import Natura from './Natura.astro';
 import Nebbia from './Nebbia.astro';
+import Ritaglio from './Ritaglio.astro';
 ---
 <section id="respira" class="respira" aria-labelledby="t-resp" data-respira>
   <h2 id="t-resp" class="solo-sr">Respira</h2>
   <div class="r-parola scorre" aria-hidden="true"><p class="parolona"><span>respira</span></p></div>
   <div class="r-campana scorre">
     <div class="onde" aria-hidden="true"><i></i><i></i><i></i></div>
-    <Natura nome="campana" w={[800, 1600]} sizes="(min-width: 60rem) 80rem, 150vw" />
+    <Ritaglio nome="campana" sizes="(min-width: 60rem) 80rem, 150vw" />
     <button class="tocca" type="button" data-suona aria-label="Suona la campana" tabindex="-1"></button>
   </div>
   <div class="pavimento"><Nebbia durata={42} rovescia /></div>
@@ -17,7 +17,7 @@ import Nebbia from './Nebbia.astro';
 <style>
   @font-face { font-family: 'Mona Respira'; src: url(/fonts/mona-respira.woff2) format('woff2'); font-weight: 200 900; font-stretch: 75% 125%; font-display: block; }
   .respira { position: relative; isolation: isolate; overflow: clip; --pav: 5rem; padding-top: clamp(7rem, 14vw, 11rem); background: radial-gradient(60% 40% at 96% 42%, rgb(244 224 205 / .9), rgb(244 224 205 / 0) 72%), linear-gradient(var(--luce), #c6cbc1 38%, #d9dcd4 62%, var(--luce) 88%); }
-  .r-parola { --da: 5rem; --a: -3rem; }
+  .r-parola { --da: 5rem; --a: -3rem; contain: layout style; }
   .parolona { font-family: 'Mona Respira', var(--font); font-size: min(25.4vw, 24rem); font-variation-settings: 'wdth' 96, 'wght' 700; }
   .r-campana { position: relative; width: 158%; margin: -13vw 0 0 -29%; --da: 2.5rem; --a: -1rem; }
   .r-campana :global(img) { width: 100%; height: auto; -webkit-mask-image: linear-gradient(#000 72%, transparent 99%); mask-image: linear-gradient(#000 72%, transparent 99%); }

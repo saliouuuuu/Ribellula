@@ -70,6 +70,7 @@ const qui = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
     .js .menu li a[aria-current] { color: var(--muschio); }
     .js .menu-piede { display: flex; gap: 1.5rem; margin: 0; font-weight: 600; }
     .js .menu-piede a { padding-block: .6rem; }
-    html:not(.js) .testata { position: relative; flex-wrap: wrap; }
+    html:not(.js) .testata { position: relative; inset: auto; flex-wrap: wrap; }
+    html:not(.js) .menu ul { flex-wrap: wrap; }
   }
 </style>

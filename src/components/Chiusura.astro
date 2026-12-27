@@ -23,7 +23,7 @@ const anno = new Date().getFullYear();
     <div class="paesaggio" aria-hidden="true">
       <div class="luna scorre"><svg viewBox="-50 -50 100 100" focusable="false">
         <defs><filter id="sfuma" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.1" /></filter><mask id="fase" maskUnits="userSpaceOnUse" x="-50" y="-50" width="100" height="100"><path data-fase fill="#fff" filter="url(#sfuma)" d="M0-49A49 49 0 1 1 0 49A49 49 0 1 1 0-49Z" /></mask></defs>
-        <image href="/img/scene/luna-720.avif" x="-50" y="-50" width="100" height="100" opacity=".14" /><image href="/img/scene/luna-720.avif" x="-50" y="-50" width="100" height="100" mask="url(#fase)" />
+        <image data-luna="/img/scene/luna-720.avif" x="-50" y="-50" width="100" height="100" opacity=".14" /><image data-luna="/img/scene/luna-720.avif" x="-50" y="-50" width="100" height="100" mask="url(#fase)" />
       </svg></div>
       <p class="parolona scorre f-parola"><span>Buona pratica</span></p>
       <div class="terra scorre"><Ritaglio nome="crinale" sizes="(min-width: 48rem) 106vw, 170vw" /><div class="guerriero"><Ritaglio nome="guerriero" sizes="7rem" /></div></div>
@@ -51,24 +51,24 @@ const anno = new Date().getFullYear();
   .luna { position: absolute; right: 6%; top: 1.5rem; width: clamp(9.5rem, 48vw, 21rem); --da: 11rem; --a: -4rem; }
   .luna svg { display: block; width: 100%; height: auto; overflow: visible; }
   .f-parola { position: absolute; left: 0; right: 0; bottom: 17rem; font-size: min(15.4vw, 17rem); --da: 3rem; --a: -2rem; }
-  .terra { position: absolute; left: 50%; width: 270vw; margin-left: -135vw; bottom: -9vw; --da: 1.5rem; --a: -1.5rem; }
+  .terra { position: absolute; left: 50%; width: 270vw; margin-left: -135vw; bottom: calc(1.75rem - 9vw); --da: 1.5rem; --a: -1.5rem; }
   .guerriero { position: absolute; left: 43.6%; top: 41.4%; width: 4.2rem; transform: translate(-50%, -100%); }
-  .pavimento { --hf: 9.5rem; --pav: .5rem; }
-  .piede { position: relative; z-index: 3; display: grid; grid-template-columns: 1fr 1fr; gap: 1.75rem 1.5rem; padding-block: .5rem 1.75rem; }
+  .pavimento { --hf: 10.5rem; --pav: 3rem; }
+  .piede { position: relative; z-index: 3; display: grid; grid-template-columns: 1fr 1fr; gap: 1.75rem 1.5rem; margin-top: -1.25rem; padding-block: 0 1.75rem; }
   .stasera { grid-column: 1 / -1; margin: 0; min-height: 1.5em; font-size: 1.15rem; font-weight: 500; letter-spacing: -.015em; }
   .marca { grid-column: 1 / -1; display: inline-flex; align-items: center; gap: .3rem; font-weight: 700; font-size: 1.6rem; letter-spacing: -.045em; text-decoration: none; }
   .marca :global(svg) { width: 2.6rem; height: 2.6rem; }
   .piede li a { display: inline-block; padding-block: .5rem; text-decoration: none; font-weight: 500; }
   .piede li a:hover { text-decoration: underline; }
   .legale { grid-column: 1 / -1; margin: 0; padding-top: 1.25rem; border-top: 1px solid rgb(27 32 22 / .14); font-size: .9rem; color: var(--grigio); max-width: none; }
-  .legale a { display: inline-block; padding: .4rem .35rem; }
+  .legale a { display: inline-block; padding: .7rem .4rem; }
   @media (min-width: 48rem) {
     .paesaggio { height: clamp(36rem, 56vw, 56rem); margin-top: -10rem; }
     .luna { right: 11%; top: 0; }
     .f-parola { bottom: 24vw; }
-    .terra { width: 108vw; margin-left: -54vw; bottom: -3vw; }
+    .terra { width: 108vw; margin-left: -54vw; bottom: calc(2.25rem - 3vw); }
     .guerriero { width: 6.75rem; }
-    .pavimento { --hf: 13rem; --pav: 1rem; }
+    .pavimento { --hf: 14rem; --pav: 4rem; }
     .piede { grid-template-columns: 1.6fr 1fr 1fr; align-items: start; padding-top: 0; }
     .marca, .legale, .stasera { grid-column: auto; } .legale, .stasera { grid-column: 1 / -1; }
   }
@@ -90,6 +90,9 @@ const anno = new Date().getFullYear();
     const N = ['nuova', 'crescente', 'al primo quarto', 'gibbosa crescente', 'piena', 'gibbosa calante', 'all\'ultimo quarto', 'calante'], i = Math.round(oggi * 8) % 8;
     scritta.textContent = `Stasera la luna è ${N[i]}, illuminata ${al(Math.round(lume(oggi) * 100))}%.`;
     mostra(oggi);
+    // l'immagine arriva solo quando ci si avvicina al fondo
+    const vista = new IntersectionObserver(([e]) => { if (!e.isIntersecting) return; vista.disconnect(); fine.querySelectorAll<SVGImageElement>('[data-luna]').forEach((i) => i.setAttribute('href', i.dataset.luna!)); }, { rootMargin: '1400px 0px' });
+    vista.observe(fine);
     // sorgendo passa le fasi degli ultimi giorni e arriva a quella di stasera
     if (!ridotto) { let su = 0; const l = fine.querySelector<HTMLElement>('.paesaggio')!; segui(({ s, vh }) => { const u = Math.min(1, Math.max(0, (s + vh - su) / (vh * .95))); mostra(oggi - .32 * (1 - u) * (1 - u)); }, () => { su = l.getBoundingClientRect().top + scrollY; }); }
   }
