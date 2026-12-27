@@ -4,8 +4,8 @@ import Libellula from './Libellula.astro';
 import { contatti, waLezioni } from '../config/contatti';
 const conAppunti = (await getCollection('appunti', (a) => !a.data.bozza)).length > 0;
 const voci = [
-  { href: '/lezioni', testo: 'Lezioni' },
   { href: '/videoteca', testo: 'Videoteca' },
+  { href: '/lezioni', testo: 'Lezioni' },
   { href: '/esperienze', testo: 'Esperienze' },
   { href: '/chi-sono', testo: 'Chi sono' },
   ...(conAppunti ? [{ href: '/appunti', testo: 'Appunti' }] : []), // compare da sola con il primo articolo
@@ -19,7 +19,7 @@ const qui = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
     <ul>{voci.map((v, i) => <li style={`--n:${i}`}><a href={v.href} aria-current={qui === v.href || qui.startsWith(v.href + '/') ? 'page' : undefined}>{v.testo}</a></li>)}</ul>
     <p class="menu-piede"><a href={waLezioni} rel="noopener">WhatsApp</a><a href={contatti.instagram.url} rel="noopener">Instagram</a></p>
   </nav>
-  <a class="prenota" href={waLezioni} rel="noopener">Prenota</a>
+  {qui === '/videoteca' ? <a class="prenota" href="#formule">Scegli la formula</a> : <a class="prenota" href={waLezioni} target="_blank" rel="noopener">Prenota</a>}
   <button class="apri" type="button" aria-expanded="false" aria-controls="menu" data-apri>Menu</button>
 </header>
 <script is:inline>

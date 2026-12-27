@@ -5,21 +5,34 @@ import DaCliente from '../components/DaCliente.astro';
 import PaginaTesta from '../components/PaginaTesta.astro';
 import Ritaglio from '../components/Ritaglio.astro';
 import { contatti, wa } from '../config/contatti';
+import { email } from '../config/legale';
+import { mappa } from '../config/pratico';
+// ogni riga apre WhatsApp con l'argomento già scritto: è più facile iniziare
+const temi = [
+  { testo: 'Una lezione ad Alba', messaggio: 'Vorrei venire a lezione ad Alba.' },
+  { testo: 'La videoteca online', messaggio: 'Vorrei sapere come funziona la videoteca online.' },
+  { testo: 'Un workshop', messaggio: 'Mi avvisi quando esce la data del prossimo workshop?' },
+  { testo: 'Un\'altra cosa', messaggio: '' },
+];
 const vie = [
-  { nome: 'WhatsApp', testo: contatti.whatsapp.testo, href: wa('Ciao Chiara, ') },
+  { nome: 'WhatsApp', testo: contatti.whatsapp.testo, href: wa('') },
   { nome: 'Instagram', testo: contatti.instagram.testo, href: contatti.instagram.url },
-  ...(contatti.email ? [{ nome: 'Email', testo: contatti.email, href: `mailto:${contatti.email}` }] : []),
+  ...(email ? [{ nome: 'Email', testo: email, href: `mailto:${email}` }] : []),
 ];
 ---
 <Base titolo="Contatti" descrizione="Contatta Chiara Cortese su WhatsApp o Instagram. Alba (CN) e online.">
   <PaginaTesta parola="Ciao" tinta="nebbia" calda alto titolo="Scrivimi, ti rispondo io." intro="Per una lezione, per la videoteca o solo per capire da dove iniziare.">
     <div slot="figura" class="lei"><Ritaglio nome="ciao" subito alt="Chiara Cortese guarda verso di te, con le mani tra i capelli" sizes="(min-width: 60rem) 26rem, 62vw" /></div>
-    <Bottone href={wa('Ciao Chiara, ')} esterno forte>Apri WhatsApp</Bottone>
+    <Bottone href={wa('')} esterno forte>Apri WhatsApp</Bottone>
   </PaginaTesta>
+  <section class="wrap due" aria-labelledby="t-temi">
+    <h2 id="t-temi" class="rivela">Di cosa parliamo?</h2>
+    <ul class="temi">{temi.map((t) => <li class="rivela"><a href={wa(t.messaggio)} target="_blank" rel="noopener"><b>{t.testo}</b><i aria-hidden="true">→</i></a></li>)}</ul>
+  </section>
   <section class="wrap vie" aria-label="Contatti">
     <ul>
       {vie.map((v) => <li class="rivela"><a href={v.href} rel="noopener"><b>{v.nome}</b><span>{v.testo}</span><i aria-hidden="true">→</i></a></li>)}
-      <li class="rivela"><div><b>Dove</b><span>Lyra Benessere &amp; Saune, Alba (CN)</span></div></li>
+      <li class="rivela"><a href={mappa} target="_blank" rel="noopener"><b>Dove</b><span>Lyra Benessere &amp; Saune, Alba (CN)</span><i aria-hidden="true">→</i></a></li>
     </ul>
     <DaCliente cosa="email, indirizzo completo" />
   </section>
@@ -28,12 +41,13 @@ const vie = [
   .lei { position: absolute; left: 50%; bottom: -3rem; height: 90%; translate: -50% 0; }
   .lei :global(.rit), .lei :global(img) { height: 100%; width: auto; max-width: none; }
   @media (min-width: 60rem) { .lei { height: 98%; bottom: -5rem; } }
-  .vie { padding-top: clamp(3.5rem, 8vw, 6.5rem); }
+  .vie { padding-top: clamp(3rem, 7vw, 5.5rem); }
+  .temi b { font-size: clamp(1.35rem, 1.2rem + .7vw, 1.8rem); letter-spacing: -.03em; line-height: 1.15; padding-right: 2.5rem; }
   ul { display: grid; gap: .5rem; }
   li > * { position: relative; display: grid; gap: .3rem; padding: 1.35rem 1.5rem; border-radius: 1.5rem; background: #fff; text-decoration: none; }
   b { font-weight: 620; font-size: clamp(1.8rem, 1.4rem + 1.8vw, 3rem); letter-spacing: -.045em; line-height: 1; }
   span { color: var(--grigio); font-size: 1.1rem; }
   i { position: absolute; right: 1.5rem; top: 50%; translate: 0 -50%; font-style: normal; font-size: 1.4rem; transition: transform .5s var(--ease); }
   @media (hover: hover) { a:hover i { transform: translateX(.35rem); } }
-  @media (min-width: 60rem) { li > * { grid-template-columns: 1fr 1fr 2rem; align-items: center; padding: 1.75rem 2rem; } i { right: 2rem; } }
+  @media (min-width: 60rem) { .vie li > * { grid-template-columns: 1fr 1fr 2rem; align-items: center; padding: 1.75rem 2rem; } i { right: 2rem; } }
 </style>

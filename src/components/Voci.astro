@@ -1,0 +1,25 @@
+---
+// Le parole di chi pratica con Chiara. Solo frasi vere, con il permesso di chi le ha scritte: "voci" in dati-cliente/sito.json. Senza frasi la sezione non esiste.
+import { cliente } from '../config/cliente';
+import { campione, usaCampione } from '../config/campione';
+import DaCliente from './DaCliente.astro';
+type V = { testo: string; nome: string; contesto?: string };
+const voci = ((usaCampione ? campione.voci : cliente.voci) ?? []).filter((v) => v.testo) as V[];
+---
+{voci.length > 0 ? (
+  <section class="voci" aria-labelledby="t-voci">
+    <div class="wrap"><h2 id="t-voci" class="rivela">Chi pratica con me.</h2></div>
+    <ul tabindex="0" aria-label="Le loro parole">{voci.map((v) => <li><figure class="rivela"><blockquote>{v.testo}</blockquote><figcaption><b>{v.nome}</b>{v.contesto}</figcaption></figure></li>)}</ul>
+  </section>
+) : <div class="wrap"><DaCliente cosa="tre frasi vere di chi pratica con Chiara, con il nome" /></div>}
+<style>
+  .voci { padding-top: clamp(4.5rem, 10vw, 8rem); }
+  h2 { font-size: var(--t-1); letter-spacing: -.05em; margin-bottom: clamp(1.75rem, 4vw, 3rem); }
+  ul { display: flex; gap: .75rem; overflow-x: auto; padding-inline: max(.75rem, (100% - 83rem) / 2); scroll-snap-type: x mandatory; scroll-padding-inline: .75rem; scrollbar-width: none; overscroll-behavior-x: contain; }
+  ul::-webkit-scrollbar { display: none; }
+  li { flex: 1 0 min(84vw, 25rem); scroll-snap-align: start; display: grid; }
+  figure { display: grid; grid-template-rows: 1fr auto; gap: 2rem; margin: 0; padding: 1.6rem 1.5rem 1.5rem; border-radius: var(--giro); background: #fff; }
+  blockquote { margin: 0; font-size: clamp(1.3rem, 1.15rem + .7vw, 1.75rem); line-height: 1.25; font-weight: 520; letter-spacing: -.025em; text-wrap: pretty; }
+  figcaption { color: var(--grigio); } figcaption b { display: block; color: var(--ink); font-weight: 620; }
+  @media (min-width: 60rem) { figure { padding: 2.25rem; } }
+</style>

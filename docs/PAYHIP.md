@@ -1,20 +1,39 @@
-# Configurare Payhip per Ribellula
+# Payhip e il sito
 
-Il sito usa solo **link** a Payhip (nessun embed): niente script di terzi, niente modifiche alla CSP.
+Il sito porta a Payhip con dei semplici **link**: niente script di terzi, niente cookie, niente modifiche alla sicurezza.
+Tutto si compila in un file solo, `dati-cliente/sito.json`, che **resta fuori da git** perché il repository è pubblico. Si parte copiando `dati-cliente.esempio.json`. Pulsanti, prezzi, giorni di prova, testi e domande frequenti si aggiornano da soli.
 
-## Da fare nell'account Payhip (Chiara)
-1. Creare il negozio e scegliere il nome pubblico (l'URL sarà `payhip.com/Nome`).
-2. **Pacchetto**: prodotto digitale a pagamento unico con le registrazioni delle lezioni su Zoom.
-3. **Abbonamento mensile**: prodotto in abbonamento (membership) con tutta la videoteca; caricare le lezioni e impostare il prezzo mensile.
-4. Verificare impostazioni di pagamento (metodi, valuta EUR), dati venditore e IVA/fatturazione con il commercialista. Il sito non promette la fattura automatica.
-5. Fare un acquisto di prova (coupon 100% o modalità test) e controllare email di conferma, accesso ai video e disdetta.
-6. Copiare i tre link (negozio, abbonamento, pacchetto) e scrivere il testo "Come accedo e come disdico?".
+## Come impostare i prodotti
+| Nel sito | Su Payhip | Perché |
+|---|---|---|
+| Abbonamento mensile | **Membership**, piano ricorrente mensile | ogni lezione è un "post" e chi è abbonata riceve una email quando ne esce una nuova |
+| Pacchetto lezioni | **Course**, prezzo unico | le registrazioni restano in ordine e una può essere segnata come anteprima gratuita |
+| Lezione gratis | anteprima gratuita del corso (*free preview lesson*) | chi la guarda crea un account: resta il contatto |
 
-## Da fare nel sito (5 minuti)
-Aprire `src/config/payhip.ts` e compilare `payhip` (3 link), `prezzi` (2 testi) e `faqAccesso`. Poi `npm run build`.
+- I pagamenti ricorrenti e i giorni di prova funzionano **solo con Stripe**.
+- Lingua del negozio: *Account > Settings > Your Store*. Valuta: *Payment Details*. Il pannello resta in inglese.
+- Prezzo tutto compreso: *Settings > Taxes*, includere le tasse nel prezzo. Così la cifra del sito è quella che si paga.
+- Chi disdice perde subito l'accesso: è scritto nelle domande frequenti.
+- Con i prodotti *Membership* e *Course* il link giusto è quello del piano: *Pricing > Copy URL* (porta diretto al pagamento).
 
-## Controlli prima della pubblicazione
-- I tre bottoni "Entra nella videoteca / Scegli l'abbonamento / Scegli il pacchetto" aprono la pagina giusta (home e Videoteca).
-- Finché i link mancano, i pulsanti aprono WhatsApp con il messaggio pronto: dopo averli compilati verificare che nessuno porti più lì.
-- `PUBLIC_BOZZA=1 npm run build` mostra in giallo tutto quello che manca ancora.
-- Termini, privacy e cookie citano Payhip come fornitore del pagamento e dell'area video.
+Fonte: help.payhip.com, letto a dicembre 2026.
+
+## Cosa compilare in `dati-cliente/sito.json`
+- `payhip`: `negozio`, `abbonamento`, `pacchetto`, facoltativi `annuale` e `lezioneGratis`; `prezzi` nella forma `"€ 19"`; `giorniGratis`; `nuove`; `pagamenti`
+- `voci`: frasi vere di chi pratica con Chiara
+- `videoteca`: elenco delle lezioni registrate
+- `pratico`: prezzi delle lezioni ad Alba, cosa portare, risposta a chi non ha mai fatto yoga
+- `legale`: dati per la privacy (senza, il sito definitivo non si pubblica); `email`: quella da mostrare nei contatti
+
+Un link sbagliato o un prezzo scritto male fermano il build con un messaggio che dice cosa correggere.
+Le settimane senza lezioni stanno invece in `src/data/pause.json`, così il sito non propone una data sbagliata.
+
+## Vederlo prima
+- `PUBLIC_CAMPIONE=1 npx astro build --outDir /tmp/campione` costruisce il sito già configurato, con valori finti
+- `PUBLIC_BOZZA=1 npm run build` mostra in giallo quello che manca
+
+## Dopo aver messo i link
+1. Coupon del 100% su Payhip e acquisto di prova da una finestra anonima, con un'altra email
+2. Dal telefono: home, Videoteca, "Aiutami a scegliere", barra in basso: ogni pulsante deve aprire il pagamento giusto
+3. Prezzo identico tra sito e Payhip
+4. Email ricevuta, accesso alle lezioni, disdetta

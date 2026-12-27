@@ -1,13 +1,13 @@
 ---
 // Testata delle pagine interne: stessa scena della scheda da cui si arriva (parola bianca, figura, nebbia), il testo sta sul pavimento bianco.
 import Nebbia from './Nebbia.astro';
-interface Props { titolo: string; parola?: string; intro?: string; tinta?: 'nebbia' | 'salvia' | 'sabbia' | 'argilla'; scena?: string; calda?: boolean; alto?: boolean; su?: string }
-const { titolo, parola, intro, tinta = 'nebbia', scena, calda = false, alto = false, su } = Astro.props; // alto: pavimento più spesso, per le figure tagliate in basso. su: da dove parte la parola sul telefono
+interface Props { titolo: string; parola?: string; intro?: string; tinta?: 'nebbia' | 'salvia' | 'sabbia' | 'argilla'; scena?: string; calda?: boolean; alto?: boolean; pari?: boolean; su?: string; altezza?: string }
+const { titolo, parola, intro, tinta = 'nebbia', scena, calda = false, alto = false, pari = false, su, altezza } = Astro.props; // alto: pavimento più spesso, per le figure tagliate in basso. pari: due colonne uguali allineate in alto, per chi ha più righe a destra. su: da dove parte la parola sul telefono. altezza: della scena sul telefono, se non va bene quella normale
 // larghezza di ogni parola in em (Mona Sans 700, spaziatura -.055em): serve a farla stare sempre giusta nello schermo
 const em: Record<string, number> = { Alba: 2.17, Casa: 2.45, Insieme: 3.56, Chiara: 3.1, Ciao: 2.15, Appunti: 3.66, 'Oplà': 2.22 };
 const largo = parola ? em[parola] ?? parola.length * .56 : 1;
 ---
-<section class:list={['testa', { calda, alto, nuda: !parola }]} style={`--c:var(--${tinta})${su ? `;--su:${su}` : ''}`}>
+<section class:list={['testa', { calda, alto, pari, nuda: !parola }]} style={`--c:var(--${tinta})${su ? `;--su:${su}` : ''}${altezza ? `;--alta:${altezza}` : ''}`}>
   {parola && (
     <div class:list={['cielo', { sola: !scena }]} style={scena ? `view-transition-name:scena-${scena}` : undefined}>
       <div class="t-parola scorre esce"><p class="parolona" aria-hidden="true" style={`--em:${largo}`}><span>{parola}</span></p></div>
@@ -21,8 +21,9 @@ const largo = parola ? em[parola] ?? parola.length * .56 : 1;
   </div>
 </section>
 <style>
-  .testa { position: relative; }
-  .cielo { position: relative; isolation: isolate; height: clamp(27rem, 68svh, 40rem); overflow: clip; background: linear-gradient(color-mix(in oklab, var(--c) 78%, #7f8678), var(--c) 46%, var(--luce) 94%); }
+  /* --hc è l'altezza della scena. Sul telefono lascia sempre 15rem sotto: titolo, testo e pulsante stanno nella prima schermata anche con le barre di Safari */
+  .testa { --hc: var(--alta, clamp(18.5rem, min(68svh, 100svh - 15rem), 40rem)); position: relative; }
+  .cielo { position: relative; isolation: isolate; height: var(--hc); overflow: clip; background: linear-gradient(color-mix(in oklab, var(--c) 78%, #7f8678), var(--c) 46%, var(--luce) 94%); }
   .calda .cielo { background: radial-gradient(75% 45% at 100% 38%, rgb(244 222 202 / .95), rgb(244 222 202 / 0) 72%), linear-gradient(#bfc5bb, #d0d4cb 42%, var(--luce) 94%); }
   .t-parola { position: absolute; left: 0; right: 0; top: var(--su, clamp(6rem, 13svh, 8rem)); --da: 0rem; --a: 7rem; }
   /* il corpo si regola sulla larghezza vera della parola */
@@ -37,12 +38,25 @@ const largo = parola ? em[parola] ?? parola.length * .56 : 1;
   .t-lato p { margin: 0; max-width: 27em; font-size: clamp(1.15rem, 1.05rem + .5vw, 1.4rem); line-height: 1.4; }
   .t-lato :global(.btn) { margin-top: 1.5rem; }
   @media (min-width: 60rem) {
-    .cielo { height: clamp(32rem, 80svh, 52rem); }
+    .testa { --hc: clamp(32rem, 80svh, 52rem); }
     .parolona { font-size: min(calc(84vw / var(--em)), 46svh, 27vw); }
     .t-parola { top: clamp(6rem, 12svh, 8rem); }
     .pavimento { --hf: 13rem; --pav: 3.25rem; }
     .alto .pavimento { --pav: 6rem; }
     .t-testo { grid-template-columns: 1.35fr 1fr; align-items: end; gap: 3rem; margin-top: -4.5rem; }
+    .pari .t-testo { grid-template-columns: 1fr 1fr; align-items: start; gap: 2.5rem; }
+  }
+  /* telefono in orizzontale: scena bassa, titolo e pulsante affiancati */
+  @media (max-height: 30rem) and (min-aspect-ratio: 1) and (max-width: 59.99rem) {
+    .testa { --hc: calc(100svh - 7.75rem); --sopra: 4rem; }
+    .t-parola { top: 2.25rem; }
+    .parolona { font-size: min(calc(84vw / var(--em)), 42svh); }
+    .t-figura { scale: .85; transform-origin: 50% 88%; }
+    .pavimento { --hf: 6.5rem; }
+    .t-testo { grid-template-columns: 1fr 1fr; align-items: start; gap: 2rem; }
+    h1 { font-size: 2.9rem; }
+    .t-lato p { font-size: 1.05rem; line-height: 1.35; }
+    .t-lato :global(.btn) { margin-top: 1rem; }
   }
   /* entrata: la parola sale da dietro la figura */
   @media (prefers-reduced-motion: no-preference) {

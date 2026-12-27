@@ -1,0 +1,183 @@
+---
+// "Aiutami a scegliere": due o tre domande, un consiglio e il messaggio già scritto per Chiara (o il pulsante per abbonarsi).
+// Si apre da qualsiasi link con data-guida; data-guida="alba" o "casa" parte già da lì. Senza JavaScript quei link portano ai contatti.
+import { conPayhip, formule, payhip } from '../config/payhip';
+import { lezioni } from '../config/lezioni';
+import Ritaglio from './Ritaglio.astro';
+import Telefono from './Telefono.astro';
+const pose: Record<string, 'corvo' | 'laterale' | 'verticale'> = { 'Ashtanga': 'corvo', 'Yoga 360': 'laterale', 'Aerial yoga': 'verticale' };
+const alte: Record<string, number> = { corvo: .66, laterale: .92, verticale: 1 };
+const voglia: Record<string, string> = { 'Ashtanga': 'Forza, ritmo e concentrazione', 'Yoga 360': 'Una pratica completa, con il respiro', 'Aerial yoga': 'Alleggerire la schiena e stare sottosopra' };
+const giorni = lezioni.map((l) => l.giorno.toLowerCase()), elenco = `${giorni.slice(0, -1).join(', ')} e ${giorni.at(-1)}`;
+const A = formule.abbonamento, B = formule.pacchetto, prova = payhip.giorniGratis;
+const casa = [
+  { id: 'abbonamento', parola: 'Casa', titolo: 'Per te, l\'abbonamento.', testo: `Tutta la videoteca, con le lezioni nuove man mano che escono.${A.prezzo ? ` ${A.prezzo} al mese.` : ''}`, href: A.href, invito: A.etichetta, nota: A.nota },
+  { id: 'pacchetto', parola: 'Casa', titolo: 'Per te, il pacchetto.', testo: `Le lezioni registrate su Zoom. Paghi una volta e le rivedi quando vuoi.${B.prezzo ? ` ${B.prezzo}.` : ''}`, href: B.href, invito: B.etichetta, nota: '' },
+  payhip.lezioneGratis
+    ? { id: 'provare', parola: 'Casa', titolo: 'Guarda una lezione gratis.', testo: 'Così capisci se il mio modo di guidare fa per te.', href: payhip.lezioneGratis, invito: 'Guarda la lezione', nota: '' }
+    : conPayhip && prova
+      ? { id: 'provare', parola: 'Casa', titolo: `Provala ${prova} giorni.`, testo: 'Vedi tutta la videoteca, poi decidi.', href: A.href, invito: A.etichetta, nota: A.nota }
+      : { id: 'provare', parola: 'Casa', titolo: 'Chiedimi com\'è una lezione.', testo: 'Dimmi cosa cerchi: ti racconto cosa c\'è nella videoteca e da dove partire.', href: '', messaggio: 'Vorrei capire com\'è una lezione della videoteca prima di iscrivermi.', invito: 'Scrivi a Chiara', nota: '' },
+];
+---
+<dialog class="guida" data-finestra aria-label="Aiutami a scegliere">
+  <div class="g-alto">
+    <button type="button" data-indietro aria-label="Torna alla domanda di prima"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H5M9.5 5.5 5 10l4.5 4.5" /></svg></button>
+    <div class="g-corsa" aria-hidden="true"><i></i></div>
+    <button type="button" data-chiudi aria-label="Chiudi"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" /></svg></button>
+  </div>
+
+  <section class="g-domanda" data-passo="dove" hidden>
+    <h2 tabindex="-1">Dove vuoi praticare?</h2>
+    <ul>
+      <li><button type="button" data-va="casa"><span><b>A casa, quando voglio</b>Con le lezioni registrate</span><i aria-hidden="true">→</i></button></li>
+      <li><button type="button" data-va="alba"><span><b>Ad Alba, dal vivo</b>{elenco.replace(/^./, (c) => c.toUpperCase())}</span><i aria-hidden="true">→</i></button></li>
+    </ul>
+  </section>
+  <section class="g-domanda" data-passo="alba" hidden>
+    <h2 tabindex="-1">Di cosa hai voglia?</h2>
+    <ul>
+      {lezioni.map((l) => <li><button type="button" data-va="pratica" data-scelta={l.nome}><span><b>{voglia[l.nome] ?? l.nome}</b></span><i aria-hidden="true">→</i></button></li>)}
+      <li><button type="button" data-va="pratica" data-scelta="non-so"><span><b>Non lo so ancora</b></span><i aria-hidden="true">→</i></button></li>
+    </ul>
+  </section>
+  <section class="g-domanda" data-passo="pratica" hidden>
+    <h2 tabindex="-1">Hai già fatto yoga?</h2>
+    <ul>
+      <li><button type="button" data-va="esito" data-esperienza="Per me è la prima volta."><span><b>Mai, è la prima volta</b></span><i aria-hidden="true">→</i></button></li>
+      <li><button type="button" data-va="esito" data-esperienza="Ho fatto yoga qualche volta."><span><b>Qualche volta</b></span><i aria-hidden="true">→</i></button></li>
+      <li><button type="button" data-va="esito" data-esperienza="Pratico yoga da tempo."><span><b>Sì, da tempo</b></span><i aria-hidden="true">→</i></button></li>
+    </ul>
+  </section>
+  <section class="g-domanda" data-passo="casa" hidden>
+    <h2 tabindex="-1">Come ti piacerebbe?</h2>
+    <ul>
+      <li><button type="button" data-va="esito" data-scelta="abbonamento"><span><b>Con costanza, un po' ogni settimana</b></span><i aria-hidden="true">→</i></button></li>
+      <li><button type="button" data-va="esito" data-scelta="pacchetto"><span><b>Poche lezioni, da rivedere</b></span><i aria-hidden="true">→</i></button></li>
+      <li><button type="button" data-va="esito" data-scelta="provare"><span><b>Prima vorrei vedere com'è</b></span><i aria-hidden="true">→</i></button></li>
+    </ul>
+  </section>
+
+  {lezioni.map((l) => { const n = pose[l.nome] ?? 'laterale'; return (
+    <section class="g-esito" data-esito={l.nome} hidden>
+      <div class="g-scena" aria-hidden="true"><p class="parolona"><span>{l.giorno.slice(0, 3)}</span></p><div class="g-fig" style={`--h:${alte[n]}`}><i></i><Ritaglio nome={n} sizes="(min-width: 60rem) 22rem, 60vw" /></div></div>
+      <div class="g-testo">
+        <h2 tabindex="-1">Per te, {l.nome}.</h2>
+        <p>{l.descrizione} {l.giorno}{l.orario && `, ${l.orario}`}, da Lyra.</p>
+        <p class="g-prima" hidden>È la prima volta? È già scritto nel messaggio: Chiara ti dice da dove partire.</p>
+        <a class="btn-g" href="/contatti" target="_blank" rel="noopener" data-messaggio={`Vorrei provare ${l.nome} (${l.giorno.toLowerCase()}${l.orario && `, ${l.orario}`}). {e} ${l.orario ? 'C\'è posto?' : 'A che ora è?'}`}>Scrivi a Chiara</a>
+      </div>
+    </section>
+  ); })}
+  <section class="g-esito" data-esito="non-so" hidden>
+    <div class="g-scena" aria-hidden="true"><p class="parolona"><span>Ciao</span></p><div class="g-fig g-lei"><Ritaglio nome="ciao" sizes="(min-width: 60rem) 22rem, 60vw" /></div></div>
+    <div class="g-testo">
+      <h2 tabindex="-1">Ti aiuto io.</h2>
+      <p>Dimmi due cose di te: ti rispondo io e ti consiglio da quale lezione partire.</p>
+      <a class="btn-g" href="/contatti" target="_blank" rel="noopener" data-messaggio="Vorrei venire a lezione ad Alba ma non so da quale iniziare. {e} Cosa mi consigli?">Scrivi a Chiara</a>
+    </div>
+  </section>
+  {casa.map((c) => (
+    <section class="g-esito" data-esito={c.id} hidden>
+      <div class="g-scena" aria-hidden="true"><p class="parolona"><span>{c.parola}</span></p><Telefono /></div>
+      <div class="g-testo">
+        <h2 tabindex="-1">{c.titolo}</h2>
+        <p>{c.testo}</p>
+        <a class="btn-g" href={c.href || '/contatti'} target="_blank" rel="noopener" data-messaggio={'messaggio' in c ? c.messaggio : undefined}>{c.invito}</a>
+        {c.nota && <p class="g-nota">{c.nota}</p>}
+        <a class="vai" href="/videoteca#formule">Confronta le due formule <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  ))}
+</dialog>
+<style>
+  .guida { --gp: clamp(1.25rem, 4vw, 2.25rem); position: fixed; inset: auto 0 0; width: 100%; max-width: none; height: min(100dvh - 3rem, 43rem); max-height: none; margin: 0 auto; padding: 0; border: 0; border-radius: var(--giro) var(--giro) 0 0; background: linear-gradient(#c3c9bf, #d6dad1 34%, var(--luce) 74%); color: var(--ink); overflow: clip; overscroll-behavior: contain; translate: 0 100%; transition: translate .65s var(--ease), overlay .65s allow-discrete, display .65s allow-discrete; }
+  .guida[open] { translate: 0 0; }
+  @starting-style { .guida[open] { translate: 0 100%; } }
+  .guida::backdrop { background: rgb(27 32 22 / 0); transition: background .5s var(--ease), overlay .5s allow-discrete, display .5s allow-discrete; }
+  .guida[open]::backdrop { background: rgb(27 32 22 / .5); }
+  @starting-style { .guida[open]::backdrop { background: rgb(27 32 22 / 0); } }
+  :global(html:has(dialog[open])) { overflow: hidden; }
+
+  .g-alto { position: absolute; z-index: 3; inset: 0 0 auto; display: flex; align-items: center; gap: .9rem; padding: .75rem; }
+  .g-alto button { flex: none; display: grid; place-items: center; width: 2.9rem; height: 2.9rem; border: 0; border-radius: 50%; background: rgb(255 255 255 / .75); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .g-alto [data-indietro].via { visibility: hidden; }
+  .g-alto svg { width: 1.2rem; height: 1.2rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .g-corsa { flex: 1; height: 3px; border-radius: 3px; background: rgb(255 255 255 / .55); overflow: clip; }
+  .g-corsa i { display: block; height: 100%; border-radius: inherit; background: var(--ink); transform: scaleX(var(--q, .2)); transform-origin: 0 50%; transition: transform .7s var(--ease); }
+
+  section { position: absolute; inset: 0; }
+  section[hidden] { display: none; }
+  h2 { outline: none; }
+  .g-domanda { display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem; padding: 5.25rem .75rem .75rem; overflow-y: auto; }
+  .g-domanda h2 { padding-inline: .6rem; font-size: clamp(2.7rem, 12vw, 4.4rem); line-height: .95; letter-spacing: -.055em; max-width: 7em; }
+  .g-domanda ul { display: grid; gap: .5rem; }
+  .g-domanda li button { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; min-height: 4.4rem; padding: .9rem 1.25rem; border: 0; border-radius: 1.5rem; background: #fff; color: var(--grigio); text-align: left; line-height: 1.3; cursor: pointer; transition: background .35s var(--ease), color .35s var(--ease), transform .4s var(--ease); -webkit-tap-highlight-color: transparent; }
+  .g-domanda li button:active { transform: scale(.985); background: var(--ink); color: rgb(255 255 255 / .75); } .g-domanda li button:active b { color: #fff; }
+  .g-domanda b { display: block; color: var(--ink); font-weight: 620; font-size: 1.2rem; letter-spacing: -.025em; line-height: 1.2; }
+  .g-domanda i { font-style: normal; font-size: 1.25rem; color: var(--ink); transition: transform .5s var(--ease); }
+  @media (hover: hover) { .g-domanda li button:hover i { transform: translateX(.3rem); } }
+
+  .g-esito { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+  .g-esito[hidden] { display: none; }
+  .g-scena { position: relative; display: grid; justify-items: center; align-items: end; min-height: 0; padding-top: 4rem; overflow: clip; }
+  .g-scena > :global(*) { grid-area: 1 / 1; }
+  .g-scena .parolona { align-self: start; font-size: min(36vw, 24dvh, 15rem); margin-top: .12em; }
+  .g-scena { --tel: min(38dvh, 18rem); }
+  .g-fig { position: relative; height: calc(min(40dvh, 19rem) * var(--h, 1)); margin-bottom: .5rem; }
+  .g-fig :global(.rit), .g-fig :global(img) { height: 100%; width: auto; max-width: none; }
+  .g-fig i { position: absolute; left: 0; width: 80%; bottom: -1.5%; height: 6%; border-radius: 50%; background: radial-gradient(closest-side, rgb(27 32 22 / .45), rgb(27 32 22 / .14) 60%, transparent); }
+  .g-lei { height: min(62dvh, 31rem); margin-bottom: -13rem; -webkit-mask-image: linear-gradient(#000 45%, transparent 60%); mask-image: linear-gradient(#000 45%, transparent 60%); }
+  .g-testo { position: relative; z-index: 2; display: grid; justify-items: start; gap: .7rem; padding: .75rem var(--gp) max(var(--gp), env(safe-area-inset-bottom)); }
+  .g-testo h2 { font-size: clamp(2.1rem, 9vw, 3.2rem); letter-spacing: -.05em; }
+  .g-testo p { margin: 0; line-height: 1.42; font-size: 1.1rem; } .g-testo .g-prima, .g-testo .g-nota { font-size: 1rem; color: var(--grigio); }
+  .btn-g { display: grid; place-items: center; width: 100%; min-height: 3.5rem; margin-top: .35rem; padding-inline: 1.5rem; border-radius: 99px; background: var(--ink); color: #fff; font-weight: 600; font-size: 1.0625rem; text-decoration: none; transition: background .4s var(--ease), transform .5s var(--ease); }
+  .btn-g:active { transform: scale(.98); }
+  @media (hover: hover) { .btn-g:hover { background: #2b3322; } }
+
+  @media (min-width: 60rem) {
+    .guida { inset: 0; width: min(100% - 4rem, 60rem); height: min(100dvh - 5rem, 38rem); margin: auto; border-radius: var(--giro); }
+    .g-domanda { flex-direction: row; align-items: end; padding: 5rem 1.5rem 1.5rem 2rem; } .g-domanda h2 { align-self: start; flex: 1; font-size: 4.4rem; } .g-domanda ul { flex: 1; }
+    .g-esito { grid-template: "t s" 1fr / 1fr 1.05fr; } .g-scena { grid-area: s; padding-bottom: 2rem; --tel: 24rem; } .g-scena .parolona { font-size: 12rem; } .g-fig { height: calc(25rem * var(--h, 1)); } .g-lei { height: 40rem; margin-bottom: -15rem; }
+    .g-testo { grid-area: t; align-content: end; padding: 2rem 1rem 2rem 2.25rem; } .g-testo h2 { font-size: 3.4rem; } .btn-g { width: auto; min-width: 15rem; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .g-domanda h2, .g-domanda li, .g-esito .parolona, .g-esito .g-fig, .g-esito .g-testo > :global(*), .g-esito :global(.telefono) { animation: g-entra .6s var(--ease) backwards; }
+    .g-domanda li:nth-child(1) { animation-delay: .05s; } .g-domanda li:nth-child(2) { animation-delay: .1s; } .g-domanda li:nth-child(3) { animation-delay: .15s; } .g-domanda li:nth-child(4) { animation-delay: .2s; }
+    .g-esito .g-fig, .g-esito :global(.telefono) { animation-delay: .08s; } .g-esito .g-testo > :global(*) { animation-delay: .16s; }
+    @keyframes g-entra { from { opacity: 0; transform: translate3d(calc(var(--verso, 1) * 1.75rem), 0, 0); } }
+  }
+  @media (prefers-reduced-motion: reduce) { .guida, .guida::backdrop, .g-corsa i { transition: none; } }
+</style>
+<script>
+  import { wa } from '../config/contatti';
+  const d = document.querySelector<HTMLDialogElement>('[data-finestra]');
+  if (d && typeof d.showModal === 'function') {
+    const tutti = [...d.querySelectorAll<HTMLElement>('[data-passo], [data-esito]')], indietro = d.querySelector<HTMLElement>('[data-indietro]')!, corsa = d.querySelector<HTMLElement>('.g-corsa')!;
+    let storia: string[] = [], qui = '', scelta = '', esperienza = '';
+    const strada: Record<string, number> = { dove: .12, alba: .4, casa: .5, pratica: .72, esito: 1 };
+    const mostra = (id: string, torna = false) => {
+      qui = id; d.style.setProperty('--verso', torna ? '-1' : '1');
+      const e = tutti.find((x) => (id === 'esito' ? x.dataset.esito === scelta : x.dataset.passo === id)); if (!e) return;
+      tutti.forEach((x) => { x.hidden = x !== e; });
+      if (id === 'esito') {
+        const a = e.querySelector<HTMLAnchorElement>('[data-messaggio]'), prima = e.querySelector<HTMLElement>('.g-prima');
+        if (a) a.href = wa(a.dataset.messaggio!.replace('{e} ', esperienza ? `${esperienza} ` : '')); if (prima) prima.hidden = !esperienza.includes('prima volta');
+      }
+      corsa.style.setProperty('--q', String(strada[id])); indietro.classList.toggle('via', !storia.length);
+      e.querySelector<HTMLElement>('h2')?.focus({ preventScroll: true });
+    };
+    document.addEventListener('click', (ev) => {
+      const t = (ev.target as Element).closest<HTMLElement>('[data-guida]'); if (!t || ev.metaKey || ev.ctrlKey) return;
+      ev.preventDefault(); const da = t.dataset.guida; storia = da ? ['dove'] : []; scelta = esperienza = ''; if (!d.open) d.showModal(); mostra(da || 'dove');
+    });
+    d.addEventListener('click', (ev) => {
+      const t = ev.target as Element;
+      if (t === d || t.closest('[data-chiudi]') || t.closest('a[href^="/"]:not([target])')) return d.close();
+      if (t.closest('[data-indietro]')) { const x = storia.pop(); if (x) mostra(x, true); return; }
+      const b = t.closest<HTMLElement>('[data-va]'); if (!b) return;
+      if (b.dataset.scelta) { scelta = b.dataset.scelta; esperienza = ''; } if (b.dataset.esperienza) esperienza = b.dataset.esperienza;
+      storia.push(qui); mostra(b.dataset.va!);
+    });
+  }
+</script>

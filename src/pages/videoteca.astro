@@ -1,57 +1,74 @@
 ---
 import Base from '../layouts/Base.astro';
+import Barra from '../components/Barra.astro';
 import Bottone from '../components/Bottone.astro';
+import Chi from '../components/Chi.astro';
 import DaCliente from '../components/DaCliente.astro';
+import Dentro from '../components/Dentro.astro';
 import Domande from '../components/Domande.astro';
 import PaginaTesta from '../components/PaginaTesta.astro';
+import Passi from '../components/Passi.astro';
+import Ritaglio from '../components/Ritaglio.astro';
 import Telefono from '../components/Telefono.astro';
-import { acquisto, conPayhip, faqAccesso, link, prezzo } from '../config/payhip';
-const pA = prezzo('abbonamento'), pP = prezzo('pacchetto');
+import Voci from '../components/Voci.astro';
+import { waDomanda } from '../config/contatti';
+import { conPayhip, domandeVideoteca, formule, payhip } from '../config/payhip';
+const { abbonamento: A, pacchetto: B } = formule, g = payhip.giorniGratis;
 const passi = conPayhip
-  ? [['Scegli', 'abbonamento o pacchetto.'], ['Paga su Payhip', 'si apre la pagina sicura di pagamento.'], ['Guarda subito', 'ricevi l\'accesso per email.']]
-  : [['Scegli', 'abbonamento o pacchetto.'], ['Scrivi a Chiara', 'il messaggio su WhatsApp è già pronto.'], ['Inizia a praticare', 'dal telefono, dal tablet o dal computer.']];
-const faq = [
-  { d: 'Abbonamento o pacchetto: che differenza c\'è?', r: 'Con l\'abbonamento mensile vedi tutta la videoteca, comprese le lezioni nuove. Il pacchetto raccoglie le registrazioni delle lezioni su Zoom e lo paghi una volta sola, senza rinnovi.' },
-  { d: 'Come mi iscrivo?', r: conPayhip ? 'Scegli la formula, paghi su Payhip e ricevi l\'accesso per email.' : 'Scegli la formula e scrivi a Chiara su WhatsApp: ti risponde lei con prezzo e accesso.' },
-  ...(faqAccesso ? [{ d: 'Come accedo e come disdico?', r: faqAccesso }] : []),
-];
+  ? [{ titolo: 'Scegli', testo: g ? `L'abbonamento, con ${g} giorni gratis, o il pacchetto.` : 'Abbonamento o pacchetto.' }, { titolo: 'Paga su Payhip', testo: `La pagina di pagamento è sicura${payhip.pagamenti ? `: ${payhip.pagamenti}` : ''}.` }, { titolo: 'Inizia subito', testo: 'Ricevi un\'email con il link per entrare. Da lì guardi le lezioni.' }]
+  : [{ titolo: 'Scegli', testo: 'Abbonamento o pacchetto.' }, { titolo: 'Scrivi a Chiara', testo: 'Il messaggio su WhatsApp è già pronto.' }, { titolo: 'Inizia a praticare', testo: 'Dal telefono, dal tablet o dal computer.' }];
+const cifra = (p: string) => p.replace(/[^\d,.]/g, '').replace(',', '.');
+const dati = { '@context': 'https://schema.org', '@graph': [
+  { '@type': 'FAQPage', mainEntity: domandeVideoteca.map((f) => ({ '@type': 'Question', name: f.d, acceptedAnswer: { '@type': 'Answer', text: f.r } })) },
+  ...[A, B].filter((f) => f.prezzo && conPayhip).map((f) => ({ '@type': 'Product', name: `${f.nome}, videoteca Ribellula`, description: f.punti.join('. ') + '.', brand: { '@type': 'Brand', name: 'Ribellula' }, offers: { '@type': 'Offer', price: cifra(f.prezzo), priceCurrency: 'EUR', url: f.href, availability: 'https://schema.org/InStock' } })),
+] };
 ---
-<Base titolo="Videoteca" descrizione="La videoteca online di Ribellula: lezioni registrate di yoga, movimento e somatica, sempre con te.">
-  <PaginaTesta parola="Casa" tinta="sabbia" scena="videoteca" titolo="La videoteca, a casa tua." intro="Le lezioni registrate di yoga e movimento, sempre con te. Anche dal telefono.">
+<Base titolo="Videoteca" descrizione="La videoteca online di Ribellula: lezioni registrate di yoga, movimento e somatica, sempre con te."
+  chiusura={{ titolo: 'Inizia da casa, quando vuoi.', primo: { testo: conPayhip ? A.etichetta : 'Scegli la formula', href: conPayhip ? A.href : '#formule', esterno: conPayhip }, secondo: { testo: 'Fai una domanda a Chiara', href: waDomanda, esterno: true } }}>
+  <Fragment slot="head"><script type="application/ld+json" set:html={JSON.stringify(dati)} /></Fragment>
+  <PaginaTesta parola="Casa" tinta="sabbia" scena="videoteca" pari={conPayhip} titolo="La videoteca, a casa tua." intro="Le lezioni registrate di yoga e movimento, sempre con te. Anche dal telefono.">
     <div slot="figura" class="tel"><Telefono /></div>
-    <Bottone href={link('negozio') || '#formule'} esterno={!!link('negozio')}>{link('negozio') ? 'Entra nella videoteca' : 'Guarda le due formule'}</Bottone>
+    <div class="inviti">
+      <Bottone href="#formule">{conPayhip && g ? A.etichetta : 'Scegli la formula'}</Bottone>
+      {payhip.lezioneGratis ? <a class="vai" href={payhip.lezioneGratis} target="_blank" rel="noopener">Guarda una lezione gratis <span aria-hidden="true">→</span></a> : <a class="vai" href="/contatti" data-guida="casa">Aiutami a scegliere <span aria-hidden="true">→</span></a>}
+    </div>
+    {payhip.negozio && <p class="gia">Hai già l'accesso? <a href={payhip.negozio} target="_blank" rel="noopener">Entra nelle lezioni</a></p>}
   </PaginaTesta>
 
   <section id="formule" class="formule" aria-label="Le due formule">
-    <article class="formula prima rivela">
-      <h2>Abbonamento mensile</h2>
-      <p>Tutta la videoteca, con le lezioni nuove man mano che escono.</p>
-      {pA && <p class="prezzo">{pA}<span> al mese</span></p>}
-      <ul><li>Tutte le lezioni registrate</li><li>Le lezioni nuove, appena escono</li><li>Su telefono, tablet o computer</li></ul>
-      <Bottone href={acquisto('abbonamento')} esterno forte tipo="chiaro">Scegli l'abbonamento</Bottone>
-    </article>
-    <article class="formula rivela">
-      <h2>Pacchetto lezioni</h2>
-      <p>Le lezioni registrate su Zoom, in un solo acquisto.</p>
-      {pP && <p class="prezzo">{pP}<span> una volta</span></p>}
-      <ul><li>Paghi una volta, senza rinnovo</li><li>Su telefono, tablet o computer</li></ul>
-      <Bottone href={acquisto('pacchetto')} esterno tipo="linea">Scegli il pacchetto</Bottone>
-    </article>
+    {[A, B].map((f, i) => (
+      <article class:list={['formula rivela', { prima: i === 0 }]}>
+        {i === 0 && <div class="lei" aria-hidden="true"><Ritaglio nome="mezzaluna" sizes="24rem" /></div>}
+        <h2>{f.nome}</h2>
+        <p>{f.per}</p>
+        {f.prezzo && <p class="prezzo">{f.prezzo} <span>{f.periodo}</span></p>}
+        <ul>{f.punti.map((x) => <li>{x}</li>)}</ul>
+        <Bottone href={f.href} esterno={f.esterno} forte={i === 0} tipo={i === 0 ? 'chiaro' : 'linea'}>{f.etichetta}</Bottone>
+        {f.nota && <p class="sotto">{f.nota}</p>}
+        {i === 0 && payhip.annuale && <p class="sotto"><a href={payhip.annuale} target="_blank" rel="noopener">Oppure tutto l'anno{payhip.prezzi.annuale && ` a ${payhip.prezzi.annuale}`}</a></p>}
+      </article>
+    ))}
   </section>
-  <div class="wrap"><p class="nota rivela">{conPayhip ? 'Pagamento sicuro su Payhip, accesso subito dopo.' : 'I pulsanti aprono WhatsApp: ti risponde Chiara, con prezzo e accesso.'} <DaCliente cosa="prezzi, link Payhip, accesso e disdetta" /></p></div>
+  <div class="wrap"><p class="nota rivela">{conPayhip ? `Paghi sulla pagina sicura di Payhip${payhip.pagamenti ? `, con ${payhip.pagamenti}` : ''}.` : 'I pulsanti aprono WhatsApp: ti risponde Chiara, con prezzo e accesso. Scrivere non ti impegna.'} <DaCliente cosa="prezzi, link Payhip, giorni di prova, metodi di pagamento" /></p></div>
 
-  <section class="wrap passi" aria-label="Come funziona">
-    <ol>{passi.map(([a, b]) => <li class="rivela"><h3>{a}</h3><p>{b}</p></li>)}</ol>
-  </section>
+  <Passi voci={passi} etichetta="Come funziona" />
+  <Dentro />
+  <Voci />
+  <Chi />
 
   <section class="wrap due" aria-labelledby="t-faq">
     <h2 id="t-faq" class="rivela">Prima di scegliere.</h2>
-    <Domande voci={faq} />
+    <Domande voci={domandeVideoteca} />
   </section>
+  <Barra titolo={A.prezzo && conPayhip ? `${A.prezzo} ${A.periodo}` : 'Videoteca online'} testo={conPayhip && g ? `${g} giorni gratis` : A.prezzo && conPayhip ? 'Disdici quando vuoi' : 'Due formule'} href="#formule" etichetta={conPayhip && g ? 'Provala' : 'Scegli'} />
 </Base>
 <style>
-  .tel { position: absolute; left: 50%; bottom: 2.75rem; translate: -52% 0; --tel: min(46svh, 25rem); }
+  .tel { position: absolute; left: 50%; bottom: 2.75rem; translate: -52% 0; --tel: min(46svh, 25rem, var(--hc) - var(--sopra, 6.5rem)); }
   @media (min-width: 60rem) { .tel { --tel: min(61svh, 38rem); bottom: 4.5rem; } }
+  .inviti { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.5rem; margin-top: 1.5rem; }
+  .inviti :global(.btn) { margin-top: 0; }
+  .gia { margin-top: 1.1rem !important; font-size: 1rem !important; color: var(--grigio); } .gia a { color: var(--ink); font-weight: 600; }
+  @media (min-width: 60rem) and (max-width: 77.99rem) { .inviti { row-gap: .2rem; margin-top: 1rem; } .gia { margin-top: .4rem !important; } }
   .formule { display: grid; gap: .75rem; width: min(100% - 1.5rem, 83rem); margin: clamp(3.5rem, 8vw, 6.5rem) auto 0; scroll-margin-top: 5.5rem; }
   .formula { display: flex; flex-direction: column; gap: 1rem; padding: 1.75rem 1.5rem 1.5rem; border-radius: var(--giro); background: #fff; }
   .formula h2 { font-size: clamp(2.2rem, 1.7rem + 2vw, 3.6rem); max-width: 7em; }
@@ -60,14 +77,19 @@ const faq = [
   .formula li { position: relative; padding-left: 1.75rem; }
   .formula li::before { content: ''; position: absolute; left: .1rem; top: .42em; width: .8rem; height: .42rem; border-left: 2px solid; border-bottom: 2px solid; transform: rotate(-45deg); opacity: .7; }
   .formula :global(.btn) { width: 100%; }
-  .prima { background: linear-gradient(160deg, #39452b, #232b1b 70%); color: #fff; }
-  .prezzo { font-size: 3rem !important; font-weight: 640; letter-spacing: -.05em; line-height: 1 !important; } .prezzo span { font-size: 1.1rem; font-weight: 500; letter-spacing: -.01em; }
-  @media (min-width: 60rem) { .formule { grid-template-columns: 1.45fr 1fr; } .formula { padding: 2.75rem 2.5rem 2.25rem; min-height: 30rem; } .formula :global(.btn) { width: auto; align-self: flex-start; min-width: 17rem; } }
+  .prima { position: relative; isolation: isolate; background: linear-gradient(160deg, #39452b, #232b1b 70%); color: #fff; }
+  .formula .prezzo { font-size: 3.4rem; font-weight: 640; letter-spacing: -.05em; line-height: 1; margin-top: .25rem; } .prezzo span { margin-left: .4rem; font-size: 1.15rem; font-weight: 500; letter-spacing: -.01em; }
+  .formula .sotto { font-size: 1rem; opacity: .85; }
+  .lei { display: none; }
+  /* da tablet in su la formula principale ha posto per Chiara. Sul telefono la scheda resta solo testo: il pulsante arriva prima */
+  @media (min-width: 44rem) {
+    .formula { padding: 2.75rem 2.5rem 2.25rem; }
+    .formula :global(.btn) { width: auto; align-self: flex-start; min-width: 17rem; }
+    .formula .sotto { max-width: 19rem; }
+    .lei { display: block; position: absolute; z-index: -1; inset: 2.25rem 1.75rem 1.75rem auto; width: min(47%, 23.5rem); }
+    .lei :global(.rit), .lei :global(img) { height: 100%; width: 100%; } .lei :global(img) { object-fit: contain; object-position: 100% 100%; }
+  }
+  @media (min-width: 60rem) { .formule { grid-template-columns: 1.45fr 1fr; } .formula { min-height: 32rem; } }
+  @media (min-width: 60rem) and (max-width: 77.99rem) { .lei { display: none; } } /* due colonne strette: la figura toccherebbe il testo */
   .nota { margin-top: 1.25rem; color: var(--grigio); }
-  .passi { margin-top: clamp(4rem, 9vw, 7rem); }
-  .passi ol { display: grid; gap: 0; }
-  .passi li { padding-block: 1.35rem; border-top: 1px solid rgb(27 32 22 / .16); }
-  .passi h3 { font-size: clamp(1.7rem, 1.4rem + 1.4vw, 2.6rem); margin-bottom: .4rem; }
-  .passi p { margin: 0; color: var(--grigio); }
-  @media (min-width: 48rem) { .passi ol { grid-template-columns: repeat(3, 1fr); gap: 2.5rem; } }
 </style>

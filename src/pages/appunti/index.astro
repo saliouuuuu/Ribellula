@@ -21,7 +21,7 @@ const fmt = (d: Date) => new Intl.DateTimeFormat('it-IT', { day: 'numeric', mont
   </section>
 </Base>
 <style>
-  .testa-in-giu { position: absolute; left: 50%; bottom: 3.2rem; height: min(72%, 27rem); translate: -50% 0; }
+  .testa-in-giu { position: absolute; left: 50%; bottom: 3.2rem; height: min(72%, 27rem, var(--hc) - var(--sopra, 7.5rem)); translate: -50% 0; }
   .testa-in-giu :global(.rit), .testa-in-giu :global(img) { height: 100%; width: auto; max-width: none; }
   .testa-in-giu i { position: absolute; left: 2%; bottom: -1.5%; width: 96%; height: 6%; border-radius: 50%; background: radial-gradient(closest-side, rgb(27 32 22 / .45), rgb(27 32 22 / .14) 60%, transparent); }
   @media (min-width: 60rem) { .testa-in-giu { height: 74%; bottom: 5.5rem; } }

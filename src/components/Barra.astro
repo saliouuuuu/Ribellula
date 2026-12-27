@@ -1,0 +1,29 @@
+---
+// Barra in basso, solo su telefono e solo dove si decide (lezioni, videoteca, workshop).
+// Compare quando nessun altro pulsante importante è a schermo e sparisce appena ce n'è uno: non copre mai una scelta.
+interface Props { titolo: string; testo?: string; href: string; etichetta: string; esterno?: boolean; lezione?: boolean }
+const { titolo, testo, href, etichetta, esterno = false, lezione = false } = Astro.props;
+---
+<div class="barra" data-barra inert>
+  <p><b data-prossima={lezione ? 'nome' : undefined}>{titolo}</b>{testo && <span data-prossima={lezione ? 'quando' : undefined}>{testo}</span>}</p>
+  <a href={href} data-prossima={lezione ? 'link' : undefined} {...(esterno ? { target: '_blank', rel: 'noopener' } : {})}>{etichetta}</a>
+</div>
+<style>
+  .barra { position: fixed; z-index: 50; left: .75rem; right: .75rem; bottom: max(.75rem, env(safe-area-inset-bottom)); display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .4rem .4rem .4rem 1.35rem; border-radius: 99px; background: rgb(252 252 250 / .96); box-shadow: 0 .8rem 2.2rem -1rem rgb(27 32 22 / .5), 0 0 0 1px rgb(27 32 22 / .05); translate: 0 170%; transition: translate .6s var(--ease); }
+  .barra.su { translate: 0 0; }
+  p { display: grid; gap: .1rem; margin: 0; min-width: 0; line-height: 1.2; }
+  b { font-weight: 640; letter-spacing: -.02em; } span { font-size: .95rem; color: var(--grigio); }
+  a { flex: none; display: grid; place-items: center; min-height: 2.9rem; padding-inline: 1.4rem; border-radius: 99px; background: var(--ink); color: #fff; font-weight: 600; text-decoration: none; }
+  a:active { transform: scale(.975); }
+  @media (min-width: 60rem) { .barra { display: none; } }
+</style>
+<script>
+  const b = document.querySelector<HTMLElement>('[data-barra]');
+  if (b && 'IntersectionObserver' in window) {
+    const visti = new Set<Element>(); let su = false;
+    const cambia = () => { const v = visti.size === 0 && scrollY > 200; if (v !== su) { su = v; b.classList.toggle('su', v); b.inert = !v; } };
+    const io = new IntersectionObserver((en) => { en.forEach((x) => (x.isIntersecting ? visti.add(x.target) : visti.delete(x.target))); cambia(); });
+    document.querySelectorAll('main .btn, [data-fine]').forEach((x) => io.observe(x));
+    addEventListener('scroll', cambia, { passive: true });
+  }
+</script>

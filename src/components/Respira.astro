@@ -1,5 +1,5 @@
 ---
-// La parola respira davvero: il carattere si allarga in 4 secondi e si stringe in 6. Toccando la campana suona (sintetizzata, nessun file audio).
+// La parola respira davvero: il carattere si allarga in 4 secondi e si stringe in 6. Toccando la campana suona.
 import Nebbia from './Nebbia.astro';
 import Ritaglio from './Ritaglio.astro';
 ---
@@ -43,19 +43,15 @@ import Ritaglio from './Ritaglio.astro';
   const sez = document.querySelector<HTMLElement>('[data-respira]');
   if (sez) {
     new IntersectionObserver(([e]) => sez.classList.toggle('a-schermo', e.isIntersecting), { rootMargin: '10% 0px' }).observe(sez);
-    let ctx: AudioContext | null = null, uscita: GainNode | null = null;
-    // campana tibetana: pochi armonici non interi, ognuno doppio e appena stonato perché batta, code lunghe
+    // La campana è un file audio vero (scripts/campana.py): con la levetta del silenzioso l'iPhone azzera i suoni generati dal browser, i file no.
+    // Si scarica quando la sezione si avvicina, così al tocco parte subito. Tre voci, perché i rintocchi si sovrappongano.
+    const FILE = '/suoni/campana.mp3', voci: HTMLAudioElement[] = []; let origine = FILE, chiesta = false, giro = 0;
+    const carica = () => { if (chiesta) return; chiesta = true; fetch(FILE).then((r) => (r.ok ? r.blob() : Promise.reject())).then((b) => { origine = URL.createObjectURL(b); }).catch(() => {}); };
+    new IntersectionObserver(([e], o) => { if (e.isIntersecting) { carica(); o.disconnect(); } }, { rootMargin: '900px 0px' }).observe(sez);
     const suona = () => {
-      const AC = window.AudioContext ?? (window as any).webkitAudioContext; if (!AC) return;
-      if (!ctx) { ctx = new AC(); uscita = ctx.createGain(); uscita.gain.value = .5; const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 4200; uscita.connect(f).connect(ctx.destination); }
-      ctx.resume(); const t = ctx.currentTime + .02, base = 176;
-      ([[1, .55, 13], [2.74, .34, 9], [5.18, .16, 6], [8.12, .07, 3.6], [11.5, .035, 2.2]] as const).forEach(([r, g, d], i) => {
-        for (const s of [-1, 1]) {
-          const o = ctx!.createOscillator(), a = ctx!.createGain(); o.frequency.value = base * r + s * (.35 + i * .22);
-          a.gain.setValueAtTime(0, t); a.gain.linearRampToValueAtTime(g / 2, t + .012 + i * .002); a.gain.exponentialRampToValueAtTime(.0001, t + d);
-          o.connect(a).connect(uscita!); o.start(t); o.stop(t + d + .1);
-        }
-      });
+      const i = giro++ % 3, v = (voci[i] ??= new Audio());
+      if (v.src !== origine) v.src = origine; else v.currentTime = 0;
+      v.play().catch(() => { if (origine !== FILE) { origine = FILE; v.src = FILE; v.play().catch(() => {}); } });
       sez.classList.remove('suona-ora'); void sez.offsetWidth; sez.classList.add('suona-ora');
     };
     sez.querySelectorAll('[data-suona]').forEach((b) => b.addEventListener('click', suona));

@@ -4,7 +4,7 @@ const on = process.env.PUBLIC_INDICIZZA === '1';
 // senza i dati legali veri il sito non si pubblica
 const incompleti = ['privacy', 'cookie'].filter((p) => readFileSync(`dist/${p}.html`, 'utf8').includes('DA CLIENTE'));
 if (on && incompleti.length) { console.error(`postbuild: mancano i dati legali in ${incompleti.join(', ')}. Build indicizzabile fermato.`); process.exit(1); }
-const csp = "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'";
+const csp = "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self'; media-src 'self' blob:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'";
 const righe = [
   '/*',
   ...(on ? [] : ['  X-Robots-Tag: noindex, nofollow']),

@@ -5,11 +5,12 @@ import '../styles/token.css';
 import '../styles/base.css';
 import mona from '@fontsource-variable/mona-sans/files/mona-sans-latin-wght-normal.woff2?url';
 import Header from '../components/Header.astro';
-import Chiusura from '../components/Chiusura.astro';
+import Chiusura, { type Finale } from '../components/Chiusura.astro';
+import Guida from '../components/Guida.astro';
 import { seo, luogo } from '../config/seo';
 import { contatti } from '../config/contatti';
 
-interface Props { titolo: string; descrizione: string }
+interface Props { titolo: string; descrizione: string; chiusura?: Finale }
 const props = Astro.props;
 const chiave = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '').replace(/\/$/, '') || '/';
 const voce = seo[chiave];
@@ -71,7 +72,8 @@ const dati = {
     <a class="salta" href="#contenuto">Vai al contenuto</a>
     <Header />
     <main id="contenuto"><slot /></main>
-    <Chiusura />
+    <Chiusura {...props.chiusura} />
+    <Guida />
     <script is:inline>
       (function () {
         var els = document.querySelectorAll('.rivela');

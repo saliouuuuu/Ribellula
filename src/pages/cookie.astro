@@ -1,12 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
 import PaginaTesta from '../components/PaginaTesta.astro';
+import { conPayhip } from '../config/payhip';
 ---
-<Base titolo="Cookie" descrizione="Cookie policy di Ribellula.">
-  <PaginaTesta titolo="Cookie" />
+<Base titolo="Cookie" descrizione="Questo sito non usa cookie.">
+  <PaginaTesta titolo="Questo sito non usa cookie." />
   <section class="wrap legale">
-    <p><span class="da-cliente">[DA CLIENTE: titolare del trattamento — nome, indirizzo, email privacy]</span></p>
-    <p>Testo dell'informativa da redigere con i dati reali del titolare.</p>
+    <p>Nessuno: né tecnici, né di statistica, né di profilazione. Per questo non vedi nessun banner da accettare.</p>
+    <p>Se da qui apri WhatsApp, Instagram, Google Maps{conPayhip && ' o Payhip'}, entri nei loro servizi, che usano i propri cookie secondo le loro regole.</p>
+    <p>Per sapere come tratto i tuoi dati quando mi scrivi leggi la <a href="/privacy">privacy</a>.</p>
   </section>
 </Base>
-<style>.legale { padding-top: 2.5rem; }</style>
+<style>.legale { padding-top: 2.5rem; max-width: 46rem; margin-inline: auto; } p { font-size: clamp(1.15rem, 1.05rem + .45vw, 1.4rem); line-height: 1.45; }</style>

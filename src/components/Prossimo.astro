@@ -1,17 +1,13 @@
 ---
-// Prossimo appuntamento: si compila da solo da src/data/esperienze.json (passato: false). Senza date invita a scrivere.
-import esperienze from '../data/esperienze.json';
+// Prossimo appuntamento: si compila da solo da src/data/esperienze.json. Senza date in calendario invita a scrivere.
 import Bottone from './Bottone.astro';
 import DaCliente from './DaCliente.astro';
-import { wa } from '../config/contatti';
-type E = { titolo: string; sottotitolo?: string; data: string; luogo: string; passato: boolean };
-const fmt = (d: string) => new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(d));
-const e = (esperienze as E[]).filter((x) => !x.passato).sort((a, b) => a.data.localeCompare(b.data))[0];
+import { dataLunga, invitoEvento, prossimo as e } from '../config/eventi';
 ---
 <article class="prossimo rivela">
   <h2>{e ? e.titolo : 'Vuoi sapere quando c\'è il prossimo?'}</h2>
-  <p>{e ? `${e.sottotitolo ? e.sottotitolo + '. ' : ''}${fmt(e.data)}, ${e.luogo}.` : 'Scrivimi su WhatsApp e ti avviso quando esce una data.'}</p>
-  <Bottone href={wa(e ? `Ciao Chiara, vorrei partecipare a ${e.titolo}.` : 'Ciao Chiara, mi avvisi quando c\'è il prossimo workshop?')} esterno forte>{e ? 'Prenota il posto' : 'Avvisami'}</Bottone>
+  <p>{e ? `${e.sottotitolo ? e.sottotitolo + '. ' : ''}${dataLunga(e.data)}${e.orari ? `, ${e.orari}` : ''}. ${e.luogo}.${e.quota ? ` Quota ${e.quota}.` : ''}` : 'Scrivimi su WhatsApp e ti avviso quando esce una data.'}</p>
+  <Bottone href={invitoEvento.href} esterno forte>{invitoEvento.testo}</Bottone>
   <DaCliente cosa="prossimo evento: titolo, data, orari, luogo, quota, foto" />
 </article>
 <style>
