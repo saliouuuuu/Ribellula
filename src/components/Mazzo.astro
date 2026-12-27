@@ -1,9 +1,9 @@
 ---
-// I tre modi per praticare, che sono anche le tre cose che si possono prenotare o comprare.
-// Un mazzo di schede: ognuna si ferma in alto e la successiva le sale sopra.
+// I tre modi per praticare. Un mazzo di schede: ognuna si ferma in alto e la successiva le sale sopra.
+// L'ordine segue la priorità di Chiara: prima la videoteca, poi le lezioni, poi i workshop.
 import esperienze from '../data/esperienze.json';
-import lezioni from '../data/lezioni.json';
-import { acquisto, conPayhip, prezzo } from '../config/payhip';
+import { conPayhip, formule, invitoVideoteca, payhip } from '../config/payhip';
+import { lezioni, waLezione } from '../config/lezioni';
 import { wa, waLezioni } from '../config/contatti';
 import Bottone from './Bottone.astro';
 import DaCliente from './DaCliente.astro';
@@ -12,38 +12,40 @@ import Telefono from './Telefono.astro';
 type E = { titolo: string; sottotitolo: string; data: string; luogo: string; passato: boolean };
 const tutte = esperienze as E[], fmt = (d: string) => new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(d));
 const prossima = tutte.filter((e) => !e.passato).sort((a, b) => a.data.localeCompare(b.data))[0], ultima = tutte.filter((e) => e.passato).sort((a, b) => b.data.localeCompare(a.data))[0];
-const pA = prezzo('abbonamento'), pP = prezzo('pacchetto');
+const offerte = [{ f: formule.abbonamento, breve: 'Tutte le lezioni, anche quelle nuove.' }, { f: formule.pacchetto, breve: 'Le registrazioni su Zoom, paghi una volta.' }];
 ---
 <section id="modi" class="modi" aria-labelledby="t-modi">
-  <div class="wrap"><h2 id="t-modi" class="rivela">Tre modi per praticare.</h2></div>
+  <div class="wrap modi-testa"><h2 id="t-modi" class="rivela">Tre modi per praticare.</h2><p class="rivela"><a class="vai" href="/contatti" data-guida>Aiutami a scegliere <span aria-hidden="true">→</span></a></p></div>
   <div class="mazzo">
 
-    <article class="carta" id="modi-lezioni" style="--i:0;--c:var(--salvia);view-transition-name:scena-lezioni" aria-labelledby="c-lezioni"><div class="dentro">
-      <header><h3 id="c-lezioni">Lezioni ad Alba</h3><p>Tre giorni a settimana, da Lyra Benessere &amp; Saune.</p></header>
-      <div class="scenetta" aria-hidden="true">
-        <p class="parolona"><span>Alba</span></p>
-        <div class="fig f-alta"><i style="left:-5%;width:32%"></i><i style="left:70%;width:36%;bottom:.5%"></i><Ritaglio nome="alta" sizes="(min-width: 60rem) 20rem, 45vw" /></div>
-      </div>
-      <div class="pannello">
-        <ul class="orari">{lezioni.map((l) => <li><span>{l.giorno}</span><b>{l.nome}</b><span>{l.orario || 'chiedimi'}</span></li>)}</ul>
-        <Bottone href={waLezioni} esterno forte>Prenota su WhatsApp</Bottone>
-        <a class="vai" href="/lezioni">Che lezione fa per me <span aria-hidden="true">→</span></a>
-      </div>
-    </div></article>
-
-    <article class="carta" id="modi-videoteca" style="--i:1;--c:var(--sabbia);view-transition-name:scena-videoteca" aria-labelledby="c-video"><div class="dentro">
+    <article class="carta" id="modi-videoteca" style="--i:0;--c:var(--sabbia);view-transition-name:scena-videoteca" aria-labelledby="c-video"><div class="dentro">
       <header><h3 id="c-video">Videoteca online</h3><p>Le lezioni registrate, quando vuoi. Anche dal telefono.</p></header>
       <div class="scenetta" aria-hidden="true">
         <p class="parolona"><span>Casa</span></p>
         <Telefono />
       </div>
       <div class="pannello">
-        <ul class="formule">
-          <li><div><b>Abbonamento mensile</b><span>Tutte le lezioni, anche quelle nuove.</span></div><a href={acquisto('abbonamento')} target="_blank" rel="noopener" aria-label="Scegli l'abbonamento mensile">{pA ?? 'Scegli'}</a></li>
-          <li><div><b>Pacchetto lezioni</b><span>Le registrazioni su Zoom, paghi una volta.</span></div><a href={acquisto('pacchetto')} target="_blank" rel="noopener" aria-label="Scegli il pacchetto lezioni">{pP ?? 'Scegli'}</a></li>
-        </ul>
-        <p class="nota">{conPayhip ? 'Pagamento sicuro su Payhip.' : 'Si apre WhatsApp: ti risponde Chiara, con prezzo e accesso.'} <DaCliente cosa="prezzi e link Payhip" /></p>
-        <a class="vai" href="/videoteca">Come funziona <span aria-hidden="true">→</span></a>
+        <ul class="offerte">{offerte.map(({ f, breve }) => (
+          <li><a href="/videoteca#formule"><span><b>{f.nome}</b>{breve}</span>{f.prezzo ? <em>{f.prezzo}<small>{f.periodo}</small></em> : <i aria-hidden="true">→</i>}</a></li>
+        ))}</ul>
+        <Bottone href="/videoteca" forte>{invitoVideoteca}</Bottone>
+        {payhip.lezioneGratis && <a class="vai" href={payhip.lezioneGratis} target="_blank" rel="noopener">Guarda una lezione gratis <span aria-hidden="true">→</span></a>}
+        {!conPayhip && <DaCliente cosa="prezzi e link Payhip" />}
+      </div>
+    </div></article>
+
+    <article class="carta" id="modi-lezioni" style="--i:1;--c:var(--salvia);view-transition-name:scena-lezioni" aria-labelledby="c-lezioni"><div class="dentro">
+      <header><h3 id="c-lezioni">Lezioni ad Alba</h3><p>Tre giorni a settimana, da Lyra Benessere &amp; Saune.</p></header>
+      <div class="scenetta" aria-hidden="true">
+        <p class="parolona"><span>Alba</span></p>
+        <div class="fig f-alta"><i style="left:-5%;width:32%"></i><i style="left:70%;width:36%;bottom:.5%"></i><Ritaglio nome="alta" sizes="(min-width: 60rem) 20rem, 45vw" /></div>
+      </div>
+      <div class="pannello">
+        <ul class="orari">{lezioni.map((l) => (
+          <li data-riga={l.nome}><a href={waLezione(l)} target="_blank" rel="noopener"><span data-giorno>{l.giorno}</span><b>{l.nome}</b><span>{l.orario || 'chiedimi'}</span><span class="solo-sr">, prenota su WhatsApp</span></a></li>
+        ))}</ul>
+        <Bottone href={waLezioni} esterno forte data-prossima="link"><span data-prossima="prenota">Prenota una lezione</span></Bottone>
+        <p class="nota">Si apre WhatsApp, ti conferma Chiara. <a href="/lezioni">Scopri le lezioni</a></p>
       </div>
     </div></article>
 
@@ -57,16 +59,19 @@ const pA = prezzo('abbonamento'), pP = prezzo('pacchetto');
         {prossima
           ? <p class="grande">{prossima.sottotitolo}. {prossima.luogo}.</p>
           : <p class="grande">Vuoi sapere quando c'è il prossimo? Scrivimi e ti avviso quando esce una data.</p>}
-        <Bottone href={wa(prossima ? `Ciao Chiara, vorrei partecipare a ${prossima.titolo}.` : 'Ciao Chiara, mi avvisi quando c\'è il prossimo workshop?')} esterno forte>{prossima ? 'Prenota il posto' : 'Avvisami'}</Bottone>
+        <Bottone href={wa(prossima ? `Vorrei partecipare a ${prossima.titolo}. C'è ancora posto?` : 'Mi avvisi quando esce la data del prossimo workshop?')} esterno forte>{prossima ? 'Prenota il posto' : 'Avvisami'}</Bottone>
         <a class="vai" href="/esperienze">{ultima ? `L'ultimo: ${ultima.titolo}` : 'Tutte le esperienze'} <span aria-hidden="true">→</span></a>
         <DaCliente cosa="prossimo evento: titolo, data, orari, luogo, quota" />
       </div>
     </div></article>
   </div>
 </section>
+<script>import '../scripts/prossima';</script>
 <style>
   .modi { padding-top: clamp(4rem, 9vw, 8rem); }
-  h2 { font-size: var(--t-1); margin-bottom: clamp(1.75rem, 4vw, 3.5rem); max-width: 9em; }
+  .modi-testa { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem 2rem; margin-bottom: clamp(1.75rem, 4vw, 3rem); }
+  .modi-testa p { margin: 0; }
+  h2 { font-size: var(--t-1); max-width: 9em; }
   .mazzo { display: grid; gap: 1rem; width: min(100% - 1.5rem, 83rem); margin-inline: auto; timeline-scope: --c1, --c2; }
   .carta { position: relative; }
   .dentro { position: relative; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; height: 100%; padding: 1.5rem .5rem .5rem; border-radius: var(--giro); background: linear-gradient(color-mix(in oklab, var(--c) 82%, #8d9384) 0, var(--c) 46%, color-mix(in oklab, var(--c) 72%, #fff) 100%); overflow: clip; transform-origin: 50% 0; }
@@ -90,19 +95,23 @@ const pA = prezzo('abbonamento'), pP = prezzo('pacchetto');
   .pannello { position: relative; z-index: 2; display: grid; gap: .85rem; padding: 1rem; border-radius: calc(var(--giro) - .5rem); background: #fff; }
   .pannello :global(.btn) { width: 100%; }
   .pannello .vai { justify-self: start; margin-left: .25rem; font-size: 1rem; }
-  .orari { display: grid; padding-inline: .25rem; }
-  .orari li { display: grid; grid-template-columns: 5.9rem 1fr auto; gap: .5rem; align-items: baseline; padding-block: .5rem; border-bottom: 1px solid rgb(27 32 22 / .1); font-size: 1rem; }
-  .orari li:last-child { border: 0; }
+  /* ogni riga è già una prenotazione: apre WhatsApp con giorno e lezione scritti */
+  .orari { display: grid; }
+  .orari a { display: grid; grid-template-columns: 5.7rem 1fr auto; gap: .5rem; align-items: center; min-height: 2.75rem; padding-inline: .6rem; border-radius: .85rem; font-size: 1rem; text-decoration: none; transition: background .4s var(--ease); -webkit-tap-highlight-color: transparent; }
+  .orari li + li { border-top: 1px solid rgb(27 32 22 / .1); }
+  .orari li.prossima, .orari li.prossima + li { border-color: transparent; }
   .orari span:first-child { color: var(--grigio); }
   .orari b { font-weight: 620; }
-  .formule { display: grid; gap: .5rem; }
-  .formule li { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .7rem .7rem .7rem 1rem; border-radius: 1.1rem; background: #eff0eb; }
-  .formule b { display: block; font-weight: 620; letter-spacing: -.02em; font-size: 1.1rem; }
-  .formule span { font-size: .95rem; line-height: 1.35; color: var(--grigio); }
-  .formule li div span { display: block; }
-  .formule a { flex: none; display: grid; place-items: center; min-height: 2.75rem; padding-inline: 1.15rem; border-radius: 99px; background: var(--ink); color: #fff; font-weight: 600; text-decoration: none; transition: background .4s var(--ease); }
-  @media (hover: hover) { .formule a:hover { background: #343d29; } }
-  .nota { margin: 0 .25rem; font-size: .95rem; line-height: 1.4; color: var(--grigio); }
+  .prossima a { background: #eff0eb; } .orari .prossima span:first-child { color: var(--muschio); font-weight: 600; }
+  .offerte { display: grid; gap: .5rem; }
+  .offerte a { display: flex; align-items: center; justify-content: space-between; gap: .75rem; min-height: 4rem; padding: .7rem 1rem; border-radius: 1.1rem; background: #eff0eb; text-decoration: none; transition: background .4s var(--ease); -webkit-tap-highlight-color: transparent; }
+  .offerte b { display: block; font-weight: 620; letter-spacing: -.02em; font-size: 1.1rem; color: var(--ink); }
+  .offerte span { font-size: .95rem; line-height: 1.35; color: var(--grigio); }
+  .offerte em { flex: none; font-style: normal; font-weight: 640; font-size: 1.35rem; letter-spacing: -.035em; line-height: 1; text-align: right; }
+  .offerte small { display: block; margin-top: .25rem; font-size: .85rem; font-weight: 450; letter-spacing: 0; color: var(--grigio); }
+  .offerte i { font-style: normal; transition: transform .5s var(--ease); }
+  @media (hover: hover) { .orari a:hover, .offerte a:hover { background: #e5e8df; } .offerte a:hover i { transform: translateX(.25rem); } }
+  .nota { margin: 0 .25rem; font-size: .95rem; line-height: 1.4; color: var(--grigio); } .nota a { color: var(--ink); font-weight: 600; }
   .grande { margin: .25rem .25rem 0; font-size: 1.15rem; line-height: 1.35; font-weight: 500; letter-spacing: -.015em; }
 
   @media (max-width: 59.99rem) and (min-height: 42rem) {

@@ -2,7 +2,8 @@
 // Fine di ogni pagina: sera. La luna vera di stanotte sorge dietro il crinale, sotto c'è il piede del sito.
 import { getCollection } from 'astro:content';
 import { contatti, waLezioni } from '../config/contatti';
-import { link, videoteca, conPayhip } from '../config/payhip';
+import { legale } from '../config/legale';
+import { conPayhip, invitoVideoteca, payhip } from '../config/payhip';
 import Bottone from './Bottone.astro';
 import DaCliente from './DaCliente.astro';
 import Libellula from './Libellula.astro';
@@ -10,14 +11,18 @@ import Nebbia from './Nebbia.astro';
 import Ritaglio from './Ritaglio.astro';
 const conAppunti = (await getCollection('appunti', (a) => !a.data.bozza)).length > 0;
 const anno = new Date().getFullYear();
+// Ogni pagina chiude con la sua azione (chiusura={{…}} in Base). Senza, si propongono le due strade.
+export type Azione = { testo: string; href: string; esterno?: boolean; lezione?: boolean };
+export type Finale = { titolo?: string; primo?: Azione; secondo?: Azione };
+const { titolo = 'Pratica con me, ad Alba o a casa tua.', primo = { testo: invitoVideoteca, href: '/videoteca' }, secondo = { testo: 'Prenota una lezione ad Alba', href: waLezioni, esterno: true, lezione: true } } = Astro.props as Finale;
 ---
 <footer class="fine" data-fine>
   <div class="sera">
     <div class="wrap invito">
-      <h2 class="rivela">Pratica con me, ad Alba o a casa tua.</h2>
+      <h2 class="rivela">{titolo}</h2>
       <div class="azioni rivela">
-        <Bottone href={waLezioni} esterno>Prenota una lezione</Bottone>
-        <a class="vai" href={videoteca} {...(link('negozio') ? { target: '_blank', rel: 'noopener' } : {})}>Entra nella videoteca <span aria-hidden="true">→</span></a>
+        <Bottone href={primo.href} esterno={primo.esterno} data-prossima={primo.lezione ? 'link' : undefined}>{primo.lezione ? <span data-prossima="prenota">{primo.testo}</span> : primo.testo}</Bottone>
+        <a class="vai" href={secondo.href} {...(secondo.esterno ? { target: '_blank', rel: 'noopener' } : {})} data-prossima={secondo.lezione ? 'link' : undefined}>{secondo.testo} <span aria-hidden="true">→</span></a>
       </div>
     </div>
     <div class="paesaggio" aria-hidden="true">
@@ -34,12 +39,12 @@ const anno = new Date().getFullYear();
     <p class="stasera" data-stasera></p>
     <a class="marca" href="/" aria-label="Ribellula, home"><Libellula cerchio={false} stella={false} />Ribellula</a>
     <nav aria-label="Pagine"><ul>
-      <li><a href="/lezioni">Lezioni ad Alba</a></li><li><a href="/videoteca">Videoteca online</a></li><li><a href="/esperienze">Workshop ed eventi</a></li><li><a href="/chi-sono">Chi sono</a></li>{conAppunti && <li><a href="/appunti">Appunti</a></li>}
+      <li><a href="/videoteca">Videoteca online</a></li><li><a href="/lezioni">Lezioni ad Alba</a></li><li><a href="/esperienze">Workshop ed eventi</a></li><li><a href="/chi-sono">Chi sono</a></li>{conAppunti && <li><a href="/appunti">Appunti</a></li>}
     </ul></nav>
     <nav aria-label="Contatti"><ul>
-      <li><a href={contatti.whatsapp.url} rel="noopener">WhatsApp</a></li><li><a href={contatti.instagram.url} rel="noopener">Instagram</a></li>{contatti.email && <li><a href={`mailto:${contatti.email}`}>{contatti.email}</a></li>}<li><a href="/contatti">Contatti</a></li>
+      <li><a href={contatti.whatsapp.url} rel="noopener">WhatsApp</a></li><li><a href={contatti.instagram.url} rel="noopener">Instagram</a></li>{contatti.email && <li><a href={`mailto:${contatti.email}`}>{contatti.email}</a></li>}<li><a href="/contatti">Contatti</a></li>{payhip.negozio && <li><a href={payhip.negozio} target="_blank" rel="noopener">Accedi alle lezioni</a></li>}
     </ul></nav>
-    <p class="legale">© {anno} Ribellula, Chiara Cortese. Lyra Benessere &amp; Saune, Alba (CN).{conPayhip && ' Pagamenti su Payhip.'} <a href="/privacy">Privacy</a> <a href="/cookie">Cookie</a> <DaCliente cosa="email, P.IVA e dati legali" /></p>
+    <p class="legale">© {anno} Ribellula, Chiara Cortese. Lyra Benessere &amp; Saune, Alba (CN).{legale.piva && ` P.IVA ${legale.piva}.`}{conPayhip && ' Pagamenti su Payhip.'} <a href="/privacy">Privacy</a> <a href="/cookie">Cookie</a> <DaCliente cosa="email, P.IVA e dati legali" /></p>
   </div>
 </footer>
 <style>

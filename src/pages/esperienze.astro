@@ -2,12 +2,15 @@
 import Base from '../layouts/Base.astro';
 import PaginaTesta from '../components/PaginaTesta.astro';
 import Prossimo from '../components/Prossimo.astro';
+import Voci from '../components/Voci.astro';
 import Ritaglio from '../components/Ritaglio.astro';
 import esperienze from '../data/esperienze.json';
+import { wa } from '../config/contatti';
 const fmt = (d: string) => new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(d));
-const passate = esperienze.filter((e) => e.passato);
+const passate = esperienze.filter((e) => e.passato), futura = esperienze.find((e) => !e.passato);
 ---
-<Base titolo="Esperienze" descrizione="Workshop ed esperienze dal vivo con Chiara Cortese ad Alba.">
+<Base titolo="Esperienze" descrizione="Workshop ed esperienze dal vivo con Chiara Cortese ad Alba."
+  chiusura={{ titolo: 'Vuoi esserci alla prossima?', primo: { testo: futura ? 'Prenota il posto' : 'Avvisami', href: wa(futura ? `Vorrei partecipare a ${futura.titolo}. C\'è ancora posto?` : 'Mi avvisi quando esce la data del prossimo workshop?'), esterno: true }, secondo: { testo: 'Intanto vieni a lezione', href: '/lezioni' } }}>
   <PaginaTesta parola="Insieme" tinta="argilla" scena="esperienze" alto su="calc(clamp(27rem, 68svh, 40rem) - 1.5rem - min(118vw, 34rem) * .59 - 10.5vw)" titolo="Workshop ed eventi ad Alba." intro="Esperienze dal vivo di yoga, movimento e somatica, con Chiara.">
     <div slot="figura" class="arco"><Ritaglio nome="arco" subito alt="Chiara in un inarcamento profondo, con le braccia incrociate" sizes="(min-width: 60rem) 54rem, 112vw" /></div>
   </PaginaTesta>
@@ -23,6 +26,7 @@ const passate = esperienze.filter((e) => e.passato);
       <ul class="passate">{passate.map((e) => <li class="rivela"><h3>{e.titolo}</h3><p>{e.sottotitolo}.</p><p class="quando">{fmt(e.data)}, {e.luogo}</p></li>)}</ul>
     </section>
   )}
+  <Voci />
 </Base>
 <style>
   .arco { position: absolute; left: 50%; bottom: 1.5rem; width: min(118vw, 34rem); translate: -50% 0; }

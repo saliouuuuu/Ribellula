@@ -5,6 +5,7 @@ export const contatti = {
   citta: 'Alba (CN) e online',
 } as const;
 
-/** WhatsApp con il messaggio già scritto */
-export const wa = (messaggio: string) => `${contatti.whatsapp.url}?text=${encodeURIComponent(messaggio)}`;
-export const waLezioni = wa('Ciao Chiara, vorrei prenotare una lezione ad Alba.');
+/** WhatsApp con il messaggio già scritto. Comincia sempre allo stesso modo, così Chiara riconosce chi arriva dal sito e può contarli. */
+export const wa = (messaggio: string) => `${contatti.whatsapp.url}?text=${encodeURIComponent(`Ciao Chiara, ti scrivo dal sito. ${messaggio}`.trim() + ' ')}`;
+export const waLezioni = wa('Vorrei prenotare una lezione ad Alba.');
+export const waDomanda = wa('Ho una domanda prima di iniziare:');

@@ -18,8 +18,8 @@ import Bottone from './Bottone.astro';
       <div class="wrap hero-testo">
         <h1 id="t-hero">Yoga e movimento con Chiara, ad Alba e online.</h1>
         <div class="azioni">
-          <Bottone href="#modi">Scegli come praticare</Bottone>
-          <a class="suona-link" href="#respira"><i aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M7 4.8v10.4l8.2-5.2z" /></svg></i><span>Fai un respiro</span></a>
+          <Bottone href="/videoteca">Pratica online</Bottone>
+          <Bottone href="/lezioni" tipo="linea" freccia={false}>Vieni ad Alba</Bottone>
         </div>
       </div>
     </div>
@@ -61,14 +61,11 @@ import Bottone from './Bottone.astro';
   @keyframes via-testo { 0% { opacity: 1; transform: none; visibility: visible; } 22% { opacity: 0; transform: translate3d(0, -2.5rem, 0); visibility: visible; } 23%, 100% { opacity: 0; transform: translate3d(0, -2.5rem, 0); visibility: hidden; } }
   .hero-testo { display: grid; gap: 1.15rem; padding-bottom: max(1.5rem, 3.2svh); }
   h1 { font-size: clamp(1.7rem, 1.25rem + 1.75vw, 2.9rem); line-height: 1.04; max-width: 13.5em; }
-  .azioni { display: flex; align-items: center; justify-content: space-between; gap: 1rem 1.5rem; }
-  .suona-link { display: inline-flex; align-items: center; gap: .75rem; font-weight: 600; text-decoration: none; }
-  .suona-link i { display: grid; place-items: center; width: 3.4rem; height: 3.4rem; border-radius: 50%; border: 1.5px solid rgb(27 32 22 / .3); transition: background .4s var(--ease), color .4s var(--ease); }
-  .suona-link svg { width: 1.25rem; height: 1.25rem; fill: currentColor; }
-  @media (hover: hover) { .suona-link:hover i { background: var(--ink); color: #fff; } }
-  @media (max-width: 23.9rem) { .azioni :global(.btn) { padding-left: 1.15rem; gap: .6rem; font-size: 1rem; } }
+  .azioni { display: flex; align-items: center; gap: .75rem; }
   .azioni :global(.btn) { white-space: nowrap; }
-  @media (max-width: 47.99rem) { .suona-link span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+  .azioni :global(.btn-linea) { background: rgb(255 255 255 / .55); }
+  @media (max-width: 47.99rem) and (max-aspect-ratio: 1) { .azioni { gap: .5rem; } .azioni :global(.btn-primario) { flex: 1.25; } .azioni :global(.btn-linea) { flex: 1; } }
+  @media (max-width: 23.9rem) { .azioni :global(.btn) { padding-left: 1.15rem; font-size: 1rem; } .azioni :global(.btn-liscio) { padding-inline: .9rem; } }
 
   @media (min-aspect-ratio: 1) {
     .l-parola { top: 11.5svh; }
@@ -77,13 +74,12 @@ import Bottone from './Bottone.astro';
     .l-chiara { width: calc(var(--u) * .84); margin-left: calc(var(--u) * -.34); bottom: calc(var(--pav) - 5svh); }
     .l-crinale { width: max(108vw, var(--u)); margin-left: calc(max(108vw, var(--u)) / -2); bottom: calc(var(--pav) - max(108vw, var(--u)) * .165); --y: -20svh; }
     .hero-testo { display: flex; align-items: end; justify-content: space-between; gap: 3rem; padding-bottom: max(1.75rem, 4svh); }
-    .azioni { flex: none; gap: 1.75rem; }
+    .azioni { flex: none; }
   }
   /* telefono girato in orizzontale: la scena sta tutta nello schermo, testo compreso */
   @media (max-height: 35rem) and (min-aspect-ratio: 1) {
     .hero { min-height: 0; --pav: 5.75rem; }
-    .hero-testo { gap: 1.5rem; padding-bottom: 1rem; } h1 { font-size: 1.45rem; } .azioni { gap: 1rem; }
-    .suona-link i { width: 2.9rem; height: 2.9rem; } .suona-link span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .hero-testo { gap: 1.5rem; padding-bottom: 1rem; } h1 { font-size: 1.45rem; }
   }
   /* schermi larghi e bassi: ai lati la roccia si perde nella nebbia invece di finire di netto */
   @media (min-aspect-ratio: 166/100) { .e-chiara { --m: linear-gradient(90deg, transparent, #000 9%, #000 78%, transparent 99%); -webkit-mask-image: var(--m); mask-image: var(--m); } }

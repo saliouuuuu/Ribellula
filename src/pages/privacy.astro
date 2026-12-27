@@ -1,12 +1,40 @@
 ---
 import Base from '../layouts/Base.astro';
 import PaginaTesta from '../components/PaginaTesta.astro';
+import { conPayhip } from '../config/payhip';
+import { legale } from '../config/legale';
+const manca = (cosa: string) => `<span class="da-cliente">[DA CLIENTE: ${cosa}]</span>`;
+const nome = legale.nome || manca('nome e cognome o ragione sociale'), indirizzo = legale.indirizzo || manca('indirizzo completo'), email = legale.email ? `<a href="mailto:${legale.email}">${legale.email}</a>` : manca('email per la privacy');
 ---
-<Base titolo="Privacy" descrizione="Privacy policy di Ribellula.">
-  <PaginaTesta titolo="Privacy" />
+<Base titolo="Privacy" descrizione="Come Ribellula tratta i tuoi dati.">
+  <PaginaTesta titolo="Privacy." />
   <section class="wrap legale">
-    <p><span class="da-cliente">[DA CLIENTE: titolare del trattamento — nome, indirizzo, email privacy]</span></p>
-    <p>Testo dell'informativa da redigere con i dati reali del titolare.</p>
+    <p class="grande">In breve: il sito non usa cookie e non ti segue. I tuoi dati mi arrivano solo se mi scrivi o se acquisti le lezioni, e li uso solo per risponderti e farti praticare.</p>
+
+    <h2>Chi tratta i tuoi dati</h2>
+    <p>Il titolare del trattamento è <Fragment set:html={nome} />, <Fragment set:html={indirizzo} />{legale.piva && `, partita IVA ${legale.piva}`}. Per qualsiasi richiesta scrivi a <Fragment set:html={email} />.</p>
+
+    <h2>Quali dati, e perché</h2>
+    <h3>Quando visiti il sito</h3>
+    <p>Il sito non installa cookie e non raccoglie statistiche. Come succede per ogni sito, il servizio che lo ospita (Cloudflare) tratta per breve tempo alcuni dati tecnici, come l'indirizzo IP, per farti arrivare le pagine e proteggerle dagli abusi. La base giuridica è il legittimo interesse (art. 6.1.f del GDPR).</p>
+    <h3>Quando mi scrivi su WhatsApp, su Instagram o per email</h3>
+    <p>Uso il tuo nome, il tuo contatto e quello che mi scrivi per risponderti e per organizzare lezioni e workshop. La base giuridica è la tua richiesta (art. 6.1.b). Se scegli di raccontarmi qualcosa sulla tua salute, per esempio un dolore o una gravidanza, lo uso solo per consigliarti la pratica adatta e solo con il tuo consenso (art. 9.2.a): puoi ritirarlo quando vuoi.</p>
+    {conPayhip && <><h3>Quando acquisti le lezioni della videoteca</h3>
+    <p>L'acquisto, il pagamento e l'accesso alle lezioni avvengono su Payhip, che tratta i tuoi dati secondo la propria informativa. Da Payhip ricevo il tuo nome, la tua email e cosa hai acquistato, per darti accesso e assistenza e per gli obblighi fiscali (art. 6.1.b e 6.1.c). Non vedo e non conservo i dati della tua carta.</p></>}
+
+    <h2>Per quanto tempo</h2>
+    <p>Tengo i messaggi finché servono a seguirti e comunque non oltre 24 mesi dall'ultimo contatto. I documenti legati agli acquisti si conservano per dieci anni, come chiede la legge.</p>
+
+    <h2>Chi altro li vede</h2>
+    <p>Solo i servizi che servono a far funzionare tutto: Cloudflare per il sito, Meta per WhatsApp e Instagram{conPayhip && ', Payhip e i suoi servizi di pagamento per gli acquisti'}, e chi segue la mia contabilità. Alcuni di questi servizi hanno sede o server fuori dall'Unione europea: in quel caso il trasferimento avviene con le garanzie previste dal GDPR. Non vendo e non cedo i tuoi dati a nessuno.</p>
+
+    <h2>I tuoi diritti</h2>
+    <p>Puoi chiedermi in ogni momento di vedere, correggere o cancellare i tuoi dati, di limitarne l'uso, di riceverne una copia o di opporti al trattamento. Basta scrivere a <Fragment set:html={email} />. Se pensi che qualcosa non vada puoi anche rivolgerti al Garante per la protezione dei dati personali (<a href="https://www.garanteprivacy.it" target="_blank" rel="noopener">garanteprivacy.it</a>).</p>
+    {legale.aggiornata && <p class="data">Aggiornata il {legale.aggiornata}.</p>}
   </section>
 </Base>
-<style>.legale { padding-top: 2.5rem; }</style>
+<style>
+  .legale { padding-top: 2.5rem; max-width: 46rem; margin-inline: auto; }
+  h2 { font-size: var(--t-3); margin: 3rem 0 .9rem; } h3 { font-size: 1.2rem; letter-spacing: -.02em; margin: 1.6rem 0 .4rem; }
+  p { line-height: 1.55; } .grande { font-size: clamp(1.3rem, 1.15rem + .7vw, 1.7rem); line-height: 1.32; font-weight: 520; letter-spacing: -.02em; } .data { margin-top: 2.5rem; color: var(--grigio); }
+</style>

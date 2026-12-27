@@ -1,11 +1,12 @@
 ---
-interface Props { href: string; tipo?: 'primario' | 'chiaro' | 'linea'; esterno?: boolean; forte?: boolean }
-const { href, tipo = 'primario', esterno = false, forte = false } = Astro.props;
+interface Props { href: string; tipo?: 'primario' | 'chiaro' | 'linea'; esterno?: boolean; forte?: boolean; freccia?: boolean; class?: string; [dati: `data-${string}`]: string | undefined }
+const { href, tipo = 'primario', esterno = false, forte = false, freccia = true, class: cls, ...resto } = Astro.props;
 ---
-<a class:list={['btn', `btn-${tipo}`, { 'btn-forte': forte }]} href={href} {...(esterno ? { target: '_blank', rel: 'noopener' } : {})}><span><slot /></span><i aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 10h11M10.5 5.5 15 10l-4.5 4.5" /></svg></i></a>
+<a class:list={['btn', `btn-${tipo}`, { 'btn-forte': forte, 'btn-liscio': !freccia }, cls]} href={href} {...(esterno ? { target: '_blank', rel: 'noopener' } : {})} {...resto}><span><slot /></span>{freccia && <i aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 10h11M10.5 5.5 15 10l-4.5 4.5" /></svg></i>}</a>
 <style>
   .btn { position: relative; display: inline-flex; align-items: center; justify-content: space-between; gap: .9rem; min-height: 3.4rem; padding: .35rem .4rem .35rem 1.5rem; border-radius: 99px; font: 600 1.0625rem/1.15 var(--font); letter-spacing: -.015em; text-decoration: none; -webkit-tap-highlight-color: transparent; transition: transform .5s var(--ease), background .4s var(--ease); }
   .btn:active { transform: scale(.975); }
+  .btn-liscio { justify-content: center; padding-inline: 1.4rem; }
   i { flex: none; display: grid; place-items: center; width: 2.65rem; height: 2.65rem; border-radius: 50%; overflow: hidden; transition: background .4s var(--ease), color .4s var(--ease); }
   svg { width: 1.15rem; height: 1.15rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform .5s var(--ease); }
   .btn-primario { background: var(--ink); color: #fff; }
