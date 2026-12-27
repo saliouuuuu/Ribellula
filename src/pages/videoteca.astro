@@ -1,11 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
-import PaginaTesta from '../components/PaginaTesta.astro';
 import Bottone from '../components/Bottone.astro';
 import DaCliente from '../components/DaCliente.astro';
 import Domande from '../components/Domande.astro';
-import Offerta from '../components/Offerta.astro';
-import { link, faqAccesso, conPayhip } from '../config/payhip';
+import PaginaTesta from '../components/PaginaTesta.astro';
+import Telefono from '../components/Telefono.astro';
+import { acquisto, conPayhip, faqAccesso, link, prezzo } from '../config/payhip';
+const pA = prezzo('abbonamento'), pP = prezzo('pacchetto');
+const passi = conPayhip
+  ? [['Scegli', 'abbonamento o pacchetto.'], ['Paga su Payhip', 'si apre la pagina sicura di pagamento.'], ['Guarda subito', 'ricevi l\'accesso per email.']]
+  : [['Scegli', 'abbonamento o pacchetto.'], ['Scrivi a Chiara', 'il messaggio su WhatsApp è già pronto.'], ['Inizia a praticare', 'dal telefono, dal tablet o dal computer.']];
 const faq = [
   { d: 'Abbonamento o pacchetto: che differenza c\'è?', r: 'Con l\'abbonamento mensile vedi tutta la videoteca, comprese le lezioni nuove. Il pacchetto raccoglie le registrazioni delle lezioni su Zoom e lo paghi una volta sola, senza rinnovi.' },
   { d: 'Come mi iscrivo?', r: conPayhip ? 'Scegli la formula, paghi su Payhip e ricevi l\'accesso per email.' : 'Scegli la formula e scrivi a Chiara su WhatsApp: ti risponde lei con prezzo e accesso.' },
@@ -13,20 +17,57 @@ const faq = [
 ];
 ---
 <Base titolo="Videoteca" descrizione="La videoteca online di Ribellula: lezioni registrate di yoga, movimento e somatica, sempre con te.">
-  <PaginaTesta titolo="Pratica," accento="quando vuoi." seo="videoteca di yoga online" foto="videoteca" intro="Le lezioni registrate, sempre con te. Anche dal telefono.">
-    <p class="cta"><Bottone href={link('negozio') || '#s-formule'} esterno={!!link('negozio')}>{link('negozio') ? 'Entra nella videoteca' : 'Guarda le due formule'}</Bottone></p>
+  <PaginaTesta parola="Casa" tinta="sabbia" scena="videoteca" titolo="La videoteca, a casa tua." intro="Le lezioni registrate di yoga e movimento, sempre con te. Anche dal telefono.">
+    <div slot="figura" class="tel"><Telefono /></div>
+    <Bottone href={link('negozio') || '#formule'} esterno={!!link('negozio')}>{link('negozio') ? 'Entra nella videoteca' : 'Guarda le due formule'}</Bottone>
   </PaginaTesta>
 
-  <Offerta id="s-formule" dalVivo={false} titolo="Due formule, attive insieme." intro="Il pacchetto raccoglie le lezioni registrate su Zoom. L'abbonamento apre tutta la videoteca, con le lezioni nuove man mano che escono." />
+  <section id="formule" class="formule" aria-label="Le due formule">
+    <article class="formula prima rivela">
+      <h2>Abbonamento mensile</h2>
+      <p>Tutta la videoteca, con le lezioni nuove man mano che escono.</p>
+      {pA && <p class="prezzo">{pA}<span> al mese</span></p>}
+      <ul><li>Tutte le lezioni registrate</li><li>Le lezioni nuove, appena escono</li><li>Su telefono, tablet o computer</li></ul>
+      <Bottone href={acquisto('abbonamento')} esterno forte tipo="chiaro">Scegli l'abbonamento</Bottone>
+    </article>
+    <article class="formula rivela">
+      <h2>Pacchetto lezioni</h2>
+      <p>Le lezioni registrate su Zoom, in un solo acquisto.</p>
+      {pP && <p class="prezzo">{pP}<span> una volta</span></p>}
+      <ul><li>Paghi una volta, senza rinnovo</li><li>Su telefono, tablet o computer</li></ul>
+      <Bottone href={acquisto('pacchetto')} esterno tipo="linea">Scegli il pacchetto</Bottone>
+    </article>
+  </section>
+  <div class="wrap"><p class="nota rivela">{conPayhip ? 'Pagamento sicuro su Payhip, accesso subito dopo.' : 'I pulsanti aprono WhatsApp: ti risponde Chiara, con prezzo e accesso.'} <DaCliente cosa="prezzi, link Payhip, accesso e disdetta" /></p></div>
 
-  <section class="foglio sezione faq" aria-labelledby="t-faq">
-    <div class="wrap due">
-      <h2 id="t-faq" class="rivela">Prima di scegliere.</h2>
-      <div><Domande voci={faq} /><DaCliente cosa="accesso ai video e disdetta su Payhip" /></div>
-    </div>
+  <section class="wrap passi" aria-label="Come funziona">
+    <ol>{passi.map(([a, b]) => <li class="rivela"><h3>{a}</h3><p>{b}</p></li>)}</ol>
+  </section>
+
+  <section class="wrap due" aria-labelledby="t-faq">
+    <h2 id="t-faq" class="rivela">Prima di scegliere.</h2>
+    <Domande voci={faq} />
   </section>
 </Base>
 <style>
-  .cta { margin: 2rem 0 0; }
-  .faq { z-index: 4; background: var(--carta); }
+  .tel { position: absolute; left: 50%; bottom: 2.75rem; translate: -52% 0; --tel: min(46svh, 25rem); }
+  @media (min-width: 60rem) { .tel { --tel: min(61svh, 38rem); bottom: 4.5rem; } }
+  .formule { display: grid; gap: .75rem; width: min(100% - 1.5rem, 83rem); margin: clamp(3.5rem, 8vw, 6.5rem) auto 0; scroll-margin-top: 5.5rem; }
+  .formula { display: flex; flex-direction: column; gap: 1rem; padding: 1.75rem 1.5rem 1.5rem; border-radius: var(--giro); background: #fff; }
+  .formula h2 { font-size: clamp(2.2rem, 1.7rem + 2vw, 3.6rem); max-width: 7em; }
+  .formula p { margin: 0; font-size: 1.15rem; line-height: 1.4; max-width: 24em; }
+  .formula ul { display: grid; gap: .6rem; margin-block: .5rem auto; padding-bottom: 1.25rem; }
+  .formula li { position: relative; padding-left: 1.75rem; }
+  .formula li::before { content: ''; position: absolute; left: .1rem; top: .42em; width: .8rem; height: .42rem; border-left: 2px solid; border-bottom: 2px solid; transform: rotate(-45deg); opacity: .7; }
+  .formula :global(.btn) { width: 100%; }
+  .prima { background: linear-gradient(160deg, #39452b, #232b1b 70%); color: #fff; }
+  .prezzo { font-size: 3rem !important; font-weight: 640; letter-spacing: -.05em; line-height: 1 !important; } .prezzo span { font-size: 1.1rem; font-weight: 500; letter-spacing: -.01em; }
+  @media (min-width: 60rem) { .formule { grid-template-columns: 1.45fr 1fr; } .formula { padding: 2.75rem 2.5rem 2.25rem; min-height: 30rem; } .formula :global(.btn) { width: auto; align-self: flex-start; min-width: 17rem; } }
+  .nota { margin-top: 1.25rem; color: var(--grigio); }
+  .passi { margin-top: clamp(4rem, 9vw, 7rem); }
+  .passi ol { display: grid; gap: 0; }
+  .passi li { padding-block: 1.35rem; border-top: 1px solid rgb(27 32 22 / .16); }
+  .passi h3 { font-size: clamp(1.7rem, 1.4rem + 1.4vw, 2.6rem); margin-bottom: .4rem; }
+  .passi p { margin: 0; color: var(--grigio); }
+  @media (min-width: 48rem) { .passi ol { grid-template-columns: repeat(3, 1fr); gap: 2.5rem; } }
 </style>

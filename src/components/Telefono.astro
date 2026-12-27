@@ -1,0 +1,20 @@
+---
+// Chiara esce dal telefono: la stessa foto due volte, allineata. Dentro lo schermo la stanza, sopra la cornice solo lei.
+// Lo schermo inquadra il 32% della larghezza e l'88% dell'altezza della foto. Altezza da fuori con --tel.
+import Ritaglio from './Ritaglio.astro';
+---
+<div class="telefono" aria-hidden="true">
+  <div class="schermo"><Ritaglio nome="stanza" sizes="(min-width: 60rem) 52rem, 120vw" /></div>
+  <div class="esce"><Ritaglio nome="apertura" sizes="(min-width: 60rem) 27rem, 62vw" /></div>
+  <div class="barra"><b></b></div>
+</div>
+<style>
+  .telefono { --b: calc(var(--tel) * .0145); --ph: calc(var(--tel) / .88); --pw: calc(var(--ph) * 1.3333); position: relative; height: var(--tel, 18rem); width: calc(var(--pw) * .32); }
+  .schermo { position: absolute; inset: 0; border: var(--b) solid #14170f; border-radius: calc(var(--tel) * .082); background: #14170f; overflow: clip; box-shadow: 0 2.2rem 2.6rem -1.4rem rgb(27 32 22 / .55); }
+  .schermo :global(.rit) { position: absolute; left: calc(var(--pw) * -.40 - var(--b)); top: calc(var(--ph) * -.12 - var(--b)); width: var(--pw); }
+  .telefono :global(img) { width: 100%; max-width: none; }
+  .esce { position: absolute; left: calc(var(--pw) * -.0693); top: calc(var(--ph) * .1351); width: calc(var(--pw) * .5127); }
+  .barra { position: absolute; left: 12%; right: 12%; top: 5%; height: 3px; border-radius: 3px; background: rgb(255 255 255 / .35); }
+  .barra b { display: block; width: 100%; height: 100%; border-radius: inherit; background: #fff; transform-origin: 0 50%; transform: scaleX(.38); }
+  @media (prefers-reduced-motion: no-preference) { .barra b { animation: scorre-video 40s linear infinite; } @keyframes scorre-video { from { transform: scaleX(.12); } to { transform: scaleX(1); } } }
+</style>

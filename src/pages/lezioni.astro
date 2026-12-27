@@ -1,14 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
-import PaginaTesta from '../components/PaginaTesta.astro';
 import Bottone from '../components/Bottone.astro';
 import DaCliente from '../components/DaCliente.astro';
 import Domande from '../components/Domande.astro';
-import Foto from '../components/Foto.astro';
+import PaginaTesta from '../components/PaginaTesta.astro';
+import Ritaglio from '../components/Ritaglio.astro';
 import lezioni from '../data/lezioni.json';
-import { waLezioni } from '../config/contatti';
+import { waLezioni, wa } from '../config/contatti';
 import { conPayhip } from '../config/payhip';
 import { luogo } from '../config/seo';
+const pose = ['corvo', 'laterale', 'verticale'] as const, h = [.62, .92, 1], tinte = ['salvia', 'nebbia', 'sabbia'];
 const faq = [
   { d: 'Dove si fa yoga ad Alba con Ribellula?', r: 'Le lezioni dal vivo si tengono ad Alba (CN), da Lyra Benessere & Saune. Puoi praticare anche a casa tua con la videoteca online di lezioni registrate.' },
   { d: 'Che differenza c\'è tra Ashtanga e Yoga 360?', r: 'L\'Ashtanga è una sequenza dinamica guidata dal respiro, fatta di forza, concentrazione e continuità. Lo Yoga 360 è una pratica completa che unisce movimento, respiro e ascolto.' },
@@ -24,54 +25,48 @@ const dati = { '@context': 'https://schema.org', '@graph': [
 ---
 <Base titolo="Lezioni" descrizione="Lezioni di yoga ad Alba e online con Chiara Cortese: Ashtanga, Yoga 360, Aerial yoga.">
   <Fragment slot="head"><script type="application/ld+json" set:html={JSON.stringify(dati)} /></Fragment>
-  <PaginaTesta titolo="Pratica" accento="con me." seo="lezioni di yoga ad Alba" foto="lezioni" intro="Lezioni di yoga dal vivo ad Alba (CN), da Lyra Benessere & Saune." />
+  <PaginaTesta parola="Alba" tinta="salvia" scena="lezioni" titolo="Lezioni di yoga ad Alba." intro="Tre giorni a settimana, da Lyra Benessere & Saune. Dal vivo, con Chiara.">
+    <div slot="figura" class="alta"><i style="left:-5%;width:32%"></i><i style="left:70%;width:36%;bottom:.5%"></i><Ritaglio nome="alta" subito alt="Chiara in piedi, le gambe aperte e le braccia tese verso l'alto" sizes="(min-width: 60rem) 20rem, 48vw" /></div>
+    <Bottone href={waLezioni} esterno forte>Prenota su WhatsApp</Bottone>
+  </PaginaTesta>
 
-  <section class="sezione beige settimana" aria-labelledby="t-sett">
-    <div class="wrap">
-      <h2 id="t-sett" class="rivela">Tre giorni a settimana.</h2>
-      <ol>
-        {lezioni.map((l) => (
-          <li class="rivela">
-            <p class="giorno">{l.giorno}</p>
-            <div>
-              <h3>{l.nome}</h3>
-              <p>{l.descrizione}</p>
-            </div>
-            <p class="ora">{l.orario || 'Chiedimi l\'orario'}</p>
-          </li>
-        ))}
-      </ol>
-      <div class="prenota rivela">
-        <div class="tondo" aria-hidden="true"><Foto ruolo="pratica-dal-vivo" decorativa riempi sizes="9rem" /></div>
-        <p>Scrivimi quale giorno ti interessa. Ti rispondo io, con prezzi e disponibilità. <DaCliente cosa="prezzi lezioni, orario Aerial yoga, indirizzo completo" /></p>
-        <Bottone href={waLezioni} esterno forte>Prenota su WhatsApp</Bottone>
-      </div>
-      <DaCliente cosa="lezioni online dal vivo: esistono? giorni, orari, piattaforma" />
-    </div>
+  <section class="tre" aria-label="Le lezioni della settimana">
+    {lezioni.map((l, i) => (
+      <article class="lez rivela" style={`--c:var(--${tinte[i]})`}>
+        <div class="posa" aria-hidden="true" style={`--h:${h[i]}`}><p class="parolona"><span>{l.giorno.slice(0, 3)}</span></p><div class="fig"><i></i><Ritaglio nome={pose[i]} sizes="(min-width: 60rem) 20rem, 60vw" /></div></div>
+        <div class="dati">
+          <h2>{l.nome}</h2>
+          <p class="quando">{l.giorno}{l.orario && `, ${l.orario}`}</p>
+          <p>{l.descrizione}</p>
+          <a class="vai" href={wa(`Ciao Chiara, vorrei provare ${l.nome} (${l.giorno.toLowerCase()}).`)} rel="noopener">{l.orario ? 'Prenota' : 'Chiedi l\'orario'} <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+    ))}
   </section>
+  <DaCliente cosa="orario Aerial yoga, prezzi lezioni, indirizzo completo, lezioni online dal vivo" />
 
-  <section class="foglio sezione faq" aria-labelledby="t-faq">
-    <div class="wrap due">
-      <h2 id="t-faq" class="rivela">Prima di iniziare.</h2>
-      <Domande voci={faq} />
-    </div>
+  <section class="wrap due" aria-labelledby="t-faq">
+    <h2 id="t-faq" class="rivela">Prima di iniziare.</h2>
+    <Domande voci={faq} />
   </section>
 </Base>
 <style>
-  .settimana h2 { font-size: clamp(2.4rem, 1.2rem + 4.4vw, 5.4rem); line-height: .98; letter-spacing: -.02em; margin: 0 0 clamp(2rem, 4vw, 3.5rem); }
-  ol { list-style: none; margin: 0; padding: 0; }
-  li { display: grid; gap: .6rem 2.5rem; padding-block: clamp(1.75rem, 3.5vw, 2.75rem); border-top: 1px solid color-mix(in srgb, var(--bosco) 26%, transparent); }
-  li:last-child { border-bottom: 1px solid color-mix(in srgb, var(--bosco) 26%, transparent); }
-  @media (min-width: 56rem) { li { grid-template-columns: 1fr 1.6fr 9rem; align-items: baseline; } }
-  .giorno { margin: 0; font: 400 clamp(2.2rem, 1.6rem + 2.4vw, 3.8rem)/1 var(--font-titoli); font-variation-settings: 'opsz' 40; letter-spacing: -.02em; color: var(--terra); }
-  h3 { margin: 0 0 .5rem; font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); }
-  li div p { margin: 0; max-width: 40ch; }
-  .ora { margin: 0; font-weight: 700; font-size: 1.15rem; color: var(--bosco); font-variant-numeric: tabular-nums; }
-  @media (min-width: 56rem) { .ora { text-align: right; } }
-  .prenota { display: grid; gap: 1.5rem 2rem; justify-items: start; align-items: center; margin-top: clamp(2.5rem, 5vw, 4rem); }
-  .prenota p { margin: 0; max-width: 34ch; font-size: 1.15rem; }
-  @media (min-width: 56rem) { .prenota { grid-template-columns: auto 1fr auto; } }
-  .tondo { width: 6.5rem; aspect-ratio: 1; border-radius: 50%; overflow: clip; }
-  .tondo :global(img) { object-position: 50% 30%; }
-  .faq { background: var(--carta); }
+  .alta { position: absolute; left: 50%; bottom: 3.2rem; height: min(78%, 31rem); translate: -46% 0; }
+  .alta :global(.rit), .alta :global(img) { height: 100%; width: auto; max-width: none; }
+  .alta i, .fig i { position: absolute; bottom: -1.2%; height: 5.5%; border-radius: 50%; background: radial-gradient(closest-side, rgb(27 32 22 / .45), rgb(27 32 22 / .14) 60%, transparent); }
+  @media (min-width: 60rem) { .alta { height: 79%; bottom: 5.5rem; } }
+  .tre { display: grid; gap: .75rem; width: min(100% - 1.5rem, 83rem); margin: clamp(3.5rem, 8vw, 6.5rem) auto 0; }
+  @media (min-width: 60rem) { .tre { grid-template-columns: repeat(3, 1fr); } }
+  .lez { display: grid; grid-template-rows: auto 1fr; border-radius: var(--giro); background: #fff; overflow: clip; }
+  .posa { position: relative; display: grid; justify-items: center; align-items: end; height: 21rem; padding-bottom: 1.35rem; background: linear-gradient(color-mix(in oklab, var(--c) 82%, #8d9384), var(--c) 50%, #fff); }
+  .posa > * { grid-area: 1 / 1; }
+  .posa .parolona { align-self: start; margin-top: 1.6rem; font-size: 9.5rem; }
+  .fig { position: relative; height: calc(17.5rem * var(--h)); }
+  .fig :global(.rit), .fig :global(img) { height: 100%; width: auto; max-width: none; }
+  .fig i { left: 0; width: 80%; }
+  .dati { display: grid; align-content: start; justify-items: start; gap: .5rem; padding: .5rem 1.5rem 1.5rem; }
+  .dati h2 { font-size: clamp(2rem, 1.7rem + 1vw, 2.6rem); }
+  .dati p { margin: 0; line-height: 1.42; }
+  .quando { font-weight: 600; }
+  .dati p:not(.quando) { color: var(--grigio); margin-bottom: .5rem; }
 </style>

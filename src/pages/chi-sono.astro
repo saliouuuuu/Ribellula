@@ -1,43 +1,37 @@
 ---
 import Base from '../layouts/Base.astro';
-import PaginaTesta from '../components/PaginaTesta.astro';
 import DaCliente from '../components/DaCliente.astro';
-import Foto from '../components/Foto.astro';
-import Ritratto from '../components/Ritratto.astro';
+import Inchiostro from '../components/Inchiostro.astro';
+import PaginaTesta from '../components/PaginaTesta.astro';
+import Ritaglio from '../components/Ritaglio.astro';
+const giorni = [
+  { n: 'giorno-vigna', alt: 'Chiara seduta di spalle in una vigna, con le colline davanti' },
+  { n: 'giorno-ulivo', alt: 'Chiara appoggiata a un ulivo, con gli occhi chiusi' },
+  { n: 'giorno-cielo', alt: 'Chiara in torsione, con le mani giunte e lo sguardo verso il cielo' },
+  { n: 'giorno-mare', alt: 'Chiara seduta su uno scoglio, con il viso al sole' },
+  { n: 'giorno-filari', alt: 'Chiara cammina tra i filari al tramonto' },
+] as const;
 ---
 <Base titolo="Chi sono" descrizione="Chiara Cortese: yoga, movimento e somatica ad Alba e online.">
-  <PaginaTesta titolo="Ciao, sono" accento="Chiara." seo="Chiara Cortese, insegnante di yoga ad Alba" foto="chi-sono" />
-  <section class="sezione beige io">
-    <div class="wrap griglia">
-      <Ritratto />
-      <div class="testo">
-        <p class="grande rivela">Insegno yoga e movimento ad Alba, dal vivo e online.</p>
-        <p class="rivela">Unisco la pratica all'anatomia, alle neuroscienze e all'ayurveda, per capire come sentiamo, come rispondiamo e dove lasciare andare la tensione che non serve.</p>
-        <DaCliente cosa="storia di Chiara, percorso" /> <DaCliente cosa="formazione e certificazioni reali" />
-      </div>
-    </div>
+  <PaginaTesta parola="Chiara" calda scena="chi-sono" titolo="Ciao, sono Chiara." intro="Insegno yoga e movimento ad Alba, dal vivo e online.">
+    <div slot="figura" class="lei"><i></i><Ritaglio nome="sorriso" subito alt="Chiara Cortese in piedi, sorride" sizes="(min-width: 60rem) 11rem, 28vw" /></div>
+  </PaginaTesta>
+  <section class="wrap perche" aria-label="Come lavoro">
+    <Inchiostro righe={['Unisco la pratica all\'anatomia, alle neuroscienze e all\'ayurveda,', 'per capire come sentiamo, come rispondiamo e dove lasciare andare la tensione che non serve.']} />
+    <DaCliente cosa="storia di Chiara, percorso, formazione e certificazioni" />
   </section>
-  <section class="foglio limite" aria-labelledby="t-limite">
-    <div class="fondo" aria-hidden="true"><Foto ruolo="dettaglio-ala" riempi decorativa sizes="100vw" class="scorre" /></div>
-    <div class="wrap">
-      <h2 id="t-limite" class="rivela">Ci sono limiti che appartengono al corpo. <em>E limiti che iniziano molto prima.</em></h2>
-      <p class="rivela">Davanti a qualcosa di difficile, il cervello non aspetta di scoprire cosa succederà: prova a prevederlo.</p>
-      <p class="rivela"><a class="vai chiaro" href="/lezioni">Vieni a praticare <span aria-hidden="true">→</span></a></p>
-    </div>
-  </section>
+  <section class="giorni" aria-label="Chiara, fuori dal tappetino" tabindex="0"><ul>{giorni.map((g) => <li><Ritaglio nome={g.n} alt={g.alt} sizes="(min-width: 60rem) 30rem, 76vw" /></li>)}</ul></section>
 </Base>
 <style>
-  .io { overflow-x: clip; padding-bottom: clamp(8rem, 13vw, 12rem); }
-  .griglia { display: grid; gap: clamp(3.5rem, 7vw, 6rem); align-items: center; }
-  @media (min-width: 60rem) { .griglia { grid-template-columns: 7fr 5fr; } }
-  .grande { font: 400 clamp(1.8rem, 1.3rem + 2vw, 3rem)/1.12 var(--font-titoli); font-variation-settings: 'opsz' 28; letter-spacing: -.015em; color: var(--bosco); text-wrap: balance; }
-  .testo p:not(.grande) { font-size: clamp(1.15rem, 1.05rem + .4vw, 1.35rem); }
-  /* l'ala della libellula, da vicino: il nome del sito come fondo */
-  .limite { z-index: 2; isolation: isolate; overflow: clip; background: #10130d; color: var(--carta); padding-block: clamp(7rem, 14vw, 12rem) clamp(8rem, 15vw, 13rem); }
-  .fondo { position: absolute; inset: 0; z-index: -1; overflow: clip; }
-  .fondo :global(.foto) { --da: -6%; --a: 6%; --s0: 1.14; --s1: 1.14; }
-  .fondo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(10 14 9 / .88), rgb(10 14 9 / .55) 60%, rgb(10 14 9 / .3)); }
-  .limite h2 { color: var(--carta); font-size: clamp(2.2rem, 1.2rem + 3.8vw, 4.8rem); line-height: 1.02; letter-spacing: -.02em; max-width: 17ch; margin: 0 0 1.75rem; }
-  .limite h2 em { color: var(--ambra); font-weight: 300; }
-  .limite p { font-size: clamp(1.15rem, 1rem + .5vw, 1.4rem); max-width: 32rem; }
+  .lei { position: absolute; left: 50%; bottom: 3rem; height: min(82%, 33rem); translate: -50% 0; }
+  .lei :global(.rit), .lei :global(img) { height: 100%; width: auto; max-width: none; }
+  .lei i { position: absolute; left: -12%; bottom: -1%; width: 118%; height: 3.6%; border-radius: 50%; background: radial-gradient(closest-side, rgb(27 32 22 / .45), rgb(27 32 22 / .14) 60%, transparent); }
+  @media (min-width: 60rem) { .lei { height: 79%; bottom: 5.25rem; } }
+  .perche { padding-top: clamp(4.5rem, 10vw, 8rem); }
+  /* si sfoglia con il dito, una foto alla volta */
+  .giorni { margin-top: clamp(4rem, 9vw, 7rem); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: .75rem; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .giorni::-webkit-scrollbar { display: none; }
+  .giorni ul { display: flex; gap: .75rem; width: max-content; padding-inline: .75rem; }
+  .giorni li { flex: none; width: min(78vw, 30rem); aspect-ratio: 3 / 4; scroll-snap-align: start; border-radius: var(--giro); overflow: clip; }
+  .giorni :global(.rit), .giorni :global(img) { width: 100%; height: 100%; object-fit: cover; }
 </style>

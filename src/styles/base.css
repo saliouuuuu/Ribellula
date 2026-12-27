@@ -1,105 +1,79 @@
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-padding-top: 5rem; scroll-behavior: smooth; }
-body {
-  margin: 0;
-  background: var(--carta);
-  color: var(--inchiostro);
-  font: 400 var(--t-testo)/1.6 var(--font-testo);
-  overflow-wrap: break-word;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-}
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 5.5rem; background: var(--luce); }
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--luce); color: var(--ink); font: 420 var(--t-testo)/1.55 var(--font); letter-spacing: -.006em; overflow-wrap: break-word; -webkit-font-smoothing: antialiased; }
 main { flex: 1; }
-img, svg { max-width: 100%; display: block; }
+img, svg { display: block; max-width: 100%; }
+h1, h2, h3 { margin: 0; font-weight: 620; letter-spacing: -.038em; line-height: 1; text-wrap: balance; color: inherit; }
+h1, h2 { font-size: var(--t-2); }
+h3 { font-size: var(--t-3); line-height: 1.08; letter-spacing: -.03em; }
+p { margin: 0 0 1em; max-width: 62ch; text-wrap: pretty; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2.5px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
 
-h1, h2, h3 {
-  font-family: var(--font-titoli);
-  font-variation-settings: 'opsz' 40;
-  font-weight: 400;
-  line-height: 1.05;
-  letter-spacing: -0.01em;
-  margin: 0 0 .5em;
-  text-wrap: balance;
-  color: var(--bosco);
-}
-h1 { font-size: var(--t-h1); }
-h2 { font-size: var(--t-h2); }
-h3 { font-size: var(--t-h3); line-height: 1.2; }
-p { margin: 0 0 1em; max-width: var(--misura); text-wrap: pretty; }
-em, i { font-style: italic; } /* il corsivo solo per singole parole d'accento */
-
-a { color: var(--terra); text-underline-offset: .2em; text-decoration-thickness: 1px; }
-a:hover { color: var(--bosco); }
-:focus-visible { outline: 3px solid var(--bosco); outline-offset: 3px; border-radius: 2px; }
-.scuro :focus-visible { outline-color: var(--ambra); }
-
-.wrap { width: min(100% - 2 * var(--gutter), 78rem); margin-inline: auto; }
-.sezione { padding-block: var(--spazio); }
-.scuro { background: var(--bosco); color: var(--carta); }
-.scuro h1, .scuro h2, .scuro h3 { color: var(--carta); }
-.scuro a { color: var(--ambra); }
-.beige { background: var(--beige); }
-
-.accento { font-style: italic; }
-.da-cliente { background: color-mix(in srgb, var(--ambra) 28%, transparent); padding: 0 .3em; border-radius: 3px; font-size: .92em; }
-.scuro .da-cliente { background: color-mix(in srgb, var(--ambra) 22%, transparent); }
-
+.wrap { width: min(100% - 2 * var(--gutter), 80rem); margin-inline: auto; }
 .solo-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.salta { position: absolute; left: 1rem; top: -4rem; z-index: 200; background: var(--bosco); color: var(--carta); padding: .6rem 1rem; }
+.salta { position: absolute; left: 1rem; top: -5rem; z-index: 200; padding: .7rem 1.1rem; border-radius: 99px; background: var(--ink); color: #fff; }
 .salta:focus { top: 1rem; }
+.da-cliente { padding: 0 .35em; border-radius: 4px; background: #f2d98a; color: #3b2c00; font-size: .85em; }
 
-/* ---------- MOVIMENTO: una lingua sola ----------
-   Tutto sale dal basso, con la stessa curva e la stessa distanza; chi sta insieme entra a passo sfalsato (--i lo mette lo script in Base).
-   .rivela = entra una volta. .scorre = profondità legata allo scroll: un'unica animazione, cambiano solo partenza e arrivo (--da, --a, --s0, --s1).
-   Nota: i contenitori devono avere overflow: clip, non hidden, altrimenti la profondità non si lega alla pagina. */
+/* link con freccia, uguale ovunque */
+.vai { display: inline-flex; align-items: baseline; gap: .4em; padding-block: .35rem; color: inherit; font-weight: 600; text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 calc(100% - .2rem) / 100% 1px no-repeat; transition: background-size .5s var(--ease); }
+.vai span { display: inline-block; transition: transform .5s var(--ease); }
+@media (hover: hover) { .vai:hover { background-size: 0 1px; background-position: 100% calc(100% - .2rem); } .vai:hover span { transform: translateX(.3em); } }
+
+/* PAROLONA: la parola bianca enorme dietro alle figure, che in basso si perde nella nebbia. È sempre un disegno: il titolo vero è un altro testo */
+.parolona { margin: 0; max-width: none; color: #fff; font-weight: 700; line-height: .74; letter-spacing: -.055em; white-space: nowrap; text-align: center; user-select: none; pointer-events: none; }
+.parolona span { display: inline-block; padding: .08em .06em .26em .03em; color: transparent; background: linear-gradient(#fff 46%, rgb(255 255 255 / .04) 88%); -webkit-background-clip: text; background-clip: text; }
+
+/* due colonne: titolo che resta fermo, contenuto che scorre */
+.due { display: grid; gap: 1.75rem 4rem; padding-top: clamp(4.5rem, 10vw, 8rem); }
+.due > h2 { font-size: var(--t-1); letter-spacing: -.05em; }
+@media (min-width: 60rem) { .due { grid-template-columns: 1fr 1.35fr; align-items: start; } .due > h2 { position: sticky; top: 6rem; } }
+
+/* PAVIMENTO: un banco di nebbia che in basso diventa bianco pieno. Copre la base delle scene, sopra ci sta il testo */
+.pavimento { --hf: 17rem; --wf: max(140vw, 60rem); position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--pav, 0rem) + var(--hf) * .74); pointer-events: none; }
+.pavimento .nebbia { top: 0; left: calc(50% - var(--wf) / 2); width: var(--wf); height: var(--hf); }
+.pavimento :is(.nebbia-m, .rit, img) { height: 100%; }
+.pavimento::after { content: ''; position: absolute; inset: calc(var(--hf) * .8) 0 -1px; background: linear-gradient(rgb(243 244 240 / 0), var(--luce) calc(var(--hf) * .16)); }
+
+/* ---------- MOVIMENTO ----------
+   .rivela  entra una volta quando arriva a schermo; chi sta insieme entra a passo sfalsato (--i lo mette lo script in Base).
+   .pin     tiene ferma una .scena alta uno schermo mentre si scorre; ogni figlio .s si sposta da qui a (--x, --y, --k, --o) con l'avanzamento.
+   .scorre  profondità mentre un elemento attraversa lo schermo, da --da ad --a.
+   Tutto è legato allo scroll dal browser (animation-timeline); dove non c'è ci pensa src/scripts/regia.ts con --p. */
 .js .rivela { opacity: 0; transform: translate3d(0, var(--salto), 0); transition: opacity var(--tempo) var(--ease), transform var(--tempo) var(--ease); transition-delay: calc(var(--i, 0) * var(--passo)); }
 .js .rivela.visto { opacity: 1; transform: none; }
 
+.scena { position: relative; height: 100svh; overflow: clip; isolation: isolate; }
+.s { --x: 0px; --y: 0px; --k: 1; --o: 1; }
 .scorre { --da: 0rem; --a: 0rem; --s0: 1; --s1: 1; }
-@media (prefers-reduced-motion: no-preference) {
-  .js .scorre { animation-name: scorre; animation-duration: 1s; animation-timing-function: linear; animation-fill-mode: both; animation-play-state: paused; will-change: transform; }
-  @supports (animation-timeline: view()) {
-    .js .scorre { animation-duration: auto; animation-play-state: running; animation-timeline: view(); animation-range: cover 0% cover 100%; }
-  }
-}
+@keyframes s { to { transform: translate3d(var(--x), var(--y), 0) scale(var(--k)); opacity: var(--o); } }
 @keyframes scorre { from { transform: translate3d(0, var(--da), 0) scale(var(--s0)); } to { transform: translate3d(0, var(--a), 0) scale(var(--s1)); } }
-/* il respiro degli oggetti sospesi: uguale per tutti, sfasato con --d */
-.sospeso { animation: sospeso 8s ease-in-out var(--d, 0s) infinite alternate; }
-@keyframes sospeso { from { transform: translate3d(0, -.55rem, 0) rotate(-1.4deg); } to { transform: translate3d(0, .55rem, 0) rotate(1.4deg); } }
-
-/* FOGLIO: ogni blocco importante sale come un foglio sopra quello prima, sempre con lo stesso bordo */
-.foglio { position: relative; z-index: 2; margin-top: calc(-1 * var(--piega)); border-radius: var(--piega) var(--piega) 0 0; box-shadow: 0 -1.8rem 3.6rem -1.8rem rgb(10 14 9 / .38); }
-
-/* da una pagina all'altra: la vecchia si posa, la nuova sale, la testata resta ferma */
+@keyframes sospeso { from { transform: translate3d(0, -.4rem, 0); } to { transform: translate3d(0, .4rem, 0); } }
+.js .pin { position: relative; height: var(--corsa, 170svh); }
+.js .pin > .scena { position: sticky; top: 0; }
 @media (prefers-reduced-motion: no-preference) {
+  .js :is(.s, .scorre) { animation-duration: 1s; animation-timing-function: linear; animation-fill-mode: both; animation-play-state: paused; animation-delay: calc(var(--p, 0) * -1s); will-change: transform; }
+  .js .s { animation-name: s; }
+  .js .scorre { animation-name: scorre; }
+  @supports (animation-timeline: view()) {
+    .js .pin { view-timeline: --pin block; view-timeline-inset: 0px; }
+    .js :is(.s, .scorre) { animation-duration: auto; animation-play-state: running; animation-delay: 0s; }
+    .js .s { animation-timeline: --pin; animation-range: contain 0% contain 100%; }
+    .js .scorre { animation-timeline: view(block 0px); animation-range: cover 0% cover 100%; }
+  }
   @view-transition { navigation: auto; }
   .testata { view-transition-name: testata; }
-  ::view-transition-old(root) { animation: pagina-via .3s var(--ease) both; }
-  ::view-transition-new(root) { animation: pagina-entra .7s var(--ease) both; }
+  ::view-transition-old(root) { animation: pagina-via .28s var(--ease) both; }
+  ::view-transition-new(root) { animation: pagina-entra .6s var(--ease) both; }
+  ::view-transition-group(*) { animation-duration: .7s; animation-timing-function: cubic-bezier(.22, .7, .2, 1); }
   @keyframes pagina-via { to { opacity: 0; } }
-  @keyframes pagina-entra { from { opacity: 0; transform: translate3d(0, 1.5rem, 0); } }
+  @keyframes pagina-entra { from { opacity: 0; } }
 }
-
 @media (prefers-reduced-motion: reduce) {
-  .js .rivela { opacity: 1; transform: none; transition: none; }
-  .sospeso { animation: none; }
   html { scroll-behavior: auto; }
+  .js .pin { height: auto; }
+  .js .rivela { opacity: 1; transform: none; transition: none; }
 }
-
-/* titolo a sinistra che resta fermo, contenuto a destra che scorre */
-.due { display: grid; gap: 2rem 4rem; }
-.due > h2 { margin: 0; line-height: .98; letter-spacing: -.02em; font-size: clamp(2.4rem, 1.2rem + 4vw, 4.8rem); }
-@media (min-width: 60rem) { .due { grid-template-columns: 1fr 1.5fr; align-items: start; } .due > h2 { position: sticky; top: 8rem; } }
-
-/* freccia-link, uguale ovunque */
-.vai { display: inline-flex; gap: .45rem; align-items: baseline; color: var(--bosco); text-decoration: none; font-weight: 700; letter-spacing: .01em; border-bottom: 1px solid color-mix(in srgb, currentColor 55%, transparent); padding-bottom: .15rem; transition: color .4s var(--ease), border-color .4s var(--ease); }
-.vai span { display: inline-block; transition: transform .4s var(--ease); }
-.vai:hover { color: var(--terra); }
-.vai:hover span { transform: translateX(.3rem); }
-.vai.giu:hover span { transform: translateY(.25rem); }
-.scuro .vai, .vai.chiaro { color: var(--carta); }
-.scuro .vai:hover, .vai.chiaro:hover { color: var(--ambra); }
-
-/* grana di carta: toglie l'effetto piatto dei fondi pieni */
-body::after { content: ''; position: fixed; inset: 0; z-index: 70; pointer-events: none; background: url(/img/grana.png); opacity: .5; }

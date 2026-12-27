@@ -1,0 +1,51 @@
+---
+// Il fregio: le posizioni di Chiara scorrono in orizzontale mentre si scende, ognuna davanti alla sua disciplina.
+// h = altezza rispetto alla figura in piedi. ombre = [sinistra %, larghezza %, altezza da terra %] dove il corpo tocca.
+import Ritaglio from './Ritaglio.astro';
+const passi = [
+  { n: 'affondo', p: 'Yoga', h: .67, alt: 'Chiara in affondo, con la schiena inarcata', ombre: [[-2, 22, 0], [44, 58, 0]] },
+  { n: 'laterale', p: 'Movimento', h: 1, alt: 'Chiara in appoggio su una mano, con una gamba tesa verso l\'alto', ombre: [[-3, 20, 1], [80, 24, 0]] },
+  { n: 'spaccata', p: 'Somatica', h: .5, alt: 'Chiara in spaccata, con lo sguardo verso l\'alto', ombre: [[1, 98, 0]] },
+  { n: 'mezzaluna', p: 'Anatomia', h: 1.02, alt: 'Chiara in equilibrio su una gamba, con una mano a terra', ombre: [[-3, 22, 8], [62, 28, 0]] },
+  { n: 'testa', p: 'Neuroscienze', h: .76, alt: 'Chiara in verticale sulla testa, con le gambe raccolte', ombre: [[4, 34, 0], [34, 62, 4]] },
+  { n: 'verticale', p: 'Ayurveda', h: 1.24, alt: 'Chiara in verticale sulle mani, con le gambe aperte', ombre: [[9, 24, 2], [39, 24, 0]] },
+] as const;
+---
+<section class="pin pin-seq" data-seq aria-label="Le discipline che unisco">
+  <div class="scena seq">
+    <ol class="s fregio" data-fregio>
+      {passi.map((v) => (
+        <li style={`--h:${v.h}`}>
+          <p class="parolona"><span>{v.p}</span></p>
+          <div class="figura">
+            {v.ombre.map(([l, w, b]) => <i style={`left:${l}%;width:${w}%;bottom:${b}%`}></i>)}
+            <Ritaglio nome={v.n} alt={v.alt} sizes="(min-width: 60rem) 34rem, 80vw" />
+          </div>
+        </li>
+      ))}
+    </ol>
+    <div class="wrap seq-testo"><p>Unisco la pratica all'anatomia, alle neuroscienze e all'ayurveda, per capire come sentiamo, come rispondiamo e dove lasciare andare la tensione che non serve.</p></div>
+  </div>
+</section>
+<style>
+  .pin-seq { --corsa: 300svh; }
+  .seq { --uh: min(53svh, 34rem); --terra: 12.5rem; min-height: 35rem; background: linear-gradient(var(--luce), #ccd1c7 26%, #dfe2db 52%, #f0f1ed calc(100% - var(--terra) + 1rem), var(--luce)); }
+  .fregio { position: absolute; left: 0; bottom: var(--terra); display: flex; align-items: flex-end; gap: clamp(2.5rem, 9vw, 8rem); width: max-content; padding-inline: 24vw; --x: calc(-100% + 100vw); }
+  li { position: relative; display: grid; justify-items: center; align-items: end; flex: none; }
+  li > * { grid-area: 1 / 1; }
+  .parolona { font-size: calc(var(--uh) * .31); margin-bottom: calc(var(--uh) * .46); }
+  .figura { position: relative; height: calc(var(--uh) * var(--h)); }
+  .figura :global(.rit), .figura :global(img) { height: 100%; width: auto; max-width: none; }
+  .figura i { position: absolute; height: calc(var(--uh) * .075); translate: 0 52%; border-radius: 50%; background: radial-gradient(closest-side, rgb(27 32 22 / .5), rgb(27 32 22 / .17) 55%, transparent); }
+  .seq-testo { position: absolute; left: 0; right: 0; bottom: max(1.75rem, 4svh); }
+  .seq-testo p { margin: 0; max-width: 34em; font-size: clamp(1.0625rem, 1rem + .35vw, 1.3rem); line-height: 1.45; }
+  @media (min-width: 60rem) { .seq { --terra: 9.5rem; --uh: min(56svh, 36rem); } }
+  /* senza scorrimento animato il fregio si sfoglia con il dito */
+  @media (prefers-reduced-motion: reduce) { .seq { overflow-x: auto; } .seq-testo { position: sticky; left: 0; top: 80svh; } }
+</style>
+<script>
+  import { segui } from '../scripts/regia';
+  // la corsa della scena dipende da quanto è lungo il fregio: così un dito verso l'alto lo sposta sempre della stessa misura
+  const pin = document.querySelector<HTMLElement>('[data-seq]'), f = document.querySelector<HTMLElement>('[data-fregio]');
+  if (pin && f) { let w0 = 0; segui(() => {}, ({ vw, vh }) => { const w = Math.round(vh + Math.max(0, f.offsetWidth - vw) * (vw < 960 ? .82 : .72)); if (Math.abs(w - w0) > 30) { w0 = w; pin.style.setProperty('--corsa', w + 'px'); } }); }
+</script>

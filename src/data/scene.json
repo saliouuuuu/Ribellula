@@ -1,0 +1,266 @@
+{
+ "roccia": {
+  "dir": "foto",
+  "w": 2800,
+  "h": 1415,
+  "larghezze": [
+   900,
+   1500,
+   2400
+  ]
+ },
+ "alta": {
+  "dir": "foto",
+  "w": 1461,
+  "h": 2824,
+  "larghezze": [
+   420,
+   800
+  ]
+ },
+ "arco": {
+  "dir": "foto",
+  "w": 2100,
+  "h": 1238,
+  "larghezze": [
+   800,
+   1500
+  ]
+ },
+ "affondo": {
+  "dir": "foto",
+  "w": 1455,
+  "h": 1002,
+  "larghezze": [
+   600,
+   1100
+  ]
+ },
+ "spaccata": {
+  "dir": "foto",
+  "w": 2403,
+  "h": 940,
+  "larghezze": [
+   800,
+   1500
+  ]
+ },
+ "laterale": {
+  "dir": "foto",
+  "w": 1538,
+  "h": 1559,
+  "larghezze": [
+   600,
+   1100
+  ]
+ },
+ "mezzaluna": {
+  "dir": "foto",
+  "w": 1073,
+  "h": 1675,
+  "larghezze": [
+   420,
+   800
+  ]
+ },
+ "testa": {
+  "dir": "foto",
+  "w": 1056,
+  "h": 1608,
+  "larghezze": [
+   320,
+   620
+  ]
+ },
+ "verticale": {
+  "dir": "foto",
+  "w": 1247,
+  "h": 2330,
+  "larghezze": [
+   420,
+   800
+  ]
+ },
+ "guerriero": {
+  "dir": "foto",
+  "w": 1413,
+  "h": 1068,
+  "larghezze": [
+   240,
+   480
+  ]
+ },
+ "ulivi": {
+  "dir": "foto",
+  "w": 8184,
+  "h": 6138,
+  "larghezze": [
+   800,
+   1400,
+   2200
+  ]
+ },
+ "scoglio": {
+  "dir": "foto",
+  "w": 7955,
+  "h": 5966,
+  "larghezze": [
+   900,
+   1600,
+   2400
+  ]
+ },
+ "crinale": {
+  "dir": "scene",
+  "w": 3061,
+  "h": 807,
+  "larghezze": [
+   900,
+   1700,
+   2800
+  ]
+ },
+ "libellula-ali": {
+  "dir": "scene",
+  "w": 1817,
+  "h": 1363,
+  "larghezze": [
+   320,
+   640
+  ]
+ },
+ "libellula-corpo": {
+  "dir": "scene",
+  "w": 1817,
+  "h": 1363,
+  "larghezze": [
+   320,
+   640
+  ]
+ },
+ "luna": {
+  "dir": "scene",
+  "w": 1098,
+  "h": 1098,
+  "larghezze": [
+   360,
+   720
+  ]
+ },
+ "banco": {
+  "dir": "scene",
+  "w": 1800,
+  "h": 900,
+  "larghezze": [
+   1400
+  ]
+ },
+ "velo": {
+  "dir": "scene",
+  "w": 1800,
+  "h": 900,
+  "larghezze": [
+   1400
+  ]
+ },
+ "apertura": {
+  "dir": "foto",
+  "w": 1538,
+  "h": 1559,
+  "larghezze": [
+   500,
+   1000
+  ]
+ },
+ "stanza": {
+  "dir": "foto",
+  "w": 8004,
+  "h": 6003,
+  "larghezze": [
+   700,
+   1300
+  ]
+ },
+ "ulivi-figura": {
+  "dir": "foto",
+  "w": 2400,
+  "h": 1800,
+  "larghezze": [
+   800,
+   1400,
+   2200
+  ]
+ },
+ "sorriso": {
+  "dir": "foto",
+  "w": 721,
+  "h": 3179,
+  "larghezze": [
+   260,
+   520
+  ]
+ },
+ "ciao": {
+  "dir": "foto",
+  "w": 1135,
+  "h": 2324,
+  "larghezze": [
+   500,
+   1000
+  ]
+ },
+ "giorno-vigna": {
+  "dir": "foto",
+  "w": 6034,
+  "h": 8046,
+  "larghezze": [
+   600,
+   1000
+  ]
+ },
+ "giorno-ulivo": {
+  "dir": "foto",
+  "w": 5882,
+  "h": 7843,
+  "larghezze": [
+   600,
+   1000
+  ]
+ },
+ "giorno-mare": {
+  "dir": "foto",
+  "w": 5953,
+  "h": 7938,
+  "larghezze": [
+   600,
+   1000
+  ]
+ },
+ "giorno-cielo": {
+  "dir": "foto",
+  "w": 6142,
+  "h": 8189,
+  "larghezze": [
+   600,
+   1000
+  ]
+ },
+ "giorno-filari": {
+  "dir": "foto",
+  "w": 8173,
+  "h": 6130,
+  "larghezze": [
+   900,
+   1500
+  ]
+ },
+ "corvo": {
+  "dir": "foto",
+  "w": 1328,
+  "h": 1387,
+  "larghezze": [
+   420,
+   800
+  ]
+ }
+}

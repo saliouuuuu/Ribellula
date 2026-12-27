@@ -12,7 +12,7 @@ const minuti = Math.max(1, Math.round(parole / 200));
 const data = new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 'long', year: 'numeric' }).format(a.data.data);
 ---
 <Base titolo={a.data.titolo} descrizione={a.data.descrizione}>
-  <article class="sezione">
+  <article>
     <div class="wrap testo">
       <h1>{a.data.titolo}</h1>
       <p class="quando">{data}, {minuti} min di lettura</p>
@@ -22,7 +22,11 @@ const data = new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 'long', y
   </article>
 </Base>
 <style>
+  article { padding-top: 8.5rem; }
   .testo { max-width: 46rem; }
-  .quando { color: var(--terra); margin-bottom: 2.5rem; }
+  h1 { font-size: var(--t-1); letter-spacing: -.05em; margin-bottom: 1rem; }
+  .quando { color: var(--grigio); margin-bottom: 2.5rem; }
+  .testo :global(h2) { font-size: var(--t-3); margin: 2.5rem 0 .75rem; }
+  .testo :global(img) { border-radius: 1.5rem; }
   .fine { margin-top: 3rem; }
 </style>

@@ -1,0 +1,96 @@
+---
+// Fine di ogni pagina: sera. La luna vera di stanotte sorge dietro il crinale, sotto c'è il piede del sito.
+import { getCollection } from 'astro:content';
+import { contatti, waLezioni } from '../config/contatti';
+import { link, videoteca, conPayhip } from '../config/payhip';
+import Bottone from './Bottone.astro';
+import DaCliente from './DaCliente.astro';
+import Libellula from './Libellula.astro';
+import Nebbia from './Nebbia.astro';
+import Ritaglio from './Ritaglio.astro';
+const conAppunti = (await getCollection('appunti', (a) => !a.data.bozza)).length > 0;
+const anno = new Date().getFullYear();
+---
+<footer class="fine" data-fine>
+  <div class="sera">
+    <div class="wrap invito">
+      <h2 class="rivela">Pratica con me, ad Alba o a casa tua.</h2>
+      <div class="azioni rivela">
+        <Bottone href={waLezioni} esterno>Prenota una lezione</Bottone>
+        <a class="vai" href={videoteca} {...(link('negozio') ? { target: '_blank', rel: 'noopener' } : {})}>Entra nella videoteca <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <div class="paesaggio" aria-hidden="true">
+      <div class="luna scorre"><svg viewBox="-50 -50 100 100" focusable="false">
+        <defs><filter id="sfuma" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.1" /></filter><mask id="fase" maskUnits="userSpaceOnUse" x="-50" y="-50" width="100" height="100"><path data-fase fill="#fff" filter="url(#sfuma)" d="M0-49A49 49 0 1 1 0 49A49 49 0 1 1 0-49Z" /></mask></defs>
+        <image href="/img/scene/luna-720.avif" x="-50" y="-50" width="100" height="100" opacity=".14" /><image href="/img/scene/luna-720.avif" x="-50" y="-50" width="100" height="100" mask="url(#fase)" />
+      </svg></div>
+      <p class="parolona scorre f-parola"><span>Buona pratica</span></p>
+      <div class="terra scorre"><Ritaglio nome="crinale" sizes="(min-width: 48rem) 106vw, 170vw" /><div class="guerriero"><Ritaglio nome="guerriero" sizes="7rem" /></div></div>
+      <div class="pavimento"><Nebbia durata={44} /></div>
+    </div>
+  </div>
+  <div class="wrap piede">
+    <p class="stasera" data-stasera></p>
+    <a class="marca" href="/" aria-label="Ribellula, home"><Libellula cerchio={false} stella={false} />Ribellula</a>
+    <nav aria-label="Pagine"><ul>
+      <li><a href="/lezioni">Lezioni ad Alba</a></li><li><a href="/videoteca">Videoteca online</a></li><li><a href="/esperienze">Workshop ed eventi</a></li><li><a href="/chi-sono">Chi sono</a></li>{conAppunti && <li><a href="/appunti">Appunti</a></li>}
+    </ul></nav>
+    <nav aria-label="Contatti"><ul>
+      <li><a href={contatti.whatsapp.url} rel="noopener">WhatsApp</a></li><li><a href={contatti.instagram.url} rel="noopener">Instagram</a></li>{contatti.email && <li><a href={`mailto:${contatti.email}`}>{contatti.email}</a></li>}<li><a href="/contatti">Contatti</a></li>
+    </ul></nav>
+    <p class="legale">© {anno} Ribellula, Chiara Cortese. Lyra Benessere &amp; Saune, Alba (CN).{conPayhip && ' Pagamenti su Payhip.'} <a href="/privacy">Privacy</a> <a href="/cookie">Cookie</a> <DaCliente cosa="email, P.IVA e dati legali" /></p>
+  </div>
+</footer>
+<style>
+  .sera { position: relative; isolation: isolate; overflow: clip; padding-top: clamp(6rem, 14vw, 11rem); background: linear-gradient(var(--luce), #d6dad2 18%, #bac1bb 42%, #a7b0ad 62%, #bcc4bf 78%, var(--luce) 96%); }
+  .invito { position: relative; z-index: 3; display: grid; gap: 1.75rem; }
+  .invito h2 { font-size: var(--t-1); line-height: .98; letter-spacing: -.05em; max-width: 8.6em; }
+  .azioni { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; }
+  .paesaggio { position: relative; height: clamp(34rem, 150vw, 44rem); }
+  .luna { position: absolute; right: 6%; top: 1.5rem; width: clamp(9.5rem, 48vw, 21rem); --da: 11rem; --a: -4rem; }
+  .luna svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .f-parola { position: absolute; left: 0; right: 0; bottom: 17rem; font-size: min(15.4vw, 17rem); --da: 3rem; --a: -2rem; }
+  .terra { position: absolute; left: 50%; width: 270vw; margin-left: -135vw; bottom: -9vw; --da: 1.5rem; --a: -1.5rem; }
+  .guerriero { position: absolute; left: 43.6%; top: 41.4%; width: 4.2rem; transform: translate(-50%, -100%); }
+  .pavimento { --hf: 9.5rem; --pav: .5rem; }
+  .piede { position: relative; z-index: 3; display: grid; grid-template-columns: 1fr 1fr; gap: 1.75rem 1.5rem; padding-block: .5rem 1.75rem; }
+  .stasera { grid-column: 1 / -1; margin: 0; min-height: 1.5em; font-size: 1.15rem; font-weight: 500; letter-spacing: -.015em; }
+  .marca { grid-column: 1 / -1; display: inline-flex; align-items: center; gap: .3rem; font-weight: 700; font-size: 1.6rem; letter-spacing: -.045em; text-decoration: none; }
+  .marca :global(svg) { width: 2.6rem; height: 2.6rem; }
+  .piede li a { display: inline-block; padding-block: .5rem; text-decoration: none; font-weight: 500; }
+  .piede li a:hover { text-decoration: underline; }
+  .legale { grid-column: 1 / -1; margin: 0; padding-top: 1.25rem; border-top: 1px solid rgb(27 32 22 / .14); font-size: .9rem; color: var(--grigio); max-width: none; }
+  .legale a { display: inline-block; padding: .4rem .35rem; }
+  @media (min-width: 48rem) {
+    .paesaggio { height: clamp(36rem, 56vw, 56rem); margin-top: -10rem; }
+    .luna { right: 11%; top: 0; }
+    .f-parola { bottom: 24vw; }
+    .terra { width: 108vw; margin-left: -54vw; bottom: -3vw; }
+    .guerriero { width: 6.75rem; }
+    .pavimento { --hf: 13rem; --pav: 1rem; }
+    .piede { grid-template-columns: 1.6fr 1fr 1fr; align-items: start; padding-top: 0; }
+    .marca, .legale, .stasera { grid-column: auto; } .legale, .stasera { grid-column: 1 / -1; }
+  }
+</style>
+<script>
+  import { segui, ridotto } from '../scripts/regia';
+  // fase della luna: 0 nuova, .25 primo quarto, .5 piena. Riferimento: luna nuova del 6 gennaio 2000, 18:14 UTC
+  const T = 29.530588853, R = 49, fine = document.querySelector<HTMLElement>('[data-fine]');
+  if (fine) {
+    const via = fine.querySelector<SVGPathElement>('[data-fase]')!, scritta = fine.querySelector<HTMLElement>('[data-stasera]')!;
+    const oggi = (((Date.now() - Date.UTC(2000, 0, 6, 18, 14)) / 864e5 / T) % 1 + 1) % 1, lume = (p: number) => (1 - Math.cos(2 * Math.PI * p)) / 2;
+    const mostra = (p: number) => {
+      p = ((p % 1) + 1) % 1; const cresce = p <= .5, q = cresce ? p : 1 - p, c = Math.cos(2 * Math.PI * q), rx = Math.max(.01, Math.abs(c) * R).toFixed(2);
+      // lembo illuminato a destra quando cresce, a sinistra quando cala; il terminatore è mezza ellisse
+      const l = cresce ? 1 : 0, t = (c > 0) === cresce ? 0 : 1;
+      via.setAttribute('d', `M0 ${-R}A${R} ${R} 0 0 ${l} 0 ${R}A${rx} ${R} 0 0 ${t} 0 ${-R}Z`);
+    };
+    const al = (n: number) => ([1, 8, 11].includes(n) || (n > 79 && n < 90) ? `all'${n}` : `al ${n}`);
+    const N = ['nuova', 'crescente', 'al primo quarto', 'gibbosa crescente', 'piena', 'gibbosa calante', 'all\'ultimo quarto', 'calante'], i = Math.round(oggi * 8) % 8;
+    scritta.textContent = `Stasera la luna è ${N[i]}, illuminata ${al(Math.round(lume(oggi) * 100))}%.`;
+    mostra(oggi);
+    // sorgendo passa le fasi degli ultimi giorni e arriva a quella di stasera
+    if (!ridotto) { let su = 0; const l = fine.querySelector<HTMLElement>('.paesaggio')!; segui(({ s, vh }) => { const u = Math.min(1, Math.max(0, (s + vh - su) / (vh * .95))); mostra(oggi - .32 * (1 - u) * (1 - u)); }, () => { su = l.getBoundingClientRect().top + scrollY; }); }
+  }
+</script>

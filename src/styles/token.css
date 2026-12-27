@@ -1,36 +1,34 @@
-/* font di riserva con le metriche vicine ai font veri: evita lo spostamento quando arrivano */
-@font-face { font-family: 'DM Sans Riserva'; src: local('Arial'), local('Liberation Sans'), local('Helvetica'); size-adjust: 104%; ascent-override: 92%; descent-override: 29%; line-gap-override: 0%; }
-@font-face { font-family: 'Bodoni Riserva'; src: local('Georgia'), local('Times New Roman'), local('Liberation Serif'); size-adjust: 96%; ascent-override: 98%; descent-override: 25%; line-gap-override: 0%; }
+/* riserva con le stesse proporzioni di Mona Sans: quando arriva il carattere vero la pagina non si sposta */
+@font-face { font-family: 'Mona Riserva'; src: local('Arial'), local('Helvetica Neue'), local('Liberation Sans'); size-adjust: 103.9%; ascent-override: 104.9%; descent-override: 30.8%; line-gap-override: 0%; }
 
 :root {
-  --bosco: #1F3326;
-  --muschio: #4F5D2F;
-  --terra: #5A3E2B;
-  --legno: #8A5A3B;
-  --ocra: #C08A2E;
-  --ambra: #D9A441;
-  --beige: #EFE4D0;
-  --carta: #F6EFE3;
-  --inchiostro: #1B1A16;
-  --salmone: #CF9A7D; /* solo piccolo accento, da valutare a schermo */
-  --ala: linear-gradient(120deg, #3E8C84, #6B4E8C 45%, #D9A441);
+  /* luce: la pagina è nebbia bianca, le scene hanno un cielo un po' più scuro */
+  --luce: #f3f4f0;
+  --bianco: #fff;
+  --nebbia: #dde0d9;
+  --cielo: #c5cac1;
+  --ink: #1b2016;
+  --grigio: #50564a;
+  --muschio: #5d6c27;
+  --vino: #6b2036;
+  /* schede */
+  --salvia: #ced6c1;
+  --sabbia: #e6ddcd;
+  --argilla: #dfcdc5;
 
-  --font-titoli: 'Bodoni Moda Variable', 'Bodoni Riserva', Georgia, 'Times New Roman', serif;
-  --font-testo: 'DM Sans Variable', 'DM Sans Riserva', system-ui, sans-serif;
+  --font: 'Mona Sans Variable', 'Mona Riserva', system-ui, sans-serif;
+  --t-1: clamp(2.6rem, 1.5rem + 4.9vw, 5.6rem);
+  --t-2: clamp(2.1rem, 1.45rem + 2.9vw, 4rem);
+  --t-3: clamp(1.45rem, 1.2rem + 1.1vw, 2.1rem);
+  --t-testo: clamp(1.0625rem, 1.02rem + .2vw, 1.1875rem);
 
-  --t-hero: clamp(3.2rem, 1.2rem + 9vw, 9rem);
-  --t-h1: clamp(2.6rem, 1.4rem + 5vw, 5.5rem);
-  --t-h2: clamp(2rem, 1.3rem + 3vw, 3.75rem);
-  --t-h3: clamp(1.4rem, 1.15rem + 1vw, 1.9rem);
-  --t-testo: clamp(1.125rem, 1.08rem + 0.2vw, 1.1875rem);
+  --gutter: clamp(1.25rem, 5vw, 4.5rem);
+  --giro: 2rem;            /* raggio delle schede */
 
-  --gutter: clamp(1.25rem, 5vw, 4rem);
-  --spazio: clamp(4.5rem, 10vw, 9rem);
-  --misura: 68ch;
-  /* movimento e fogli: si cambiano solo qui */
-  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  /* movimento: si cambia solo qui */
+  --ease: cubic-bezier(.22, .7, .2, 1);
   --tempo: 1.1s;
-  --passo: 90ms;
-  --salto: 2.25rem;
-  --piega: 2.75rem;
+  --passo: 80ms;
+  --salto: 1.75rem;
 }
+@media (min-width: 60rem) { :root { --giro: 2.75rem; } }

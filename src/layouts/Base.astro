@@ -1,19 +1,15 @@
 ---
-import '@fontsource-variable/bodoni-moda/opsz.css';
-import '@fontsource-variable/bodoni-moda/opsz-italic.css';
-import '@fontsource-variable/dm-sans/opsz.css';
+import '@fontsource-variable/mona-sans/wght.css';
 import '../styles/token.css';
 import '../styles/base.css';
-import titoliLatin from '@fontsource-variable/bodoni-moda/files/bodoni-moda-latin-opsz-normal.woff2?url';
-import testoLatin from '@fontsource-variable/dm-sans/files/dm-sans-latin-opsz-normal.woff2?url';
+import mona from '@fontsource-variable/mona-sans/files/mona-sans-latin-wght-normal.woff2?url';
 import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
+import Chiusura from '../components/Chiusura.astro';
 import { seo, luogo } from '../config/seo';
 import { contatti } from '../config/contatti';
 
-interface Props { titolo: string; descrizione: string; heroHeader?: boolean }
+interface Props { titolo: string; descrizione: string }
 const props = Astro.props;
-const heroHeader = props.heroHeader ?? false;
 const chiave = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '').replace(/\/$/, '') || '/';
 const voce = seo[chiave];
 const titolo = voce?.titolo ?? props.titolo;
@@ -47,13 +43,12 @@ const dati = {
     <title>{completo}</title>
     <meta name="description" content={descrizione} />
     <meta name="robots" content={indicizza ? 'index, follow, max-image-preview:large' : 'noindex, nofollow'} />
-    <meta name="theme-color" content="#1F3326" />
+    <meta name="theme-color" content="#dde0d9" />
     <link rel="canonical" href={url} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="preload" href={titoliLatin} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={testoLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={mona} as="font" type="font/woff2" crossorigin />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="it_IT" />
     <meta name="geo.region" content="IT-CN" />
@@ -70,11 +65,11 @@ const dati = {
     <script is:inline>document.documentElement.classList.add('js');</script>
     <slot name="head" />
   </head>
-  <body data-home={heroHeader ? '' : undefined}>
+  <body>
     <a class="salta" href="#contenuto">Vai al contenuto</a>
     <Header />
     <main id="contenuto"><slot /></main>
-    <Footer />
+    <Chiusura />
     <script is:inline>
       (function () {
         var els = document.querySelectorAll('.rivela');
