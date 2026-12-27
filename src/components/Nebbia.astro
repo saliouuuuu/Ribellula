@@ -1,0 +1,13 @@
+---
+// Un banco di nebbia vero (trama con trasparenza, scripts/scontorni/nebbia.py) che va e viene piano
+import Ritaglio from './Ritaglio.astro';
+interface Props { tipo?: 'banco' | 'velo'; durata?: number; rovescia?: boolean; class?: string }
+const { tipo = 'banco', durata = 38, rovescia = false, class: cls } = Astro.props;
+---
+<div class:list={['nebbia', cls]} aria-hidden="true"><div class="nebbia-m" style={`--t:${durata}s;--v:${rovescia ? -1 : 1}`}><Ritaglio nome={tipo} sizes={tipo === 'velo' ? '(min-width: 48rem) 90rem, 14rem' : '(min-width: 48rem) 90rem, 24rem'} /></div></div>
+<style is:global>
+  .nebbia { position: absolute; pointer-events: none; }
+  .nebbia-m { animation: nebbia var(--t) ease-in-out infinite alternate; }
+  @keyframes nebbia { from { transform: translate3d(-7%, 0, 0) scaleX(var(--v)); } to { transform: translate3d(7%, 0, 0) scaleX(var(--v)); } }
+  @media (prefers-reduced-motion: reduce) { .nebbia-m { animation: none; } }
+</style>

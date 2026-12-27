@@ -1,44 +1,56 @@
 ---
-// Testata delle pagine interne: la foto si vede attraverso le lettere del titolo; il contenuto sale sopra come un foglio.
-import immagini from '../data/immagini.json';
-interface Props { titolo: string; accento?: string; seo?: string; intro?: string; foto?: keyof typeof immagini }
-const { titolo, accento, seo, intro, foto } = Astro.props;
-const voce = foto ? (immagini[foto] as { file: string; cartella?: string }) : null;
-const img = voce ? `/img/${voce.cartella ?? 'sito'}/${voce.file}` : '';
-// il corpo si regola sulla parola più lunga, così il titolo non si spezza mai
-const lunga = Math.max(...`${titolo} ${accento ?? ''}`.split(/\s+/).map((p) => p.length));
+// Testata delle pagine interne: stessa scena della scheda da cui si arriva (parola bianca, figura, nebbia), il testo sta sul pavimento bianco.
+import Nebbia from './Nebbia.astro';
+interface Props { titolo: string; parola?: string; intro?: string; tinta?: 'nebbia' | 'salvia' | 'sabbia' | 'argilla'; scena?: string; calda?: boolean; alto?: boolean; su?: string }
+const { titolo, parola, intro, tinta = 'nebbia', scena, calda = false, alto = false, su } = Astro.props; // alto: pavimento più spesso, per le figure tagliate in basso. su: da dove parte la parola sul telefono
+// larghezza di ogni parola in em (Mona Sans 700, spaziatura -.055em): serve a farla stare sempre giusta nello schermo
+const em: Record<string, number> = { Alba: 2.17, Casa: 2.45, Insieme: 3.56, Chiara: 3.1, Ciao: 2.15, Appunti: 3.66, 'Oplà': 2.22 };
+const largo = parola ? em[parola] ?? parola.length * .56 : 1;
 ---
-<section class:list={['testa', { 'testa-foto': !!img }]} style={img ? `--img:url(${img}-1600.webp);--img-p:url(${img}-800.webp);--n:${lunga}` : undefined}>
-  <div class="wrap testa-dentro">
-    <h1><span>{titolo}</span>{accento && <>{' '}<span>{accento}</span></>}{seo && <span class="solo-sr">: {seo}</span>}</h1>
-    {intro && <p class="intro">{intro}</p>}
-    <slot />
+<section class:list={['testa', { calda, alto, nuda: !parola }]} style={`--c:var(--${tinta})${su ? `;--su:${su}` : ''}`}>
+  {parola && (
+    <div class:list={['cielo', { sola: !scena }]} style={scena ? `view-transition-name:scena-${scena}` : undefined}>
+      <div class="t-parola scorre esce"><p class="parolona" aria-hidden="true" style={`--em:${largo}`}><span>{parola}</span></p></div>
+      <div class="t-figura scorre esce"><slot name="figura" /></div>
+      <div class="pavimento"><Nebbia durata={36} /></div>
+    </div>
+  )}
+  <div class="wrap t-testo">
+    <h1>{titolo}</h1>
+    <div class="t-lato">{intro && <p>{intro}</p>}<slot /></div>
   </div>
 </section>
 <style>
-  .testa { position: relative; background: var(--carta); padding-block: clamp(3.5rem, 9vw, 7rem) clamp(4.5rem, 9vw, 7.5rem); overflow: clip; }
-  h1 { margin: 0; font-weight: 350; letter-spacing: -.02em; }
-  .testa-dentro > * { animation: testa-entra var(--tempo) var(--ease) backwards; }
-  .testa-dentro > :nth-child(2) { animation-delay: calc(var(--passo) * 2); }
-  .testa-dentro > :nth-child(3) { animation-delay: calc(var(--passo) * 3); }
-  @keyframes testa-entra { from { opacity: 0; transform: translate3d(0, var(--salto), 0); } }
-  .intro { margin: 1.5rem 0 0; font-size: clamp(1.2rem, 1.05rem + .6vw, 1.5rem); line-height: 1.5; max-width: 34ch; color: color-mix(in srgb, var(--inchiostro) 82%, transparent); }
-
-  .testa-foto { padding-block: clamp(4.5rem, 9vw, 7.5rem) clamp(6rem, 11vw, 9rem); }
-  .testa-foto h1 { width: fit-content; max-width: 100%; color: var(--bosco); font: 900 min(clamp(3.4rem, 1rem + 13vw, 12.5rem), calc((100vw - 2 * var(--gutter)) / (var(--n) * .6)))/.86 var(--font-titoli); font-variation-settings: 'opsz' 11; letter-spacing: -.04em; padding: 0 .06em .14em 0; text-wrap: initial; }
-  .testa-foto h1 span:not(.solo-sr) { display: block; }
-  @supports ((background-clip: text) or (-webkit-background-clip: text)) {
-    .testa-foto h1 { color: transparent; background-image: linear-gradient(rgb(31 51 38 / .42), rgb(31 51 38 / .42)), var(--img-p); background-size: cover; background-position: 50% 30%; -webkit-background-clip: text; background-clip: text; }
-    @media (min-width: 48rem) { .testa-foto h1 { background-image: linear-gradient(rgb(31 51 38 / .42), rgb(31 51 38 / .42)), var(--img); } }
+  .testa { position: relative; }
+  .cielo { position: relative; isolation: isolate; height: clamp(27rem, 68svh, 40rem); overflow: clip; background: linear-gradient(color-mix(in oklab, var(--c) 78%, #7f8678), var(--c) 46%, var(--luce) 94%); }
+  .calda .cielo { background: radial-gradient(75% 45% at 100% 38%, rgb(244 222 202 / .95), rgb(244 222 202 / 0) 72%), linear-gradient(#bfc5bb, #d0d4cb 42%, var(--luce) 94%); }
+  .t-parola { position: absolute; left: 0; right: 0; top: var(--su, clamp(6rem, 13svh, 8rem)); --da: 0rem; --a: 7rem; }
+  /* il corpo si regola sulla larghezza vera della parola */
+  .parolona { font-size: min(calc(95vw / var(--em)), 31svh); }
+  .t-figura { position: absolute; inset: 0; z-index: 1; --da: 0rem; --a: 3rem; pointer-events: none; }
+  .pavimento { z-index: 2; --hf: 10rem; --pav: 2.25rem; }
+  .alto .pavimento { --pav: 4.25rem; }
+  /* con un nome suo, nel passaggio da una pagina all'altra il titolo sta sopra alla scena che cresce */
+  .t-testo { view-transition-name: testo; position: relative; z-index: 3; display: grid; gap: 1.1rem; margin-top: -2.25rem; }
+  .nuda .t-testo { margin-top: 0; padding-top: 8.5rem; }
+  h1 { font-size: clamp(2.6rem, 1.6rem + 4.4vw, 5.6rem); line-height: .97; letter-spacing: -.052em; max-width: 11em; }
+  .t-lato p { margin: 0; max-width: 27em; font-size: clamp(1.15rem, 1.05rem + .5vw, 1.4rem); line-height: 1.4; }
+  .t-lato :global(.btn) { margin-top: 1.5rem; }
+  @media (min-width: 60rem) {
+    .cielo { height: clamp(32rem, 80svh, 52rem); }
+    .parolona { font-size: min(calc(84vw / var(--em)), 46svh, 27vw); }
+    .t-parola { top: clamp(6rem, 12svh, 8rem); }
+    .pavimento { --hf: 13rem; --pav: 3.25rem; }
+    .alto .pavimento { --pav: 6rem; }
+    .t-testo { grid-template-columns: 1.35fr 1fr; align-items: end; gap: 3rem; margin-top: -4.5rem; }
   }
-  /* il foglio dopo sale sopra; la testata resta indietro e scende un poco, come sotto una coperta */
-  :global(.testa + section) { position: relative; z-index: 1; margin-top: calc(-1 * var(--piega)); border-radius: var(--piega) var(--piega) 0 0; box-shadow: 0 -1.8rem 3.6rem -1.8rem rgb(31 51 38 / .3); }
+  /* entrata: la parola sale da dietro la figura */
   @media (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: view()) {
-      .testa-foto { view-timeline: --testa block; }
-      :global(.js) .testa-dentro { animation-name: testa-resta; animation-duration: auto; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: --testa; animation-range: exit 0% exit 100%; }
-      @keyframes testa-resta { to { transform: translate3d(0, 9rem, 0); } }
-    }
+    .parolona { animation: t-sale 1.5s var(--ease) backwards; }
+    .t-figura :global(> *) { animation: t-appare 1.2s var(--ease) .05s backwards; }
+    /* se si arriva con la scena che cresce dalla home, la figura è già lì: niente seconda entrata */
+    :global(.arrivo) .cielo:not(.sola) .parolona, :global(.arrivo) .cielo:not(.sola) .t-figura :global(> *) { animation: none; }
+    @keyframes t-sale { from { opacity: 0; transform: translate3d(0, 24%, 0); } }
+    @keyframes t-appare { from { opacity: 0; } }
   }
-  @media (prefers-reduced-motion: reduce) { .testa-dentro > * { animation: none; } }
 </style>

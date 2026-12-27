@@ -1,0 +1,134 @@
+---
+// I tre modi per praticare, che sono anche le tre cose che si possono prenotare o comprare.
+// Un mazzo di schede: ognuna si ferma in alto e la successiva le sale sopra.
+import esperienze from '../data/esperienze.json';
+import lezioni from '../data/lezioni.json';
+import { acquisto, conPayhip, prezzo } from '../config/payhip';
+import { wa, waLezioni } from '../config/contatti';
+import Bottone from './Bottone.astro';
+import DaCliente from './DaCliente.astro';
+import Ritaglio from './Ritaglio.astro';
+import Telefono from './Telefono.astro';
+type E = { titolo: string; sottotitolo: string; data: string; luogo: string; passato: boolean };
+const tutte = esperienze as E[], fmt = (d: string) => new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(d));
+const prossima = tutte.filter((e) => !e.passato).sort((a, b) => a.data.localeCompare(b.data))[0], ultima = tutte.filter((e) => e.passato).sort((a, b) => b.data.localeCompare(a.data))[0];
+const pA = prezzo('abbonamento'), pP = prezzo('pacchetto');
+---
+<section id="modi" class="modi" aria-labelledby="t-modi">
+  <div class="wrap"><h2 id="t-modi" class="rivela">Tre modi per praticare.</h2></div>
+  <div class="mazzo">
+
+    <article class="carta" id="modi-lezioni" style="--i:0;--c:var(--salvia);view-transition-name:scena-lezioni" aria-labelledby="c-lezioni"><div class="dentro">
+      <header><h3 id="c-lezioni">Lezioni ad Alba</h3><p>Tre giorni a settimana, da Lyra Benessere &amp; Saune.</p></header>
+      <div class="scenetta" aria-hidden="true">
+        <p class="parolona"><span>Alba</span></p>
+        <div class="fig f-alta"><i style="left:-5%;width:32%"></i><i style="left:70%;width:36%;bottom:.5%"></i><Ritaglio nome="alta" sizes="(min-width: 60rem) 20rem, 45vw" /></div>
+      </div>
+      <div class="pannello">
+        <ul class="orari">{lezioni.map((l) => <li><span>{l.giorno}</span><b>{l.nome}</b><span>{l.orario || 'chiedimi'}</span></li>)}</ul>
+        <Bottone href={waLezioni} esterno forte>Prenota su WhatsApp</Bottone>
+        <a class="vai" href="/lezioni">Che lezione fa per me <span aria-hidden="true">→</span></a>
+      </div>
+    </div></article>
+
+    <article class="carta" id="modi-videoteca" style="--i:1;--c:var(--sabbia);view-transition-name:scena-videoteca" aria-labelledby="c-video"><div class="dentro">
+      <header><h3 id="c-video">Videoteca online</h3><p>Le lezioni registrate, quando vuoi. Anche dal telefono.</p></header>
+      <div class="scenetta" aria-hidden="true">
+        <p class="parolona"><span>Casa</span></p>
+        <Telefono />
+      </div>
+      <div class="pannello">
+        <ul class="formule">
+          <li><div><b>Abbonamento mensile</b><span>Tutte le lezioni, anche quelle nuove.</span></div><a href={acquisto('abbonamento')} target="_blank" rel="noopener" aria-label="Scegli l'abbonamento mensile">{pA ?? 'Scegli'}</a></li>
+          <li><div><b>Pacchetto lezioni</b><span>Le registrazioni su Zoom, paghi una volta.</span></div><a href={acquisto('pacchetto')} target="_blank" rel="noopener" aria-label="Scegli il pacchetto lezioni">{pP ?? 'Scegli'}</a></li>
+        </ul>
+        <p class="nota">{conPayhip ? 'Pagamento sicuro su Payhip.' : 'Si apre WhatsApp: ti risponde Chiara, con prezzo e accesso.'} <DaCliente cosa="prezzi e link Payhip" /></p>
+        <a class="vai" href="/videoteca">Come funziona <span aria-hidden="true">→</span></a>
+      </div>
+    </div></article>
+
+    <article class="carta" id="modi-workshop" style="--i:2;--c:var(--argilla);view-transition-name:scena-esperienze" aria-labelledby="c-work"><div class="dentro">
+      <header><h3 id="c-work">Workshop ed eventi</h3><p>{prossima ? `${prossima.titolo}, ${fmt(prossima.data)}.` : 'Esperienze dal vivo con Chiara, ad Alba.'}</p></header>
+      <div class="scenetta" aria-hidden="true">
+        <p class="parolona"><span>Insieme</span></p>
+        <div class="fig f-arco"><Ritaglio nome="arco" sizes="(min-width: 60rem) 46rem, 100vw" /></div>
+      </div>
+      <div class="pannello">
+        {prossima
+          ? <p class="grande">{prossima.sottotitolo}. {prossima.luogo}.</p>
+          : <p class="grande">Vuoi sapere quando c'è il prossimo? Scrivimi e ti avviso quando esce una data.</p>}
+        <Bottone href={wa(prossima ? `Ciao Chiara, vorrei partecipare a ${prossima.titolo}.` : 'Ciao Chiara, mi avvisi quando c\'è il prossimo workshop?')} esterno forte>{prossima ? 'Prenota il posto' : 'Avvisami'}</Bottone>
+        <a class="vai" href="/esperienze">{ultima ? `L'ultimo: ${ultima.titolo}` : 'Tutte le esperienze'} <span aria-hidden="true">→</span></a>
+        <DaCliente cosa="prossimo evento: titolo, data, orari, luogo, quota" />
+      </div>
+    </div></article>
+  </div>
+</section>
+<style>
+  .modi { padding-top: clamp(4rem, 9vw, 8rem); }
+  h2 { font-size: var(--t-1); margin-bottom: clamp(1.75rem, 4vw, 3.5rem); max-width: 9em; }
+  .mazzo { display: grid; gap: 1rem; width: min(100% - 1.5rem, 83rem); margin-inline: auto; timeline-scope: --c1, --c2; }
+  .carta { position: relative; }
+  .dentro { position: relative; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; height: 100%; padding: 1.5rem .5rem .5rem; border-radius: var(--giro); background: linear-gradient(color-mix(in oklab, var(--c) 82%, #8d9384) 0, var(--c) 46%, color-mix(in oklab, var(--c) 72%, #fff) 100%); overflow: clip; transform-origin: 50% 0; }
+  header { padding-inline: 1rem; }
+  header h3 { font-size: clamp(2rem, 1.5rem + 2.2vw, 3.6rem); line-height: 1; letter-spacing: -.045em; }
+  header p { margin: .6rem 0 0; max-width: 22em; line-height: 1.4; }
+
+  /* scenetta: parola dietro, figura davanti */
+  .scenetta { position: relative; display: grid; justify-items: center; align-items: end; min-height: 0; margin-top: .75rem; }
+  .scenetta > *, .scenetta :global(.telefono) { grid-area: 1 / 1; }
+  .scenetta .parolona { align-self: start; margin-top: .06em; font-size: min(36vw, 21svh); }
+  /* «Insieme» parte dalla schiena di Chiara: altezza della figura meno quanto la parola ci sta dietro */
+  #modi-workshop .parolona { font-size: min(24vw, 15svh); align-self: end; margin: 0 0 calc(min(112vw - 2.8rem, 36rem) * .59 - 1.5rem - .4em); }
+  .fig { position: relative; height: 100%; min-height: 0; }
+  .fig :global(.rit), .fig :global(img) { height: 100%; width: auto; max-width: none; }
+  .fig i { position: absolute; bottom: -1.2%; height: 5.5%; border-radius: 50%; background: radial-gradient(closest-side, rgb(27 32 22 / .45), rgb(27 32 22 / .14) 60%, transparent); }
+  .f-alta { margin-bottom: -.15rem; }
+  .f-arco { height: auto; width: min(112%, 36rem); margin-bottom: -1.5rem; }
+  .f-arco :global(.rit), .f-arco :global(img) { height: auto; width: 100%; }
+
+  .pannello { position: relative; z-index: 2; display: grid; gap: .85rem; padding: 1rem; border-radius: calc(var(--giro) - .5rem); background: #fff; }
+  .pannello :global(.btn) { width: 100%; }
+  .pannello .vai { justify-self: start; margin-left: .25rem; font-size: 1rem; }
+  .orari { display: grid; padding-inline: .25rem; }
+  .orari li { display: grid; grid-template-columns: 5.9rem 1fr auto; gap: .5rem; align-items: baseline; padding-block: .5rem; border-bottom: 1px solid rgb(27 32 22 / .1); font-size: 1rem; }
+  .orari li:last-child { border: 0; }
+  .orari span:first-child { color: var(--grigio); }
+  .orari b { font-weight: 620; }
+  .formule { display: grid; gap: .5rem; }
+  .formule li { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .7rem .7rem .7rem 1rem; border-radius: 1.1rem; background: #eff0eb; }
+  .formule b { display: block; font-weight: 620; letter-spacing: -.02em; font-size: 1.1rem; }
+  .formule span { font-size: .95rem; line-height: 1.35; color: var(--grigio); }
+  .formule li div span { display: block; }
+  .formule a { flex: none; display: grid; place-items: center; min-height: 2.75rem; padding-inline: 1.15rem; border-radius: 99px; background: var(--ink); color: #fff; font-weight: 600; text-decoration: none; transition: background .4s var(--ease); }
+  @media (hover: hover) { .formule a:hover { background: #343d29; } }
+  .nota { margin: 0 .25rem; font-size: .95rem; line-height: 1.4; color: var(--grigio); }
+  .grande { margin: .25rem .25rem 0; font-size: 1.15rem; line-height: 1.35; font-weight: 500; letter-spacing: -.015em; }
+
+  @media (max-width: 59.99rem) and (min-height: 42rem) {
+    .carta { position: sticky; top: calc(.6rem + var(--i) * .7rem); height: min(100svh - 4rem, 47rem); }
+    .scenetta :global(.telefono) { --tel: min(38svh, 21rem); margin-bottom: -1rem; }
+  }
+  @media (max-width: 59.99rem) and (max-height: 41.99rem) { .scenetta { height: 17rem; } .scenetta :global(.telefono) { --tel: 16.5rem; margin-bottom: -1rem; } }
+  @media (min-width: 60rem) {
+    .carta { position: sticky; top: calc(1rem + var(--i) * .9rem); height: min(100svh - 5rem, 46rem); }
+    .dentro { grid-template: "h f" auto "p f" 1fr / minmax(0, 27rem) minmax(0, 1fr); padding: 2.75rem .75rem .75rem; }
+    header { grid-area: h; padding-inline: 2rem; } header p { font-size: 1.2rem; }
+    .scenetta { grid-area: f; margin: 0; }
+    .scenetta .parolona { font-size: min(19vw, 34svh); margin-top: .02em; }
+    #modi-workshop .parolona { font-size: min(14.5vw, 26svh); align-self: start; margin: .02em 0 0; }
+    .pannello { grid-area: p; align-self: end; gap: 1rem; padding: 1.5rem; }
+    .f-alta { margin-bottom: 0; height: 100%; }
+    .f-arco { width: 106%; margin-bottom: -.8rem; justify-self: end; margin-right: -.75rem; }
+    .scenetta :global(.telefono) { --tel: min(66svh, 35rem); margin-bottom: 1.25rem; }
+  }
+  /* mentre la scheda dopo sale, quella sotto si allontana appena */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (timeline-scope: --a) {
+      .carta:nth-child(2) { view-timeline: --c1 block; } .carta:nth-child(3) { view-timeline: --c2 block; }
+      :global(.js) .carta:nth-child(-n+2) .dentro { animation-name: indietro; animation-duration: auto; animation-timing-function: linear; animation-fill-mode: both; animation-range: entry 10% entry 100%; }
+      .carta:nth-child(1) .dentro { animation-timeline: --c1; } .carta:nth-child(2) .dentro { animation-timeline: --c2; }
+      @keyframes indietro { to { transform: scale(.95); } }
+    }
+  }
+</style>

@@ -1,0 +1,63 @@
+---
+// La parola respira davvero: il carattere si allarga in 4 secondi e si stringe in 6. Toccando la campana suona (sintetizzata, nessun file audio).
+import Nebbia from './Nebbia.astro';
+import Ritaglio from './Ritaglio.astro';
+---
+<section id="respira" class="respira" aria-labelledby="t-resp" data-respira>
+  <h2 id="t-resp" class="solo-sr">Respira</h2>
+  <div class="r-parola scorre" aria-hidden="true"><p class="parolona"><span>respira</span></p></div>
+  <div class="r-campana scorre">
+    <div class="onde" aria-hidden="true"><i></i><i></i><i></i></div>
+    <Ritaglio nome="campana" sizes="(min-width: 60rem) 80rem, 150vw" />
+    <button class="tocca" type="button" data-suona aria-label="Suona la campana" tabindex="-1"></button>
+  </div>
+  <div class="pavimento"><Nebbia durata={42} rovescia /></div>
+  <div class="wrap r-piede"><button class="suona" type="button" data-suona><i aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M7 4.8v10.4l8.2-5.2z" /></svg></i>Suona la campana</button></div>
+</section>
+<style>
+  @font-face { font-family: 'Mona Respira'; src: url(/fonts/mona-respira.woff2) format('woff2'); font-weight: 200 900; font-stretch: 75% 125%; font-display: block; }
+  .respira { position: relative; isolation: isolate; overflow: clip; --pav: 5rem; padding-top: clamp(7rem, 14vw, 11rem); background: radial-gradient(60% 40% at 96% 42%, rgb(244 224 205 / .9), rgb(244 224 205 / 0) 72%), linear-gradient(var(--luce), #c6cbc1 38%, #d9dcd4 62%, var(--luce) 88%); }
+  .r-parola { --da: 5rem; --a: -3rem; contain: layout style; }
+  .parolona { font-family: 'Mona Respira', var(--font); font-size: min(25.4vw, 24rem); font-variation-settings: 'wdth' 96, 'wght' 700; }
+  .r-campana { position: relative; width: 158%; margin: -13vw 0 0 -29%; --da: 2.5rem; --a: -1rem; }
+  .r-campana :global(img) { width: 100%; height: auto; -webkit-mask-image: linear-gradient(#000 72%, transparent 99%); mask-image: linear-gradient(#000 72%, transparent 99%); }
+  @media (min-width: 48rem) { .r-campana { --wc: max(100vw, 88rem); width: var(--wc); margin: clamp(-11rem, -8vw, -5rem) 0 0 calc(50% - var(--wc) / 2); } .respira { --pav: 7rem; padding-top: 7.5rem; } .parolona { font-size: min(25.4vw, 44svh, 24rem); } }
+  .r-piede { position: relative; display: flex; justify-content: center; padding-bottom: clamp(3rem, 6vw, 5rem); margin-top: -3.25rem; }
+  .suona { display: inline-flex; align-items: center; gap: .9rem; padding: .35rem 1.6rem .35rem .4rem; min-height: 3.4rem; border: 0; border-radius: 99px; background: #fff; font-weight: 600; font-size: 1.0625rem; letter-spacing: -.015em; cursor: pointer; box-shadow: 0 1.2rem 2.4rem -1.4rem rgb(27 32 22 / .5); transition: transform .5s var(--ease); -webkit-tap-highlight-color: transparent; }
+  .suona:active { transform: scale(.97); }
+  .suona i { display: grid; place-items: center; width: 2.65rem; height: 2.65rem; border-radius: 50%; background: var(--ink); color: #fff; }
+  .suona svg { width: 1.15rem; height: 1.15rem; fill: currentColor; }
+  /* tutta la campana è toccabile */
+  .tocca { position: absolute; left: 29%; top: 0; width: 43%; height: 72%; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  /* onde: partono dal bordo della campana quando suona */
+  .onde { position: absolute; left: 50.6%; top: 9%; width: 41%; aspect-ratio: 5.2; translate: -50% -50%; }
+  .onde i { position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid #fff; opacity: 0; }
+  .suona-ora .onde i { animation: onda 4.2s cubic-bezier(.15, .6, .3, 1); } .suona-ora .onde i:nth-child(2) { animation-delay: .55s; } .suona-ora .onde i:nth-child(3) { animation-delay: 1.1s; }
+  @keyframes onda { 0% { opacity: 0; transform: scale(.96); } 8% { opacity: .95; } 100% { opacity: 0; transform: scale(2.6, 3.4) translate3d(0, -10%, 0); } }
+  @media (prefers-reduced-motion: no-preference) {
+    .a-schermo .parolona { animation: respiro 10s cubic-bezier(.4, 0, .4, 1) infinite; }
+    @keyframes respiro { 0%, 100% { font-variation-settings: 'wdth' 82, 'wght' 700; } 40% { font-variation-settings: 'wdth' 116, 'wght' 700; } 46% { font-variation-settings: 'wdth' 116, 'wght' 700; } }
+  }
+</style>
+<script>
+  const sez = document.querySelector<HTMLElement>('[data-respira]');
+  if (sez) {
+    new IntersectionObserver(([e]) => sez.classList.toggle('a-schermo', e.isIntersecting), { rootMargin: '10% 0px' }).observe(sez);
+    let ctx: AudioContext | null = null, uscita: GainNode | null = null;
+    // campana tibetana: pochi armonici non interi, ognuno doppio e appena stonato perché batta, code lunghe
+    const suona = () => {
+      const AC = window.AudioContext ?? (window as any).webkitAudioContext; if (!AC) return;
+      if (!ctx) { ctx = new AC(); uscita = ctx.createGain(); uscita.gain.value = .5; const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 4200; uscita.connect(f).connect(ctx.destination); }
+      ctx.resume(); const t = ctx.currentTime + .02, base = 176;
+      ([[1, .55, 13], [2.74, .34, 9], [5.18, .16, 6], [8.12, .07, 3.6], [11.5, .035, 2.2]] as const).forEach(([r, g, d], i) => {
+        for (const s of [-1, 1]) {
+          const o = ctx!.createOscillator(), a = ctx!.createGain(); o.frequency.value = base * r + s * (.35 + i * .22);
+          a.gain.setValueAtTime(0, t); a.gain.linearRampToValueAtTime(g / 2, t + .012 + i * .002); a.gain.exponentialRampToValueAtTime(.0001, t + d);
+          o.connect(a).connect(uscita!); o.start(t); o.stop(t + d + .1);
+        }
+      });
+      sez.classList.remove('suona-ora'); void sez.offsetWidth; sez.classList.add('suona-ora');
+    };
+    sez.querySelectorAll('[data-suona]').forEach((b) => b.addEventListener('click', suona));
+  }
+</script>

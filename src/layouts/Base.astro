@@ -1,19 +1,16 @@
 ---
-import '@fontsource-variable/bodoni-moda/opsz.css';
-import '@fontsource-variable/bodoni-moda/opsz-italic.css';
-import '@fontsource-variable/dm-sans/opsz.css';
+import { existsSync } from 'node:fs';
+import '@fontsource-variable/mona-sans/wght.css';
 import '../styles/token.css';
 import '../styles/base.css';
-import titoliLatin from '@fontsource-variable/bodoni-moda/files/bodoni-moda-latin-opsz-normal.woff2?url';
-import testoLatin from '@fontsource-variable/dm-sans/files/dm-sans-latin-opsz-normal.woff2?url';
+import mona from '@fontsource-variable/mona-sans/files/mona-sans-latin-wght-normal.woff2?url';
 import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
+import Chiusura from '../components/Chiusura.astro';
 import { seo, luogo } from '../config/seo';
 import { contatti } from '../config/contatti';
 
-interface Props { titolo: string; descrizione: string; heroHeader?: boolean }
+interface Props { titolo: string; descrizione: string }
 const props = Astro.props;
-const heroHeader = props.heroHeader ?? false;
 const chiave = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '').replace(/\/$/, '') || '/';
 const voce = seo[chiave];
 const titolo = voce?.titolo ?? props.titolo;
@@ -21,7 +18,8 @@ const descrizione = voce?.descrizione ?? props.descrizione;
 const completo = voce?.completo ? titolo : titolo === 'Ribellula' ? titolo : voce ? `${titolo} · Ribellula` : `${titolo} · Ribellula`;
 const url = new URL(chiave, Astro.site);
 const indicizza = import.meta.env.PUBLIC_INDICIZZA === '1';
-const og = new URL('/og.jpg', Astro.site);
+// la versione con Chiara non sta nel repository (scripts/og.mjs): se manca si usa quella senza foto
+const og = new URL(existsSync('public/img/foto/og.jpg') ? '/img/foto/og.jpg' : '/og.jpg', Astro.site);
 const dati = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -29,7 +27,7 @@ const dati = {
     ...(chiave === '/' ? [{
       '@type': ['SportsActivityLocation', 'HealthAndBeautyBusiness'], '@id': new URL('/#attivita', Astro.site).href, name: luogo.nome,
       description: 'Lezioni di yoga, movimento e somatica ad Alba (CN) e online con Chiara Cortese.',
-      url: new URL('/', Astro.site).href, image: new URL('/og.jpg', Astro.site).href, telephone: '+393459916715',
+      url: new URL('/', Astro.site).href, image: og.href, telephone: '+393459916715',
       address: { '@type': 'PostalAddress', addressLocality: luogo.citta, addressRegion: luogo.provincia, addressCountry: luogo.paese },
       areaServed: [{ '@type': 'City', name: 'Alba' }, { '@type': 'AdministrativeArea', name: 'Provincia di Cuneo' }, { '@type': 'AdministrativeArea', name: 'Piemonte' }],
       founder: { '@id': new URL('/#chiara', Astro.site).href }, sameAs: [contatti.instagram.url],
@@ -47,13 +45,12 @@ const dati = {
     <title>{completo}</title>
     <meta name="description" content={descrizione} />
     <meta name="robots" content={indicizza ? 'index, follow, max-image-preview:large' : 'noindex, nofollow'} />
-    <meta name="theme-color" content="#1F3326" />
+    <meta name="theme-color" content="#dde0d9" />
     <link rel="canonical" href={url} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="preload" href={titoliLatin} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={testoLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={mona} as="font" type="font/woff2" crossorigin />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="it_IT" />
     <meta name="geo.region" content="IT-CN" />
@@ -67,14 +64,14 @@ const dati = {
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json" set:html={JSON.stringify(dati)} />
-    <script is:inline>document.documentElement.classList.add('js');</script>
+    <script is:inline>(function (h) { h.classList.add('js'); addEventListener('pagereveal', function (e) { if (e.viewTransition) h.classList.add('arrivo'); }); })(document.documentElement);</script>
     <slot name="head" />
   </head>
-  <body data-home={heroHeader ? '' : undefined}>
+  <body>
     <a class="salta" href="#contenuto">Vai al contenuto</a>
     <Header />
     <main id="contenuto"><slot /></main>
-    <Footer />
+    <Chiusura />
     <script is:inline>
       (function () {
         var els = document.querySelectorAll('.rivela');

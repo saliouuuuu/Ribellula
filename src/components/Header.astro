@@ -1,84 +1,76 @@
 ---
 import { getCollection } from 'astro:content';
 import Libellula from './Libellula.astro';
+import { contatti, waLezioni } from '../config/contatti';
 const conAppunti = (await getCollection('appunti', (a) => !a.data.bozza)).length > 0;
 const voci = [
-  { href: '/chi-sono', testo: 'Chi sono' },
   { href: '/lezioni', testo: 'Lezioni' },
+  { href: '/videoteca', testo: 'Videoteca' },
   { href: '/esperienze', testo: 'Esperienze' },
+  { href: '/chi-sono', testo: 'Chi sono' },
   ...(conAppunti ? [{ href: '/appunti', testo: 'Appunti' }] : []), // compare da sola con il primo articolo
   { href: '/contatti', testo: 'Contatti' },
 ];
-const corrente = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
+const qui = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
 ---
 <header class="testata" data-testata>
-  <div class="wrap barra">
-    <a class="logo" href="/" aria-label="Ribellula, home"><Libellula class="marchio" /><span>Ribellula</span></a>
-    <button class="burger" type="button" aria-expanded="false" aria-controls="menu" data-burger>
-      <span class="solo-sr">Menu</span><span class="linee" aria-hidden="true"></span>
-    </button>
-    <nav id="menu" class="menu" aria-label="Principale" data-menu>
-      <ul>
-        {voci.map((v) => (
-          <li><a href={v.href} aria-current={corrente === v.href || corrente.startsWith(v.href + '/') ? 'page' : undefined}>{v.testo}</a></li>
-        ))}
-        <li><a class="cta" href="/videoteca" aria-current={corrente === '/videoteca' ? 'page' : undefined}>Videoteca</a></li>
-      </ul>
-    </nav>
-  </div>
+  <a class="logo" href="/" aria-label="Ribellula, home"><Libellula cerchio={false} stella={false} class="marchio" /><span>Ribellula</span></a>
+  <nav id="menu" class="menu" aria-label="Principale">
+    <ul>{voci.map((v, i) => <li style={`--n:${i}`}><a href={v.href} aria-current={qui === v.href || qui.startsWith(v.href + '/') ? 'page' : undefined}>{v.testo}</a></li>)}</ul>
+    <p class="menu-piede"><a href={waLezioni} rel="noopener">WhatsApp</a><a href={contatti.instagram.url} rel="noopener">Instagram</a></p>
+  </nav>
+  <a class="prenota" href={waLezioni} rel="noopener">Prenota</a>
+  <button class="apri" type="button" aria-expanded="false" aria-controls="menu" data-apri>Menu</button>
 </header>
 <script is:inline>
   (function () {
-    var b = document.querySelector('[data-burger]'), m = document.querySelector('[data-menu]'), h = document.documentElement;
-    if (!b || !m) return;
-    function set(o) { b.setAttribute('aria-expanded', o); h.classList.toggle('menu-aperto', o); }
-    b.addEventListener('click', function () { set(b.getAttribute('aria-expanded') !== 'true'); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && b.getAttribute('aria-expanded') === 'true') { set(false); b.focus(); } });
-    m.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
-    var t = document.querySelector('[data-testata]'), tick = false;
-    var lim = 24, limScuro = 1e9, solido = null, scuro = null;
-    function misura() { var pin = document.querySelector('[data-pin]'), buio = document.querySelector('[data-buio]'); lim = pin ? Math.max(24, pin.offsetHeight - window.innerHeight) : 24; limScuro = !pin ? 1e9 : pin.offsetHeight < window.innerHeight * 1.2 ? 24 : pin.offsetHeight - t.offsetHeight; if (buio) lim = Math.max(lim, buio.offsetTop + buio.offsetHeight - (buio.offsetHeight * .12) - t.offsetHeight); }
-    function sc() { tick = false; var v = window.scrollY > lim; if (v !== solido) { solido = v; t.classList.toggle('solido', v); } var s = !v && window.scrollY > limScuro; if (s !== scuro) { scuro = s; t.classList.toggle('scuro', s); } }
+    var h = document.documentElement, t = document.querySelector('[data-testata]'), b = document.querySelector('[data-apri]'); if (!t || !b) return;
+    function apri(o) { b.setAttribute('aria-expanded', o); b.textContent = o ? 'Chiudi' : 'Menu'; h.classList.toggle('menu-aperto', o); }
+    b.addEventListener('click', function () { apri(b.getAttribute('aria-expanded') !== 'true'); });
+    addEventListener('keydown', function (e) { if (e.key === 'Escape' && h.classList.contains('menu-aperto')) { apri(false); b.focus(); } });
+    t.addEventListener('click', function (e) { if (e.target.closest('nav a')) apri(false); });
+    matchMedia('(min-width: 60rem)').addEventListener('change', function () { apri(false); });
+    // scende: la barra si toglie di mezzo. sale: torna, su un fondo bianco
+    var y0 = scrollY, tick = false, via = false, st = false;
+    function sc() {
+      tick = false; var y = Math.max(0, scrollY), d = y - y0; if (Math.abs(d) < 6 && y > 40) return; y0 = y;
+      var v = d > 0 && y > 120 && !h.classList.contains('menu-aperto'), s = y > 40;
+      if (v !== via) { via = v; t.classList.toggle('via', v); } if (s !== st) { st = s; t.classList.toggle('staccata', s); }
+    }
     addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(sc); } }, { passive: true });
-    addEventListener('resize', function () { misura(); sc(); }); addEventListener('load', function () { misura(); sc(); });
-    misura(); sc();
-    window.matchMedia('(min-width: 60rem)').addEventListener('change', function () { set(false); });
+    t.addEventListener('focusin', function () { via = false; t.classList.remove('via'); }); sc();
   })();
 </script>
 <style is:global>
-  .testata { position: sticky; top: 0; z-index: 50; background: var(--carta); border-bottom: 1px solid color-mix(in srgb, var(--bosco) 14%, transparent); }
-  .barra { display: flex; align-items: center; justify-content: space-between; min-height: 4.25rem; }
-  .logo { display: inline-flex; align-items: center; gap: .6rem; }
-  .logo .marchio { width: 2.5rem; height: 2.5rem; flex: none; }
-  .logo { font: 400 1.7rem/1 var(--font-titoli); font-variation-settings: 'opsz' 20; color: var(--bosco); text-decoration: none; }
-  .menu ul { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: 1.75rem; }
-  .menu a { color: var(--inchiostro); text-decoration: none; font-weight: 500; }
-  .menu a:hover, .menu a[aria-current='page'] { color: var(--bosco); text-decoration: underline; text-underline-offset: .35em; }
-  .menu a.cta { background: var(--ambra); color: var(--inchiostro); padding: .55rem 1.2rem; border-radius: 999px; font-weight: 700; text-decoration: none; }
-  .menu a.cta:hover { background: var(--ocra); }
-  .burger { display: none; }
-  /* sulla hero: trasparente, chiaro allo scroll */
-  .js body[data-home] .testata { position: fixed; left: 0; right: 0; transition: background .6s var(--ease), border-color .6s var(--ease); }
-  .js body[data-home] .testata:not(.solido) { background: transparent; border-bottom-color: transparent; }
-  .js body[data-home] .testata.scuro:not(.solido) { background: #10130d; border-bottom-color: color-mix(in srgb, var(--carta) 10%, transparent); }
-  .js body[data-home] .testata:not(.solido) .logo, .js body[data-home] .testata:not(.solido) .menu a:not(.cta) { color: var(--carta); }
-  .js body[data-home] .testata:not(.solido) .menu a:not(.cta):hover { color: var(--ambra); }
-  .js body[data-home] .testata:not(.solido) .linee, .js body[data-home] .testata:not(.solido) .linee::before { background: var(--carta); }
+  .testata { position: fixed; z-index: 60; top: .75rem; left: .75rem; right: .75rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; max-width: 83rem; margin-inline: auto; padding: .4rem .4rem .4rem .85rem; border-radius: 99px; transition: translate .6s var(--ease), background .5s var(--ease), box-shadow .5s var(--ease); }
+  .testata.staccata { background: rgb(252 252 250 / .94); box-shadow: 0 .8rem 2.2rem -1.2rem rgb(27 32 22 / .45), 0 0 0 1px rgb(27 32 22 / .04); }
+  .testata.via { translate: 0 -160%; }
+  .logo { position: relative; z-index: 2; display: inline-flex; align-items: center; gap: .3rem; min-height: 2.75rem; color: var(--ink); font-weight: 700; font-size: 1.25rem; letter-spacing: -.045em; text-decoration: none; }
+  .logo .marchio { width: 2.5rem; height: 2.5rem; margin: -.1rem -.1rem 0 -.35rem; }
+  .menu ul { display: flex; }
+  .menu li a { display: block; padding: .7rem 1rem; border-radius: 99px; font-weight: 520; font-size: 1rem; text-decoration: none; transition: background .35s var(--ease); }
+  .menu li a:hover, .menu li a[aria-current] { background: rgb(27 32 22 / .07); }
+  .menu { margin-left: auto; }
+  .prenota { display: grid; place-items: center; min-height: 2.75rem; padding-inline: 1.35rem; border-radius: 99px; background: var(--ink); color: #fff; font-weight: 600; font-size: 1rem; text-decoration: none; transition: background .4s var(--ease); }
+  .prenota:hover { background: #343d29; }
+  .menu-piede, .apri { display: none; }
   @media (max-width: 59.99rem) {
-    .js .burger { display: inline-grid; place-items: center; width: 3rem; height: 3rem; background: none; border: 0; cursor: pointer; border-radius: 50%; }
-    .linee, .linee::before { content: ''; display: block; width: 1.6rem; height: 2px; background: var(--bosco); transition: transform .35s var(--ease); }
-    .linee { position: relative; transform: translateY(-4px); }
-    .linee::before { position: absolute; top: 8px; }
-    .menu-aperto .linee { transform: rotate(45deg); }
-    .menu-aperto .linee::before { transform: translateY(-8px) rotate(-90deg); }
-    .menu ul { flex-wrap: wrap; gap: .5rem 1.25rem; }
-    .menu { position: absolute; left: 0; right: 0; top: 100%; padding: 0 var(--gutter) 1rem; }
-    .js .menu { position: fixed; inset: 4.25rem 0 0 0; padding: 2rem var(--gutter); background: var(--bosco); clip-path: inset(0 0 0 100%); visibility: hidden; transition: clip-path .45s var(--ease), visibility 0s .45s; overflow-y: auto; }
-    .js.menu-aperto .menu { clip-path: inset(0); visibility: visible; transition: clip-path .45s var(--ease); }
-    .js .menu ul { flex-direction: column; align-items: flex-start; gap: 1.1rem; }
-    .js .menu a { color: var(--carta); font: 400 2.2rem/1.1 var(--font-titoli); font-variation-settings: 'opsz' 28; }
-    .js .menu a.cta { background: none; padding: 0; color: var(--ambra); }
-    .js .menu a:hover, .js .menu a[aria-current='page'] { color: var(--ambra); }
+    .prenota { display: none; }
+    .js .apri { position: relative; z-index: 2; display: block; min-height: 2.75rem; padding: 0 1.15rem; border: 0; border-radius: 99px; background: rgb(255 255 255 / .75); font-weight: 600; font-size: 1rem; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .js .staccata .apri { background: var(--ink); color: #fff; }
+    .js.menu-aperto .testata { background: none; box-shadow: none; }
+    .js .menu { position: fixed; z-index: 1; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 2rem; padding: 6rem var(--gutter) max(2rem, env(safe-area-inset-bottom)); background: linear-gradient(var(--cielo), var(--luce) 70%); opacity: 0; visibility: hidden; transition: opacity .45s var(--ease), visibility 0s .45s; overflow-y: auto; }
+    .js.menu-aperto .menu { opacity: 1; visibility: visible; transition: opacity .45s var(--ease); }
     .js.menu-aperto body { overflow: hidden; }
+    .js .menu ul { display: grid; }
+    .js .menu li { opacity: 0; transform: translate3d(0, 1.5rem, 0); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+    .js.menu-aperto .menu li { opacity: 1; transform: none; transition-delay: calc(.08s + var(--n) * 55ms); }
+    .js .menu li a { padding: .5rem 0; font-weight: 640; font-size: clamp(2.5rem, 12vw, 3.4rem); line-height: 1.02; letter-spacing: -.05em; }
+    .js .menu li a:hover, .js .menu li a[aria-current] { background: none; }
+    .js .menu li a[aria-current] { color: var(--muschio); }
+    .js .menu-piede { display: flex; gap: 1.5rem; margin: 0; font-weight: 600; }
+    .js .menu-piede a { padding-block: .6rem; }
+    html:not(.js) .testata { position: relative; inset: auto; flex-wrap: wrap; }
+    html:not(.js) .menu ul { flex-wrap: wrap; }
   }
 </style>

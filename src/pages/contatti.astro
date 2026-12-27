@@ -1,8 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
-import PaginaTesta from '../components/PaginaTesta.astro';
 import Bottone from '../components/Bottone.astro';
 import DaCliente from '../components/DaCliente.astro';
+import PaginaTesta from '../components/PaginaTesta.astro';
+import Ritaglio from '../components/Ritaglio.astro';
 import { contatti, wa } from '../config/contatti';
 const vie = [
   { nome: 'WhatsApp', testo: contatti.whatsapp.testo, href: wa('Ciao Chiara, ') },
@@ -11,29 +12,28 @@ const vie = [
 ];
 ---
 <Base titolo="Contatti" descrizione="Contatta Chiara Cortese su WhatsApp o Instagram. Alba (CN) e online.">
-  <PaginaTesta titolo="Scrivimi." seo="contatti di Chiara Cortese, yoga ad Alba" foto="contatti" intro="Ti rispondo io.">
-    <p class="cta"><Bottone href={wa('Ciao Chiara, ')} esterno>Apri WhatsApp</Bottone></p>
+  <PaginaTesta parola="Ciao" tinta="nebbia" calda alto titolo="Scrivimi, ti rispondo io." intro="Per una lezione, per la videoteca o solo per capire da dove iniziare.">
+    <div slot="figura" class="lei"><Ritaglio nome="ciao" subito alt="Chiara Cortese guarda verso di te, con le mani tra i capelli" sizes="(min-width: 60rem) 26rem, 62vw" /></div>
+    <Bottone href={wa('Ciao Chiara, ')} esterno forte>Apri WhatsApp</Bottone>
   </PaginaTesta>
-  <section class="sezione beige" aria-label="Contatti">
-    <div class="wrap">
-      <ul>
-        {vie.map((v) => <li class="rivela"><a href={v.href} rel="noopener"><span class="nome">{v.nome}</span><span class="dato">{v.testo}</span><span class="f" aria-hidden="true">→</span></a></li>)}
-        <li class="rivela dove"><span class="nome">Dove</span><span class="dato">Lyra Benessere &amp; Saune, Alba (CN)</span></li>
-      </ul>
-      <DaCliente cosa="email" />
-    </div>
+  <section class="wrap vie" aria-label="Contatti">
+    <ul>
+      {vie.map((v) => <li class="rivela"><a href={v.href} rel="noopener"><b>{v.nome}</b><span>{v.testo}</span><i aria-hidden="true">→</i></a></li>)}
+      <li class="rivela"><div><b>Dove</b><span>Lyra Benessere &amp; Saune, Alba (CN)</span></div></li>
+    </ul>
+    <DaCliente cosa="email, indirizzo completo" />
   </section>
 </Base>
 <style>
-  .cta { margin: 2rem 0 0; }
-  ul { list-style: none; padding: 0; margin: 0; border-top: 1px solid color-mix(in srgb, var(--bosco) 26%, transparent); }
-  li { border-bottom: 1px solid color-mix(in srgb, var(--bosco) 26%, transparent); }
-  li a, .dove { display: grid; grid-template-columns: 1fr auto; gap: .35rem 1.5rem; align-items: baseline; padding-block: clamp(1.4rem, 3vw, 2.25rem); color: var(--inchiostro); text-decoration: none; }
-  @media (min-width: 56rem) { li a, .dove { grid-template-columns: 1fr 1fr 2rem; } }
-  .nome { font: 400 clamp(1.9rem, 1.2rem + 2.6vw, 3.6rem)/1.05 var(--font-titoli); font-variation-settings: 'opsz' 28; letter-spacing: -.015em; color: var(--bosco); transition: transform .6s var(--ease); }
-  .dato { grid-row: 2; font-size: 1.15rem; }
-  @media (min-width: 56rem) { .dato { grid-row: auto; } }
-  .f { font-size: 1.5rem; transition: transform .6s var(--ease); }
-  a:hover .nome { transform: translateX(.6rem); }
-  a:hover .f { transform: translateX(-.4rem); color: var(--terra); }
+  .lei { position: absolute; left: 50%; bottom: -3rem; height: 90%; translate: -50% 0; }
+  .lei :global(.rit), .lei :global(img) { height: 100%; width: auto; max-width: none; }
+  @media (min-width: 60rem) { .lei { height: 98%; bottom: -5rem; } }
+  .vie { padding-top: clamp(3.5rem, 8vw, 6.5rem); }
+  ul { display: grid; gap: .5rem; }
+  li > * { position: relative; display: grid; gap: .3rem; padding: 1.35rem 1.5rem; border-radius: 1.5rem; background: #fff; text-decoration: none; }
+  b { font-weight: 620; font-size: clamp(1.8rem, 1.4rem + 1.8vw, 3rem); letter-spacing: -.045em; line-height: 1; }
+  span { color: var(--grigio); font-size: 1.1rem; }
+  i { position: absolute; right: 1.5rem; top: 50%; translate: 0 -50%; font-style: normal; font-size: 1.4rem; transition: transform .5s var(--ease); }
+  @media (hover: hover) { a:hover i { transform: translateX(.35rem); } }
+  @media (min-width: 60rem) { li > * { grid-template-columns: 1fr 1fr 2rem; align-items: center; padding: 1.75rem 2rem; } i { right: 2rem; } }
 </style>

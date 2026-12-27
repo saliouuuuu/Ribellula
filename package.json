@@ -8,11 +8,10 @@
     "build": "astro build && node scripts/postbuild.mjs",
     "preview": "wrangler dev",
     "check": "astro check",
-    "img": "node scripts/img.mjs"
+    "img": "node scripts/scene.mjs"
   },
   "dependencies": {
-    "@fontsource-variable/bodoni-moda": "^5.3.1",
-    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource-variable/mona-sans": "^6.0.1",
     "astro": "^7.4.14"
   },
   "devDependencies": {

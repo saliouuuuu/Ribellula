@@ -1,0 +1,22 @@
+---
+// Una figura o un elemento ritagliato (src/data/scene.json, prodotto da scripts/scene.mjs) in AVIF e WebP con trasparenza.
+// Le foto di Chiara non sono nel repository: senza i file la figura semplicemente non compare.
+import { existsSync } from 'node:fs';
+import scene from '../data/scene.json';
+interface Props { nome: keyof typeof scene; sizes: string; alt?: string; class?: string; subito?: boolean }
+const { nome, sizes, alt = '', class: cls, subito = false } = Astro.props;
+const v = scene[nome], L = v.larghezze, base = `/img/${v.dir}/${nome}`;
+const set = (e: string) => L.map((w) => `${base}-${w}.${e} ${w}w`).join(', ');
+const c = existsSync(`public${base}-${L[0]}.avif`);
+if (!c) console.warn(`[ritaglio] manca ${base}`);
+---
+{c && (
+  <picture class:list={['rit', cls]}>
+    <source type="image/avif" srcset={set('avif')} sizes={sizes} />
+    <img src={`${base}-${L[Math.min(1, L.length - 1)]}.webp`} srcset={set('webp')} sizes={sizes} alt={alt} width={v.w} height={v.h} loading={subito ? 'eager' : 'lazy'} decoding="async" fetchpriority={subito ? 'high' : undefined} />
+  </picture>
+)}
+<style is:global>
+  .rit { display: block; }
+  .rit img { display: block; width: 100%; height: auto; }
+</style>

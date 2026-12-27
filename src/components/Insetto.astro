@@ -1,0 +1,51 @@
+---
+// La libellula del nome: arriva in volo e si posa. Il punto di appoggio (le zampe) è l'origine del componente.
+// Guarda a sinistra; con --verso: 1 e --zampe: -73.9% guarda a destra.
+// Ali e corpo sono due immagini separate, così in volo le ali battono davvero.
+import Ritaglio from './Ritaglio.astro';
+interface Props { class?: string }
+const { class: cls } = Astro.props;
+---
+<div class:list={['insetto', cls]} aria-hidden="true" data-insetto><div class="ins-volo" data-ins-volo><div class="ins-corpo">
+  <Ritaglio nome="libellula-ali" sizes="(min-width: 48rem) 9rem, 5rem" class="ins-ali" />
+  <Ritaglio nome="libellula-corpo" sizes="(min-width: 48rem) 9rem, 5rem" class="ins-c" />
+</div></div></div>
+<style is:global>
+  .insetto { position: absolute; width: var(--ins, 5rem); aspect-ratio: 1817 / 1363; translate: var(--zampe, -26.1%) -95%; pointer-events: none; }
+  .ins-corpo { position: absolute; inset: 0; transform: scaleX(var(--verso, -1)); }
+  .ins-ali, .ins-c { position: absolute; inset: 0; }
+  .ins-ali { transform-origin: 64.8% 46.9%; }
+  .js .ins-volo { opacity: 0; }
+  .ins-volo.posata { opacity: 1; }
+  .in-volo .ins-ali { animation: ali .075s linear infinite alternate; }
+  .posata .ins-ali { animation: ali-quiete 7s ease-in-out infinite; }
+  @keyframes ali { from { transform: scaleY(1.04) rotate(3deg); opacity: .95; } to { transform: scaleY(.5) rotate(-9deg); opacity: .6; } }
+  @keyframes ali-quiete { 0%, 70%, 100% { transform: none; } 73% { transform: scaleY(.86) rotate(-3deg); } 76% { transform: none; } 79% { transform: scaleY(.9) rotate(-2deg); } 82% { transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .js .ins-volo { opacity: 1; } .ins-ali { animation: none !important; } }
+</style>
+<script>
+  import { ridotto, segui } from '../scripts/regia';
+  document.querySelectorAll<HTMLElement>('[data-insetto]').forEach((el) => {
+    const v = el.querySelector<HTMLElement>('[data-ins-volo]')!; if (ridotto) return;
+    let stato: 'fuori' | 'volo' | 'posata' = 'fuori', anim: Animation | null = null;
+    // curva di volo: entra da sinistra in alto, sfarfalla, rallenta e si appoggia. Al contrario quando se ne va.
+    const strada = (verso: 1 | -1) => {
+      const W = innerWidth, k: Keyframe[] = [], N = 24;
+      for (let i = 0; i <= N; i++) {
+        const u = i / N, r = 1 - u, q = Math.pow(r, 1.7);
+        k.push({ offset: u, opacity: Math.min(1, u * 9), transform: `translate3d(${(-verso * q * W * .9).toFixed(1)}px, ${(-q * 190 + Math.sin(u * 10.5) * 26 * r - Math.sin(Math.PI * u) * 34).toFixed(1)}px, 0) rotate(${(-verso * (Math.sin(u * 9) * 10 * r + 7 * r)).toFixed(1)}deg)` });
+      }
+      return k;
+    };
+    const arriva = () => { if (stato !== 'fuori') return; stato = 'volo'; anim?.cancel(); v.classList.remove('posata'); v.classList.add('in-volo');
+      anim = v.animate(strada(1), { duration: 3000, easing: 'cubic-bezier(.3,.2,.25,1)', fill: 'both' });
+      anim.onfinish = () => { stato = 'posata'; v.classList.remove('in-volo'); v.classList.add('posata'); anim?.cancel(); anim = null; }; };
+    const parte = () => { if (stato !== 'posata') return; stato = 'fuori'; v.classList.remove('posata'); v.classList.add('in-volo');
+      anim = v.animate(strada(-1).reverse().map((k, i, a) => ({ ...k, offset: i / (a.length - 1) })), { duration: 1500, easing: 'cubic-bezier(.5,0,.8,.6)', fill: 'both' });
+      anim.onfinish = () => v.classList.remove('in-volo'); };
+    let vista = false;
+    new IntersectionObserver(([e]) => { vista = e.isIntersecting; if (vista) setTimeout(() => vista && arriva(), scrollY < 10 ? 1300 : 350); }, { threshold: .9 }).observe(el);
+    const soglia = el.closest('[data-hero]');
+    if (soglia) segui(({ s, vh }) => { if (s > vh * .16) parte(); else if (s < vh * .04 && vista && stato === 'fuori') arriva(); });
+  });
+</script>
