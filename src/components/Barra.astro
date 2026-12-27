@@ -1,21 +1,54 @@
 ---
-// Barra in basso, solo su telefono e solo dove si decide (lezioni, videoteca, workshop).
+// Barra in basso, solo su telefono e solo dove si decide (lezioni, videoteca).
 // Compare quando nessun altro pulsante importante è a schermo e sparisce appena ce n'è uno: non copre mai una scelta.
-interface Props { titolo: string; testo?: string; href: string; etichetta: string; esterno?: boolean; lezione?: boolean }
+// Con "lezione" è una pila: toccandola si passa alla lezione dopo, il pulsante prenota quella che si vede (src/scripts/prossima.ts).
+import { aspetto, inizio, lezioni } from '../config/lezioni';
+import Ritaglio from './Ritaglio.astro';
+interface Props { href: string; etichetta: string; titolo?: string; testo?: string; esterno?: boolean; lezione?: boolean }
 const { titolo, testo, href, etichetta, esterno = false, lezione = false } = Astro.props;
+const fuori = esterno ? { target: '_blank', rel: 'noopener' } : {};
 ---
-<div class="barra" data-barra inert>
-  <p><b data-prossima={lezione ? 'nome' : undefined}>{titolo}</b>{testo && <span data-prossima={lezione ? 'quando' : undefined}>{testo}</span>}</p>
-  <a href={href} data-prossima={lezione ? 'link' : undefined} {...(esterno ? { target: '_blank', rel: 'noopener' } : {})}>{etichetta}</a>
+<div class:list={['barra', { pila: lezione }]} data-barra data-pila={lezione ? '' : undefined} inert>
+  <div class="dentro">
+    {lezione ? (
+      <button type="button" class="gira" data-gira aria-label="Cambia lezione">
+        {lezioni.map((l, i) => { const { figura, alta, tinta } = aspetto(l); return (
+          <span class:list={['foglio', { su: i === 0 }]} data-foglio={l.nome}>
+            <span class="mini" style={`--c:var(--${tinta});--h:${alta}`}><Ritaglio nome={figura} sizes="(min-width: 60rem) 20rem, 60vw" /></span>
+            <span class="t"><b>{l.nome}</b><small>{l.giorno.toLowerCase()}{l.orario && `, ${inizio(l)}`}</small></span>
+          </span>
+        ); })}
+        <svg class="frecce" viewBox="0 0 14 26" aria-hidden="true"><path d="m7 1.5 4.6 6H2.4zM7 24.5l4.6-6H2.4z" /></svg>
+      </button>
+    ) : <p class="t"><b>{titolo}</b>{testo && <small>{testo}</small>}</p>}
+    <a href={href} data-vai {...fuori}>{etichetta}</a>
+  </div>
 </div>
 <style>
-  .barra { position: fixed; z-index: 50; left: .75rem; right: .75rem; bottom: max(.75rem, env(safe-area-inset-bottom)); display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .4rem .4rem .4rem 1.35rem; border-radius: 99px; background: rgb(252 252 250 / .96); box-shadow: 0 .8rem 2.2rem -1rem rgb(27 32 22 / .5), 0 0 0 1px rgb(27 32 22 / .05); translate: 0 170%; transition: translate .6s var(--ease); }
+  .barra { position: fixed; z-index: 50; left: .75rem; right: .75rem; bottom: max(.75rem, env(safe-area-inset-bottom)); translate: 0 190%; transition: translate .6s var(--ease); }
   .barra.su { translate: 0 0; }
-  p { display: grid; gap: .1rem; margin: 0; min-width: 0; line-height: 1.2; }
-  b { font-weight: 640; letter-spacing: -.02em; } span { font-size: .95rem; color: var(--grigio); }
-  a { flex: none; display: grid; place-items: center; min-height: 2.9rem; padding-inline: 1.4rem; border-radius: 99px; background: var(--ink); color: #fff; font-weight: 600; text-decoration: none; }
-  a:active { transform: scale(.975); }
+  .dentro { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .4rem; border-radius: 1.65rem; background: #fdfdfb; box-shadow: 0 .9rem 2.2rem -1rem rgb(27 32 22 / .55), 0 0 0 1px rgb(27 32 22 / .04); }
+  p { margin: 0 0 0 1rem; }
+  .t { display: grid; gap: .1rem; min-width: 0; line-height: 1.2; text-align: left; }
+  b { font-weight: 640; letter-spacing: -.02em; white-space: nowrap; } small { font-size: .95rem; color: var(--grigio); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  a { flex: none; display: grid; place-items: center; min-height: 3.1rem; padding-inline: 1.4rem; border-radius: 1.3rem; background: var(--scuro); box-shadow: var(--scuro-o); color: #fff; font-weight: 600; text-decoration: none; transition: scale .4s var(--ease), box-shadow .3s var(--ease); -webkit-tap-highlight-color: transparent; }
+  a:active { scale: .97; box-shadow: var(--premuto); }
+
+  /* la pila: due fogli che spuntano sotto dicono che ce ne sono altri */
+  .pila { padding-bottom: .65rem; }
+  .pila::before, .pila::after { content: ''; position: absolute; height: 2.5rem; border-radius: 1.5rem; }
+  .pila::before { inset: auto .85rem .3rem; z-index: 0; background: #d9dcd3; box-shadow: 0 .6rem 1.2rem -.6rem rgb(27 32 22 / .45); }
+  .pila::after { inset: auto 1.7rem 0; z-index: -1; background: #bfc4b8; }
+  .gira { flex: 1; position: relative; display: grid; align-items: center; min-width: 0; padding: 0 1.5rem 0 0; border: 0; border-radius: 1.3rem; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .foglio { grid-area: 1 / 1; display: flex; align-items: center; gap: .7rem; min-width: 0; opacity: 0; visibility: hidden; transform: translate3d(0, .85rem, 0) scale(.95); transition: transform .5s var(--ease), opacity .3s var(--ease), visibility 0s .3s; }
+  .foglio.su { opacity: 1; visibility: visible; transform: none; transition: transform .5s var(--ease), opacity .4s var(--ease), visibility 0s; }
+  .foglio.via { transform: translate3d(0, -.85rem, 0) scale(.98); }
+  .mini { flex: none; display: grid; place-items: end center; width: 3.1rem; height: 3.1rem; padding-bottom: .22rem; border-radius: 1.3rem; background: linear-gradient(color-mix(in oklab, var(--c) 86%, #8d9384), var(--c)); overflow: clip; }
+  .mini :global(.rit), .mini :global(img) { height: calc(2.65rem * var(--h)); width: auto; max-width: none; }
+  .frecce { position: absolute; right: .35rem; top: 50%; width: .8rem; height: 1.5rem; margin-top: -.75rem; fill: var(--ink); }
+  @media (max-width: 22.4rem) { .mini { display: none; } .foglio { padding-left: .85rem; } }
   @media (min-width: 60rem) { .barra { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .foglio, .foglio.via { transform: none; } }
 </style>
 <script>
   const b = document.querySelector<HTMLElement>('[data-barra]');

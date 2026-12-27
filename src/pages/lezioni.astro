@@ -8,13 +8,14 @@ import Domande from '../components/Domande.astro';
 import PaginaTesta from '../components/PaginaTesta.astro';
 import Passi from '../components/Passi.astro';
 import Ritaglio from '../components/Ritaglio.astro';
+import Selettore from '../components/Selettore.astro';
+import Tessera from '../components/Tessera.astro';
 import Voci from '../components/Voci.astro';
 import { waLezioni } from '../config/contatti';
-import { lezioni, waLezione } from '../config/lezioni';
+import { aspetto, lezioni, waLezione } from '../config/lezioni';
 import { conPayhip } from '../config/payhip';
 import { mappa, pratico } from '../config/pratico';
 import { luogo } from '../config/seo';
-const pose = ['corvo', 'laterale', 'verticale'] as const, h = [.62, .92, 1], tinte = ['salvia', 'nebbia', 'sabbia'];
 const faq = [
   ...(pratico.livello ? [{ d: 'Non ho mai fatto yoga: posso venire?', r: pratico.livello }] : []),
   { d: 'Come prenoto una lezione?', r: 'Scrivi a Chiara su WhatsApp: ti risponde lei con prezzi e disponibilità.' },
@@ -42,10 +43,12 @@ const dati = { '@context': 'https://schema.org', '@graph': [
     </div>
   </PaginaTesta>
 
-  <section class="tre" aria-label="Le lezioni della settimana">
-    {lezioni.map((l, i) => (
-      <article class="lez rivela" data-riga={l.nome} style={`--c:var(--${tinte[i % 3]})`}>
-        <div class="posa" aria-hidden="true" style={`--h:${h[i % 3]}`}><p class="parolona"><span>{l.giorno.slice(0, 3)}</span></p><div class="fig"><i></i><Ritaglio nome={pose[i % 3]} sizes="(min-width: 60rem) 20rem, 60vw" /></div></div>
+  <section class="settimana" aria-label="Le lezioni della settimana">
+    <div class="scelta rivela"><Selettore per="giorni" etichetta="Scegli il giorno" voci={lezioni.map((l) => ({ testo: l.giorno, voce: l.nome }))} /></div>
+    <div class="tre" id="giorni" data-giorni>
+    {lezioni.map((l) => { const { figura, alta, tinta } = aspetto(l); return (
+      <article class="lez rivela" data-riga={l.nome} style={`--c:var(--${tinta})`}>
+        <div class="posa" aria-hidden="true" style={`--h:${alta}`}><p class="parolona"><span>{l.giorno.slice(0, 3)}</span></p><div class="fig"><i></i><Ritaglio nome={figura} sizes="(min-width: 60rem) 20rem, 60vw" /></div></div>
         <div class="dati">
           <h2>{l.nome}</h2>
           <p class="quando">{l.giorno}{l.orario && `, ${l.orario}`}</p>
@@ -53,7 +56,8 @@ const dati = { '@context': 'https://schema.org', '@graph': [
           <Bottone href={waLezione(l)} esterno tipo="linea" class="b-lez">{l.orario ? `Prenota ${l.giorno.toLowerCase()}` : 'Chiedi l\'orario'}</Bottone>
         </div>
       </article>
-    ))}
+    ); })}
+    </div>
   </section>
   <DaCliente cosa="orario Aerial yoga, indirizzo completo, lezioni online dal vivo, settimane di pausa" />
 
@@ -70,6 +74,7 @@ const dati = { '@context': 'https://schema.org', '@graph': [
     </section>
   ) : <div class="wrap"><DaCliente cosa="prezzi: lezione di prova, lezione singola, carnet; cosa portare; risposta a chi non ha mai fatto yoga" /></div>}
 
+  <Tessera href="/videoteca" titolo="Quel giorno non puoi?" testo="Pratica a casa, con la videoteca." invito="Vai alla videoteca" />
   <Voci />
   <Chi />
 
@@ -77,7 +82,7 @@ const dati = { '@context': 'https://schema.org', '@graph': [
     <h2 id="t-faq" class="rivela">Prima di iniziare.</h2>
     <Domande voci={faq} />
   </section>
-  <Barra lezione titolo={lezioni[0].nome} testo={`${lezioni[0].giorno.toLowerCase()}${lezioni[0].orario && `, ${lezioni[0].orario}`}`} href={waLezioni} etichetta="Prenota" esterno />
+  <Barra lezione href={waLezioni} etichetta="Prenota" esterno />
 </Base>
 <script>import '../scripts/prossima';</script>
 <style>
@@ -85,7 +90,8 @@ const dati = { '@context': 'https://schema.org', '@graph': [
   .alta :global(.rit), .alta :global(img) { height: 100%; width: auto; max-width: none; }
   .alta i, .fig i { position: absolute; bottom: -1.2%; height: 5.5%; border-radius: 50%; background: radial-gradient(closest-side, rgb(27 32 22 / .45), rgb(27 32 22 / .14) 60%, transparent); }
   @media (min-width: 60rem) { .alta { height: 79%; bottom: 5.5rem; } }
-  .tre { display: grid; gap: .75rem; width: min(100% - 1.5rem, 83rem); margin: clamp(3.5rem, 8vw, 6.5rem) auto 0; }
+  .settimana { margin-top: clamp(3rem, 8vw, 6.5rem); }
+  .tre { display: grid; gap: .75rem; width: min(100% - 1.5rem, 83rem); margin-inline: auto; }
   @media (min-width: 60rem) { .tre { grid-template-columns: repeat(3, 1fr); } }
   .lez { display: grid; grid-template-rows: auto 1fr; border-radius: var(--giro); background: #fff; overflow: clip; }
   .posa { position: relative; display: grid; justify-items: center; align-items: end; height: 21rem; padding-bottom: 1.35rem; background: linear-gradient(color-mix(in oklab, var(--c) 82%, #8d9384), var(--c) 50%, #fff); }
@@ -94,11 +100,23 @@ const dati = { '@context': 'https://schema.org', '@graph': [
   .fig { position: relative; height: calc(17.5rem * var(--h)); }
   .fig :global(.rit), .fig :global(img) { height: 100%; width: auto; max-width: none; }
   .fig i { left: 0; width: 80%; }
-  .dati { display: grid; align-content: start; justify-items: start; gap: .5rem; padding: .5rem 1.5rem 1.5rem; }
+  .dati { display: grid; grid-template-rows: auto auto 1fr auto; justify-items: start; gap: .5rem; padding: .5rem 1.5rem 1.5rem; }
   .dati h2 { font-size: clamp(2rem, 1.7rem + 1vw, 2.6rem); }
   .dati p { margin: 0; line-height: 1.42; }
   .quando { font-weight: 600; }
   .dati :global(.b-lez) { width: 100%; margin-top: .6rem; }
+  /* telefono: un giorno alla volta, si scorre di lato o si tocca il giorno. La scheda dopo spunta dal bordo */
+  @media (max-width: 43.99rem) {
+    .scelta { margin: 0 .75rem .75rem; }
+    .tre { display: flex; width: auto; padding-inline: .75rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: .75rem; scrollbar-width: none; overscroll-behavior-x: contain; }
+    .tre::-webkit-scrollbar { display: none; }
+    .lez { flex: 0 0 calc(100% - 1.25rem); scroll-snap-align: start; }
+    :global(.js) .lez.rivela { opacity: 1; transform: none; }
+  }
+  @media (min-width: 44rem) { .scelta { display: none; } }
+  :global(html:not(.js)) .scelta { display: none; }
+  /* tablet: figura a sinistra, testo a destra */
+  @media (min-width: 44rem) and (max-width: 59.99rem) { .lez { grid-template: auto / 1fr 1fr; } .dati { grid-template-rows: none; align-content: center; padding: 1.5rem 2rem; } .posa { background: linear-gradient(100deg, color-mix(in oklab, var(--c) 82%, #8d9384), var(--c) 62%, #fff); } }
   .prossima .quando::after { content: ' · la prossima'; color: var(--muschio); }
   .inviti { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.5rem; margin-top: 1.5rem; } .inviti :global(.btn) { margin-top: 0; }
   .prezzi li { display: flex; align-items: baseline; justify-content: space-between; gap: 1.5rem; padding-block: 1.2rem; border-top: 1px solid rgb(27 32 22 / .16); font-size: clamp(1.2rem, 1.1rem + .4vw, 1.4rem); } .prezzi b { font-weight: 640; font-size: 1.5em; letter-spacing: -.04em; white-space: nowrap; }

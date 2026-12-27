@@ -1,16 +1,21 @@
 ---
-// Come funziona, un passo alla volta. Con il titolo: titolo fermo a sinistra e passi a destra. Senza: tre colonne.
+// Come funziona, un passo alla volta. Il primo tasto è premibile adesso, gli altri vengono dopo: si vede a colpo d'occhio che c'è una cosa sola da fare.
+// Con il titolo: titolo fermo a sinistra e passi a destra. Senza: tre colonne.
 interface Props { voci: { titolo: string; testo: string; href?: string; vai?: string }[]; titolo?: string; etichetta?: string }
 const { voci, titolo, etichetta } = Astro.props;
 ---
 <section class:list={['wrap passi', { due: titolo, sola: !titolo }]} aria-label={titolo ?? etichetta}>
   {titolo && <h2 class="rivela">{titolo}</h2>}
-  <ol>{voci.map((v) => <li class="rivela"><h3>{v.titolo}</h3><p>{v.testo}{v.href && <> <a class="vai" href={v.href} target="_blank" rel="noopener">{v.vai} <span aria-hidden="true">→</span></a></>}</p></li>)}</ol>
+  <ol>{voci.map((v, i) => <li class="rivela"><i class:list={['tasto', { ora: i === 0 }]} aria-hidden="true">{i + 1}</i><div><h3>{v.titolo}</h3><p>{v.testo}{v.href && <> <a class="vai" href={v.href} target="_blank" rel="noopener">{v.vai} <span aria-hidden="true">→</span></a></>}</p></div></li>)}</ol>
 </section>
 <style>
   .sola { margin-top: clamp(4rem, 9vw, 7rem); }
-  li { padding-block: 1.35rem; border-top: 1px solid rgb(27 32 22 / .16); }
-  h3 { font-size: clamp(1.7rem, 1.4rem + 1.4vw, 2.6rem); margin-bottom: .4rem; }
-  li p { margin: 0; color: var(--grigio); line-height: 1.45; } li .vai { color: var(--ink); }
-  @media (min-width: 48rem) { .sola ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; } .sola h3 { font-size: clamp(1.55rem, .2rem + 2.9vw, 2.6rem); } }
+  ol { display: grid; gap: 2rem; }
+  li { display: grid; grid-template-columns: auto 1fr; gap: 1.1rem; }
+  .tasto { display: grid; place-items: center; width: 3.1rem; height: 3.1rem; border-radius: 1.05rem; background: #e6e9e1; color: var(--grigio); font-style: normal; font-weight: 640; font-size: 1.2rem; line-height: 1; }
+  .ora { background: var(--scuro); box-shadow: var(--scuro-o); color: #fff; }
+  h3 { font-size: clamp(1.7rem, 1.4rem + 1.4vw, 2.6rem); margin: .35rem 0 .4rem; }
+  p { margin: 0; color: var(--grigio); line-height: 1.45; } .vai { color: var(--ink); }
+  @media (min-width: 48rem) { .sola ol { grid-template-columns: repeat(3, 1fr); gap: 2.5rem; } .sola li { grid-template-columns: 1fr; align-content: start; } .sola h3 { font-size: clamp(1.55rem, .2rem + 2.9vw, 2.6rem); } }
+  @media (min-width: 60rem) { .due ol { gap: 2.75rem; } .due li { gap: 1.75rem; } .due .tasto { width: 3.6rem; height: 3.6rem; border-radius: 1.2rem; font-size: 1.35rem; } }
 </style>

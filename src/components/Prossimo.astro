@@ -4,14 +4,14 @@ import Bottone from './Bottone.astro';
 import DaCliente from './DaCliente.astro';
 import { dataLunga, invitoEvento, prossimo as e } from '../config/eventi';
 ---
-<article class="prossimo rivela">
+<article class="prossimo vetro rivela">
   <h2>{e ? e.titolo : 'Vuoi sapere quando c\'è il prossimo?'}</h2>
   <p>{e ? `${e.sottotitolo ? e.sottotitolo + '. ' : ''}${dataLunga(e.data)}${e.orari ? `, ${e.orari}` : ''}. ${e.luogo}.${e.quota ? ` Quota ${e.quota}.` : ''}` : 'Scrivimi su WhatsApp e ti avviso quando esce una data.'}</p>
   <Bottone href={invitoEvento.href} esterno forte>{invitoEvento.testo}</Bottone>
   <DaCliente cosa="prossimo evento: titolo, data, orari, luogo, quota, foto" />
 </article>
 <style>
-  .prossimo { display: grid; gap: .9rem; padding: 1.6rem 1.35rem 1.35rem; border-radius: calc(var(--giro) - .5rem); background: #fff; }
+  .prossimo { display: grid; gap: .9rem; padding: 1.6rem 1.35rem 1.35rem; border-radius: calc(var(--giro) - .5rem); }
   h2 { font-size: clamp(1.9rem, 1.5rem + 1.6vw, 2.8rem); line-height: 1.02; }
   p { margin: 0 0 .5rem; line-height: 1.42; font-size: 1.1rem; }
 </style>

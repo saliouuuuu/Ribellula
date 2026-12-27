@@ -63,7 +63,7 @@ import Bottone from './Bottone.astro';
   h1 { font-size: clamp(1.7rem, 1.25rem + 1.75vw, 2.9rem); line-height: 1.04; max-width: 13.5em; }
   .azioni { display: flex; align-items: center; gap: .75rem; }
   .azioni :global(.btn) { white-space: nowrap; }
-  .azioni :global(.btn-linea) { background: rgb(255 255 255 / .55); }
+  .azioni :global(.btn-linea) { background: var(--chiaro); box-shadow: var(--chiaro-o); }
   @media (max-width: 47.99rem) and (max-aspect-ratio: 1) { .azioni { gap: .5rem; } .azioni :global(.btn-primario) { flex: 1.25; } .azioni :global(.btn-linea) { flex: 1; } }
   @media (max-width: 23.9rem) { .azioni :global(.btn) { padding-left: 1.15rem; font-size: 1rem; } .azioni :global(.btn-liscio) { padding-inline: .9rem; } }
 

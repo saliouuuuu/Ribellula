@@ -20,6 +20,8 @@ Fonte: help.payhip.com, letto a dicembre 2026.
 
 ## Cosa compilare in `dati-cliente/sito.json`
 - `payhip`: `negozio`, `abbonamento`, `pacchetto`, facoltativi `annuale` e `lezioneGratis`; `prezzi` nella forma `"€ 19"`; `giorniGratis`; `nuove`; `pagamenti`
+  - con `annuale` la scheda dell'abbonamento mostra il selettore "Ogni mese / Un anno" e il risparmio, calcolato dai due prezzi
+  - con `lezioneGratis` compare la scheda scura "Una lezione gratis" sotto alle formule
 - `voci`: frasi vere di chi pratica con Chiara
 - `videoteca`: elenco delle lezioni registrate
 - `pratico`: prezzi delle lezioni ad Alba, cosa portare, risposta a chi non ha mai fatto yoga

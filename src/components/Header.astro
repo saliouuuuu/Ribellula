@@ -51,13 +51,14 @@ const qui = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
   .menu li a { display: block; padding: .7rem 1rem; border-radius: 99px; font-weight: 520; font-size: 1rem; text-decoration: none; transition: background .35s var(--ease); }
   .menu li a:hover, .menu li a[aria-current] { background: rgb(27 32 22 / .07); }
   .menu { margin-left: auto; }
-  .prenota { display: grid; place-items: center; min-height: 2.75rem; padding-inline: 1.35rem; border-radius: 99px; background: var(--ink); color: #fff; font-weight: 600; font-size: 1rem; text-decoration: none; transition: background .4s var(--ease); }
-  .prenota:hover { background: #343d29; }
+  .prenota { display: grid; place-items: center; min-height: 2.75rem; padding-inline: 1.35rem; border-radius: 99px; background: var(--scuro); box-shadow: var(--scuro-o); color: #fff; font-weight: 600; font-size: 1rem; text-decoration: none; transition: filter .4s var(--ease), box-shadow .3s var(--ease); }
+  .prenota:hover { filter: brightness(1.16); } .prenota:active { box-shadow: var(--premuto); }
   .menu-piede, .apri { display: none; }
   @media (max-width: 59.99rem) {
     .prenota { display: none; }
-    .js .apri { position: relative; z-index: 2; display: block; min-height: 2.75rem; padding: 0 1.15rem; border: 0; border-radius: 99px; background: rgb(255 255 255 / .75); font-weight: 600; font-size: 1rem; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-    .js .staccata .apri { background: var(--ink); color: #fff; }
+    .js .apri { position: relative; z-index: 2; display: block; min-height: 2.75rem; padding: 0 1.15rem; border: 0; border-radius: 99px; background: var(--chiaro); box-shadow: var(--chiaro-o); font-weight: 600; font-size: 1rem; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .js .staccata .apri { background: var(--scuro); box-shadow: var(--scuro-o); color: #fff; }
+    .js .apri:active { box-shadow: var(--premuto); }
     .js.menu-aperto .testata { background: none; box-shadow: none; }
     .js .menu { position: fixed; z-index: 1; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 2rem; padding: 6rem var(--gutter) max(2rem, env(safe-area-inset-bottom)); background: linear-gradient(var(--cielo), var(--luce) 70%); opacity: 0; visibility: hidden; transition: opacity .45s var(--ease), visibility 0s .45s; overflow-y: auto; }
     .js.menu-aperto .menu { opacity: 1; visibility: visible; transition: opacity .45s var(--ease); }

@@ -14,11 +14,11 @@ const { voci } = Astro.props;
   details[open]::details-content { block-size: auto; opacity: 1; }
   summary { display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; min-height: 4rem; padding: 1.1rem 1.1rem 1.1rem 1.35rem; cursor: pointer; list-style: none; font-weight: 600; font-size: clamp(1.1rem, 1.04rem + .35vw, 1.3rem); line-height: 1.22; letter-spacing: -.022em; -webkit-tap-highlight-color: transparent; }
   summary::-webkit-details-marker { display: none; }
-  i { position: relative; flex: none; width: 2rem; height: 2rem; border-radius: 50%; background: var(--luce); transition: transform .55s var(--ease); }
-  i::before, i::after { content: ''; position: absolute; left: 30%; right: 30%; top: 50%; height: 1.75px; margin-top: -.9px; border-radius: 2px; background: var(--ink); }
-  i::after { transform: rotate(90deg); transition: transform .55s var(--ease); }
-  details[open] i { transform: rotate(180deg); }
-  details[open] i::after { transform: rotate(0); }
+  i { position: relative; flex: none; width: 2.1rem; height: 2.1rem; border-radius: .75rem; background: var(--tasto); }
+  i::before, i::after { content: ''; position: absolute; left: 31%; right: 31%; top: 50%; height: 1.75px; margin-top: -.9px; border-radius: 2px; background: var(--ink); transition: transform .55s var(--ease); }
+  i::after { transform: rotate(90deg); }
+  details[open] i { background: var(--scuro); box-shadow: var(--scuro-p); }
+  details[open] i::before { background: #fff; transform: rotate(180deg); } details[open] i::after { background: #fff; transform: rotate(180deg); }
   p { margin: 0; padding: 0 3.5rem 1.35rem 1.35rem; color: var(--grigio); line-height: 1.5; }
-  @media (prefers-reduced-motion: reduce) { details::details-content, i, i::after { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { details::details-content, i::before, i::after { transition: none; } }
 </style>

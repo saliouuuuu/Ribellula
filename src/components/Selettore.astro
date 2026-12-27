@@ -1,0 +1,39 @@
+---
+// Una scelta sola tra poche. Comanda un elenco che scorre di lato (per = id dell'elenco): il cursore segue il dito, e toccando una voce l'elenco ci va.
+// Il testo sotto al cursore è una seconda copia chiara che si muove al contrario: il colore cambia esattamente sul bordo.
+interface Props { voci: { testo: string; voce: string }[]; etichetta: string; per: string }
+const { voci, etichetta, per } = Astro.props;
+---
+<div class="sel" role="group" aria-label={etichetta} data-selettore={per} style={`--n:${voci.length}`}>
+  <div class="voci">{voci.map((v, i) => <button type="button" data-voce={v.voce} aria-pressed={i === 0 ? 'true' : 'false'}>{v.testo}</button>)}</div>
+  <div class="cursore" aria-hidden="true"><div class="voci">{voci.map((v) => <span>{v.testo}</span>)}</div></div>
+</div>
+<style>
+  .sel { --b: .3rem; position: relative; padding: var(--b); border-radius: 99px; background: #fff; box-shadow: 0 1rem 2rem -1.3rem rgb(27 32 22 / .4); }
+  .voci { display: grid; grid-template-columns: repeat(var(--n), 1fr); }
+  button, span { display: grid; place-items: center; min-height: 3.15rem; padding: 0; border: 0; border-radius: 99px; background: none; color: var(--grigio); font-weight: 580; font-size: 1.0625rem; letter-spacing: -.015em; }
+  button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .cursore { position: absolute; left: var(--b); top: var(--b); bottom: var(--b); width: calc((100% - 2 * var(--b)) / var(--n)); border-radius: 99px; background: var(--scuro); box-shadow: var(--scuro-o); overflow: clip; pointer-events: none; translate: calc(var(--k, 0) * 100%) 0; }
+  .cursore .voci { width: calc(var(--n) * 100%); height: 100%; translate: calc(var(--k, 0) * -100% / var(--n)) 0; }
+  .cursore span { color: #fff; }
+</style>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-selettore]').forEach((s) => {
+    const e = document.getElementById(s.dataset.selettore!), voci = [...s.querySelectorAll('button')], ultima = voci.length - 1; if (!e || ultima < 1) return;
+    const schede = [...e.children] as HTMLElement[], calmo = matchMedia('(prefers-reduced-motion: reduce)');
+    let punti: number[] = [], qui = 0, attesa = false, toccato = false;
+    const misura = () => { const max = e.scrollWidth - e.clientWidth; punti = schede.map((c) => Math.min(max, c.offsetLeft - schede[0].offsetLeft)); segna(); };
+    // --k è la posizione del cursore, anche a metà strada tra due voci
+    const segna = () => {
+      attesa = false; const x = e.scrollLeft; let i = 0; while (i < ultima - 1 && x >= punti[i + 1]) i++;
+      const passo = punti[i + 1] - punti[i], k = passo > 0 ? Math.min(ultima, Math.max(0, i + (x - punti[i]) / passo)) : 0, n = Math.round(k);
+      s.style.setProperty('--k', k.toFixed(4)); if (n === qui) return;
+      qui = n; voci.forEach((v, j) => v.setAttribute('aria-pressed', String(j === n)));
+      if (toccato) document.dispatchEvent(new CustomEvent('giorno', { detail: voci[n].dataset.voce }));
+    };
+    e.addEventListener('scroll', () => { if (!attesa) { attesa = true; requestAnimationFrame(segna); } }, { passive: true });
+    e.addEventListener('pointerdown', () => { toccato = true; }, { passive: true });
+    voci.forEach((v, i) => v.addEventListener('click', () => { toccato = true; e.scrollTo({ left: punti[i], behavior: calmo.matches ? 'auto' : 'smooth' }); }));
+    addEventListener('resize', misura); misura();
+  });
+</script>

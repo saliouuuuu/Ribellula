@@ -16,6 +16,20 @@
   --sabbia: #e6ddcd;
   --argilla: #dfcdc5;
 
+  /* rilievo: è scuro e in rilievo solo ciò che si preme o che è scelto, tutto il resto è chiaro e piatto.
+     -o è l'ombra completa, -p quella per i pezzi piccoli (spunte, tasti tondi), --premuto lo stato sotto al dito */
+  --scuro: radial-gradient(130% 150% at 28% -10%, #525c46 0%, #2f3727 34%, #1b2016 70%, #13170e 100%);
+  --scuro-o: inset 0 1.5px 1px -.5px rgb(255 255 255 / .38), inset 2px 3px 6px rgb(255 255 255 / .1), inset -2px -5px 9px rgb(0 0 0 / .42), 3px 10px 18px -6px rgb(27 32 22 / .5), 1px 3px 5px -1px rgb(27 32 22 / .28);
+  --scuro-p: inset 0 1px 1px rgb(255 255 255 / .35), inset -1px -2px 4px rgb(0 0 0 / .4), 2px 5px 9px -3px rgb(27 32 22 / .5);
+  --premuto: inset 0 3px 7px rgb(0 0 0 / .65), inset 0 -1px 1px rgb(255 255 255 / .08), 0 1px 1px rgb(255 255 255 / .5);
+  --chiaro: linear-gradient(#fff, #eef0eb);
+  --chiaro-o: inset 0 1px 0 #fff, inset 0 -3px 5px -2px rgb(27 32 22 / .1), 2px 8px 16px -7px rgb(27 32 22 / .4), 0 1px 2px rgb(27 32 22 / .08);
+  --chiaro-p: inset 0 1px 0 #fff, inset 0 -2px 3px rgb(27 32 22 / .14), 1px 3px 6px -1px rgb(27 32 22 / .35);
+  --tasto: #ebede7;
+  /* vetro: solo sopra le foto, mai sopra il testo o gli sfondi */
+  --vetro: rgb(248 248 244 / .66);
+  --vetro-o: inset 0 0 0 1px rgb(255 255 255 / .42), inset 0 1.5px 1px -.5px rgb(255 255 255 / .9), 0 1.4rem 2.6rem -1.6rem rgb(27 32 22 / .55);
+
   --font: 'Mona Sans Variable', 'Mona Riserva', system-ui, sans-serif;
   --t-1: clamp(2.6rem, 1.5rem + 4.9vw, 5.6rem);
   --t-2: clamp(2.1rem, 1.45rem + 2.9vw, 4rem);
