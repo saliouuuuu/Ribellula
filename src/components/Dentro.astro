@@ -11,14 +11,15 @@ const lezioni = ((usaCampione ? campione.videoteca : cliente.videoteca) ?? []).f
   <section class="wrap due dentro" aria-labelledby="t-dentro">
     <h2 id="t-dentro" class="rivela">Cosa trovi dentro.</h2>
     <div>
-      <ul>{prime.map((l) => <li class="rivela"><h3>{l.titolo}</h3><p>{[l.tema, l.durata].filter(Boolean).join(', ')}{l.gratis && payhip.lezioneGratis && <a class="vai" href={payhip.lezioneGratis} target="_blank" rel="noopener">Guardala gratis <span aria-hidden="true">→</span></a>}</p></li>)}</ul>
+      <ul>{prime.map((l) => <li class="rivela"><h3>{l.titolo}</h3><p>{[l.tema, l.durata].filter(Boolean).join(', ')}</p>{l.gratis && payhip.lezioneGratis && <a class="vai" href={payhip.lezioneGratis} target="_blank" rel="noopener">Guardala gratis <span aria-hidden="true">→</span></a>}</li>)}</ul>
       {altre > 0 && <p class="altre rivela">{altre === 1 ? 'E un\'altra lezione' : `E altre ${altre} lezioni`}{payhip.nuove && `, con una nuova ${payhip.nuove}`}.</p>}
     </div>
   </section>
 ) : <div class="wrap"><DaCliente cosa="elenco vero delle lezioni della videoteca: titolo, durata, tema, quale è gratis" /></div>}
 <style>
-  li { padding-block: 1.15rem; border-top: 1px solid rgb(27 32 22 / .16); }
-  h3 { margin-bottom: .3rem; }
-  li p { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1.5rem; margin: 0; color: var(--grigio); } li .vai { color: var(--ink); }
+  li { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .3rem 1.25rem; padding-block: 1.15rem; border-top: 1px solid rgb(27 32 22 / .16); }
+  h3 { grid-column: 1 / -1; }
+  li p { grid-column: 1; margin: 0; color: var(--grigio); }
+  @media (min-width: 40rem) { h3 { grid-column: 1; } li .vai { grid-column: 2; grid-row: 1 / span 2; } }
   .altre { margin: 0; padding-top: 1.15rem; border-top: 1px solid rgb(27 32 22 / .16); font-weight: 600; }
 </style>

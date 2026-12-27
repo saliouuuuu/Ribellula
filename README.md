@@ -15,7 +15,7 @@ Repository pubblico: qui non vanno foto, brief, prezzi o dati della cliente. Il 
 - Settimane senza lezioni: `src/data/pause.json`
 - Contatti: `src/config/contatti.ts`; newsletter: `src/config/newsletter.ts`
 - Titoli e descrizioni per Google: `src/config/seo.ts`. Guida: `docs/SEO.md`
-- Lezioni ed esperienze: `src/data/lezioni.json`, `src/data/esperienze.json`
+- Lezioni ed esperienze: `src/data/lezioni.json`, `src/data/esperienze.json` (un evento con la data futura diventa da solo il prossimo, dopo la data passa tra quelli già fatti)
 - Articoli: file Markdown in `content/appunti/`. La voce "Appunti" compare nel menu con il primo articolo pubblicato
 - Colori, caratteri, spazi, tempi delle animazioni: `src/styles/token.css`
 

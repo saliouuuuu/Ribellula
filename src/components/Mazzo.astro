@@ -1,17 +1,14 @@
 ---
 // I tre modi per praticare. Un mazzo di schede: ognuna si ferma in alto e la successiva le sale sopra.
 // L'ordine segue la priorità di Chiara: prima la videoteca, poi le lezioni, poi i workshop.
-import esperienze from '../data/esperienze.json';
 import { conPayhip, formule, invitoVideoteca, payhip } from '../config/payhip';
+import { dataLunga, invitoEvento, passati, prossimo } from '../config/eventi';
 import { lezioni, waLezione } from '../config/lezioni';
-import { wa, waLezioni } from '../config/contatti';
+import { waLezioni } from '../config/contatti';
 import Bottone from './Bottone.astro';
 import DaCliente from './DaCliente.astro';
 import Ritaglio from './Ritaglio.astro';
 import Telefono from './Telefono.astro';
-type E = { titolo: string; sottotitolo: string; data: string; luogo: string; passato: boolean };
-const tutte = esperienze as E[], fmt = (d: string) => new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(d));
-const prossima = tutte.filter((e) => !e.passato).sort((a, b) => a.data.localeCompare(b.data))[0], ultima = tutte.filter((e) => e.passato).sort((a, b) => b.data.localeCompare(a.data))[0];
 const offerte = [{ f: formule.abbonamento, breve: 'Tutte le lezioni, anche quelle nuove.' }, { f: formule.pacchetto, breve: 'Le registrazioni su Zoom, paghi una volta.' }];
 ---
 <section id="modi" class="modi" aria-labelledby="t-modi">
@@ -50,17 +47,17 @@ const offerte = [{ f: formule.abbonamento, breve: 'Tutte le lezioni, anche quell
     </div></article>
 
     <article class="carta" id="modi-workshop" style="--i:2;--c:var(--argilla);view-transition-name:scena-esperienze" aria-labelledby="c-work"><div class="dentro">
-      <header><h3 id="c-work">Workshop ed eventi</h3><p>{prossima ? `${prossima.titolo}, ${fmt(prossima.data)}.` : 'Esperienze dal vivo con Chiara, ad Alba.'}</p></header>
+      <header><h3 id="c-work">Workshop ed eventi</h3><p>{prossimo ? `${prossimo.titolo}, ${dataLunga(prossimo.data)}.` : 'Esperienze dal vivo con Chiara, ad Alba.'}</p></header>
       <div class="scenetta" aria-hidden="true">
         <p class="parolona"><span>Insieme</span></p>
         <div class="fig f-arco"><Ritaglio nome="arco" sizes="(min-width: 60rem) 46rem, 100vw" /></div>
       </div>
       <div class="pannello">
-        {prossima
-          ? <p class="grande">{prossima.sottotitolo}. {prossima.luogo}.</p>
+        {prossimo
+          ? <p class="grande">{prossimo.sottotitolo && `${prossimo.sottotitolo}. `}{prossimo.luogo}.</p>
           : <p class="grande">Vuoi sapere quando c'è il prossimo? Scrivimi e ti avviso quando esce una data.</p>}
-        <Bottone href={wa(prossima ? `Vorrei partecipare a ${prossima.titolo}. C'è ancora posto?` : 'Mi avvisi quando esce la data del prossimo workshop?')} esterno forte>{prossima ? 'Prenota il posto' : 'Avvisami'}</Bottone>
-        <a class="vai" href="/esperienze">{ultima ? `L'ultimo: ${ultima.titolo}` : 'Tutte le esperienze'} <span aria-hidden="true">→</span></a>
+        <Bottone href={invitoEvento.href} esterno forte>{invitoEvento.testo}</Bottone>
+        <a class="vai" href="/esperienze">{passati[0] ? `L'ultimo: ${passati[0].titolo}` : 'Tutte le esperienze'} <span aria-hidden="true">→</span></a>
         <DaCliente cosa="prossimo evento: titolo, data, orari, luogo, quota" />
       </div>
     </div></article>
