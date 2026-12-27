@@ -1,0 +1,18 @@
+{
+  "payhip": {
+    "negozio": "https://payhip.com/...",
+    "abbonamento": "https://payhip.com/...",
+    "annuale": "",
+    "pacchetto": "https://payhip.com/...",
+    "lezioneGratis": "",
+    "prezzi": { "abbonamento": "€ 00", "annuale": "", "pacchetto": "€ 00" },
+    "giorniGratis": 0,
+    "nuove": "ogni due settimane",
+    "pagamenti": "carta, Apple Pay o Google Pay"
+  },
+  "pratico": { "prezzi": [{ "cosa": "Lezione di prova", "prezzo": "€ 00" }], "livello": "", "portare": "" },
+  "legale": { "nome": "", "indirizzo": "", "email": "", "piva": "", "aggiornata": "" },
+  "email": "",
+  "voci": [{ "testo": "", "nome": "", "contesto": "" }],
+  "videoteca": [{ "titolo": "", "durata": "", "tema": "", "gratis": false }]
+}

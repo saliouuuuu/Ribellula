@@ -2,7 +2,7 @@
 // Fine di ogni pagina: sera. La luna vera di stanotte sorge dietro il crinale, sotto c'è il piede del sito.
 import { getCollection } from 'astro:content';
 import { contatti, waLezioni } from '../config/contatti';
-import { legale } from '../config/legale';
+import { email, legale } from '../config/legale';
 import { conPayhip, invitoVideoteca, payhip } from '../config/payhip';
 import Bottone from './Bottone.astro';
 import DaCliente from './DaCliente.astro';
@@ -42,7 +42,7 @@ const { titolo = 'Pratica con me, ad Alba o a casa tua.', primo = { testo: invit
       <li><a href="/videoteca">Videoteca online</a></li><li><a href="/lezioni">Lezioni ad Alba</a></li><li><a href="/esperienze">Workshop ed eventi</a></li><li><a href="/chi-sono">Chi sono</a></li>{conAppunti && <li><a href="/appunti">Appunti</a></li>}
     </ul></nav>
     <nav aria-label="Contatti"><ul>
-      <li><a href={contatti.whatsapp.url} rel="noopener">WhatsApp</a></li><li><a href={contatti.instagram.url} rel="noopener">Instagram</a></li>{contatti.email && <li><a href={`mailto:${contatti.email}`}>{contatti.email}</a></li>}<li><a href="/contatti">Contatti</a></li>{payhip.negozio && <li><a href={payhip.negozio} target="_blank" rel="noopener">Accedi alle lezioni</a></li>}
+      <li><a href={contatti.whatsapp.url} rel="noopener">WhatsApp</a></li><li><a href={contatti.instagram.url} rel="noopener">Instagram</a></li>{email && <li><a href={`mailto:${email}`}>{email}</a></li>}<li><a href="/contatti">Contatti</a></li>{payhip.negozio && <li><a href={payhip.negozio} target="_blank" rel="noopener">Accedi alle lezioni</a></li>}
     </ul></nav>
     <p class="legale">© {anno} Ribellula, Chiara Cortese. Lyra Benessere &amp; Saune, Alba (CN).{legale.piva && ` P.IVA ${legale.piva}.`}{conPayhip && ' Pagamenti su Payhip.'} <a href="/privacy">Privacy</a> <a href="/cookie">Cookie</a> <DaCliente cosa="email, P.IVA e dati legali" /></p>
   </div>

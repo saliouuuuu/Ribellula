@@ -5,6 +5,7 @@ import DaCliente from '../components/DaCliente.astro';
 import PaginaTesta from '../components/PaginaTesta.astro';
 import Ritaglio from '../components/Ritaglio.astro';
 import { contatti, wa } from '../config/contatti';
+import { email } from '../config/legale';
 import { mappa } from '../config/pratico';
 // ogni riga apre WhatsApp con l'argomento già scritto: è più facile iniziare
 const temi = [
@@ -16,7 +17,7 @@ const temi = [
 const vie = [
   { nome: 'WhatsApp', testo: contatti.whatsapp.testo, href: wa('') },
   { nome: 'Instagram', testo: contatti.instagram.testo, href: contatti.instagram.url },
-  ...(contatti.email ? [{ nome: 'Email', testo: contatti.email, href: `mailto:${contatti.email}` }] : []),
+  ...(email ? [{ nome: 'Email', testo: email, href: `mailto:${email}` }] : []),
 ];
 ---
 <Base titolo="Contatti" descrizione="Contatta Chiara Cortese su WhatsApp o Instagram. Alba (CN) e online.">

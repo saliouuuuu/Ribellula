@@ -1,7 +1,7 @@
 # Payhip e il sito
 
 Il sito porta a Payhip con dei semplici **link**: niente script di terzi, niente cookie, niente modifiche alla sicurezza.
-Tutto si compila in un punto solo, `src/config/payhip.ts`: pulsanti, prezzi, giorni di prova, testi e domande frequenti si aggiornano da soli.
+Tutto si compila in un file solo, `dati-cliente/sito.json`, che **resta fuori da git** perché il repository è pubblico. Si parte copiando `dati-cliente.esempio.json`. Pulsanti, prezzi, giorni di prova, testi e domande frequenti si aggiornano da soli.
 
 ## Come impostare i prodotti
 | Nel sito | Su Payhip | Perché |
@@ -18,16 +18,15 @@ Tutto si compila in un punto solo, `src/config/payhip.ts`: pulsanti, prezzi, gio
 
 Fonte: help.payhip.com, letto a dicembre 2026.
 
-## Cosa compilare
-`src/config/payhip.ts`: `negozio`, `abbonamento`, `pacchetto`, facoltativi `annuale` e `lezioneGratis`; `prezzi` nella forma `'€ 19'`; `giorniGratis`; `nuove`; `pagamenti`.
-Un link sbagliato o un prezzo scritto male fermano il build con un messaggio che dice cosa correggere.
+## Cosa compilare in `dati-cliente/sito.json`
+- `payhip`: `negozio`, `abbonamento`, `pacchetto`, facoltativi `annuale` e `lezioneGratis`; `prezzi` nella forma `"€ 19"`; `giorniGratis`; `nuove`; `pagamenti`
+- `voci`: frasi vere di chi pratica con Chiara
+- `videoteca`: elenco delle lezioni registrate
+- `pratico`: prezzi delle lezioni ad Alba, cosa portare, risposta a chi non ha mai fatto yoga
+- `legale`: dati per la privacy (senza, il sito definitivo non si pubblica); `email`: quella da mostrare nei contatti
 
-Altri file che fanno vendere, vuoti finché non arrivano i dati veri:
-- `src/data/voci.json` frasi di chi pratica con Chiara
-- `src/data/videoteca.json` elenco delle lezioni registrate
-- `src/config/pratico.ts` prezzi delle lezioni ad Alba, cosa portare, risposta a chi non ha mai fatto yoga
-- `src/data/pause.json` settimane senza lezioni, così il sito non propone una data sbagliata
-- `src/config/legale.ts` dati per la privacy: senza, il sito definitivo non si pubblica
+Un link sbagliato o un prezzo scritto male fermano il build con un messaggio che dice cosa correggere.
+Le settimane senza lezioni stanno invece in `src/data/pause.json`, così il sito non propone una data sbagliata.
 
 ## Vederlo prima
 - `PUBLIC_CAMPIONE=1 npx astro build --outDir /tmp/campione` costruisce il sito già configurato, con valori finti

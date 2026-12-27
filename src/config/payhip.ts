@@ -1,27 +1,26 @@
-// TUTTO quello che viene da Payhip sta qui. Si compila una volta, si rifà il build e pulsanti, prezzi, testi e domande frequenti si aggiornano da soli.
+// Tutto quello che nel sito dipende da Payhip. I valori veri si scrivono in dati-cliente/sito.json (fuori da git): da lì
+// pulsanti, prezzi, testi e domande frequenti si aggiornano da soli.
 // Finché un link è vuoto il pulsante apre WhatsApp con il messaggio pronto: il sito funziona anche prima di Payhip.
-import { wa } from './contatti';
 import { campione, usaCampione } from './campione';
+import { cliente } from './cliente';
+import { wa } from './contatti';
 
-const dati = {
-  // LINK
-  negozio: '',        // indirizzo del negozio, es. https://payhip.com/Ribellula: da lì entra chi è già abbonata
+const vuoto = {
+  negozio: '',        // indirizzo del negozio: da lì entra chi ha già l'accesso
   abbonamento: '',    // Membership > Pricing > "Copy URL" del piano mensile
   annuale: '',        // come sopra, piano annuale (facoltativo)
   pacchetto: '',      // Course > Pricing > "Copy URL"
   lezioneGratis: '',  // pagina con la lezione gratis (facoltativo)
-  // PREZZI: solo la cifra che paga chi compra, IVA compresa. Es. '€ 19'
-  prezzi: { abbonamento: '', annuale: '', pacchetto: '' },
+  prezzi: { abbonamento: '', annuale: '', pacchetto: '' }, // quello che paga chi compra, IVA compresa. Es. '€ 19'
   giorniGratis: 0,    // giorni di prova impostati sul piano mensile
-  // DETTAGLI (facoltativi, compaiono solo se compilati)
   nuove: '',          // ogni quanto esce una lezione nuova. Es. 'ogni settimana'
   pagamenti: '',      // metodi attivi. Es. 'carta, Apple Pay o Google Pay'
 };
-export const payhip = usaCampione ? campione.payhip : dati;
+export const payhip = usaCampione ? campione.payhip : { ...vuoto, ...cliente.payhip, prezzi: { ...vuoto.prezzi, ...cliente.payhip?.prezzi } };
 
 for (const k of ['negozio', 'abbonamento', 'annuale', 'pacchetto', 'lezioneGratis'] as const)
-  if (payhip[k] && !/^https:\/\/[^\s]+$/.test(payhip[k])) throw new Error(`payhip.ts: il link "${k}" non va bene (${payhip[k]}). Deve iniziare con https:// e non avere spazi.`);
-for (const [k, v] of Object.entries(payhip.prezzi)) if (v && !/^€ \d/.test(v)) throw new Error(`payhip.ts: il prezzo "${k}" va scritto così: '€ 19' (ora è '${v}').`);
+  if (payhip[k] && !/^https:\/\/[^\s]+$/.test(payhip[k])) throw new Error(`dati-cliente/sito.json: il link "${k}" non va bene (${payhip[k]}). Deve iniziare con https:// e non avere spazi.`);
+for (const [k, v] of Object.entries(payhip.prezzi)) if (v && !/^€ \d/.test(v)) throw new Error(`dati-cliente/sito.json: il prezzo "${k}" va scritto così: '€ 19' (ora è '${v}').`);
 
 export const conPayhip = Boolean(payhip.abbonamento);
 const { prezzi: P, giorniGratis: g } = payhip;

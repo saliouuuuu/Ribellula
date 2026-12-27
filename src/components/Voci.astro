@@ -1,11 +1,10 @@
 ---
-// Le parole di chi pratica con Chiara. Solo frasi vere, con il permesso di chi le ha scritte: src/data/voci.json
-// [{ "testo": "…", "nome": "Anna", "contesto": "Yoga 360" }]. Senza frasi la sezione non esiste.
-import dati from '../data/voci.json';
+// Le parole di chi pratica con Chiara. Solo frasi vere, con il permesso di chi le ha scritte: "voci" in dati-cliente/sito.json. Senza frasi la sezione non esiste.
+import { cliente } from '../config/cliente';
 import { campione, usaCampione } from '../config/campione';
 import DaCliente from './DaCliente.astro';
 type V = { testo: string; nome: string; contesto?: string };
-const voci = (usaCampione ? campione.voci : dati) as V[];
+const voci = ((usaCampione ? campione.voci : cliente.voci) ?? []).filter((v) => v.testo) as V[];
 ---
 {voci.length > 0 ? (
   <section class="voci" aria-labelledby="t-voci">

@@ -1,12 +1,11 @@
 ---
-// Cosa c'è nella videoteca: l'elenco vero delle lezioni, da src/data/videoteca.json
-// [{ "titolo": "…", "durata": "45 min", "tema": "Inarcamenti", "gratis": true }]. Senza lezioni la sezione non esiste.
-import dati from '../data/videoteca.json';
+// Cosa c'è nella videoteca: l'elenco vero delle lezioni, "videoteca" in dati-cliente/sito.json. Senza lezioni la sezione non esiste.
+import { cliente } from '../config/cliente';
 import { campione, usaCampione } from '../config/campione';
 import { payhip } from '../config/payhip';
 import DaCliente from './DaCliente.astro';
 type L = { titolo: string; durata?: string; tema?: string; gratis?: boolean };
-const lezioni = (usaCampione ? campione.videoteca : dati) as L[], prime = lezioni.slice(0, 6), altre = lezioni.length - prime.length;
+const lezioni = ((usaCampione ? campione.videoteca : cliente.videoteca) ?? []).filter((l) => l.titolo) as L[], prime = lezioni.slice(0, 6), altre = lezioni.length - prime.length;
 ---
 {lezioni.length > 0 ? (
   <section class="wrap due dentro" aria-labelledby="t-dentro">

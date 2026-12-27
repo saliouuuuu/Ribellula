@@ -11,10 +11,8 @@ Repository pubblico: qui non vanno foto, brief, prezzi o dati della cliente. Il 
 - `npm run img` rifà le immagini dai ritagli (vedi sotto)
 
 ## Dove si cambiano le cose
-- Vendita: `src/config/payhip.ts` (link, prezzi, giorni di prova; vuoto = il pulsante apre WhatsApp con il messaggio già scritto). Guida: `docs/PAYHIP.md`
-- Prezzi e informazioni pratiche delle lezioni ad Alba: `src/config/pratico.ts`; settimane di pausa: `src/data/pause.json`
-- Frasi di chi pratica con Chiara: `src/data/voci.json`; elenco della videoteca: `src/data/videoteca.json`
-- Dati legali (privacy, piede): `src/config/legale.ts`
+- Dati della cliente (link e prezzi Payhip, prezzi delle lezioni, dati legali, frasi, elenco dei video): `dati-cliente/sito.json`, **fuori da git**; modello in `dati-cliente.esempio.json`. Guida: `docs/PAYHIP.md`
+- Settimane senza lezioni: `src/data/pause.json`
 - Contatti: `src/config/contatti.ts`; newsletter: `src/config/newsletter.ts`
 - Titoli e descrizioni per Google: `src/config/seo.ts`. Guida: `docs/SEO.md`
 - Lezioni ed esperienze: `src/data/lezioni.json`, `src/data/esperienze.json`
