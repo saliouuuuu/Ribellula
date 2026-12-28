@@ -44,5 +44,7 @@
   --tempo: 1.1s;
   --passo: 80ms;
   --salto: 1.75rem;
+  --hero: 190svh;          /* quanto dura la scena d'apertura: la frase dopo ci sale sopra partendo dallo stesso punto */
 }
+@media (min-aspect-ratio: 1) { :root { --hero: 200svh; } }
 @media (min-width: 60rem) { :root { --giro: 2.75rem; } }

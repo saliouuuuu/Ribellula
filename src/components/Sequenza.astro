@@ -1,7 +1,9 @@
 ---
 // Il fregio: le posizioni di Chiara scorrono in orizzontale mentre si scende, ognuna davanti alla sua disciplina.
+// Entra ed esce in diagonale e parte piano (src/scripts/curva.ts), l'indice dice a che punto si è, e il dito può sfogliarlo anche di lato.
 // h = altezza rispetto alla figura in piedi. ombre = [sinistra %, larghezza %, altezza da terra %] dove il corpo tocca.
 import Ritaglio from './Ritaglio.astro';
+import { inCss } from '../scripts/curva';
 const passi = [
   { p: 'Yoga', f: [{ n: 'affondo', h: .67, alt: 'Chiara in affondo, con la schiena inarcata', ombre: [[-2, 22, 0], [44, 58, 0]] }] },
   { p: 'Movimento', f: [{ n: 'laterale', h: 1, alt: 'Chiara in appoggio su una mano, con una gamba tesa verso l\'alto', ombre: [[-3, 20, 1], [80, 24, 0]] }] },
@@ -16,8 +18,9 @@ const passi = [
 ] as const;
 ---
 <section class="pin pin-seq" data-seq aria-label="Le discipline che unisco">
-  <div class="scena seq">
-    <ol class="s fregio" data-fregio>
+  <div class="scena seq" data-scena>
+    <div class="deriva" data-deriva>
+    <ol class="s fregio" data-fregio style={`--curva:${inCss}`}>
       {passi.map((v) => (
         <li>
           <p class="parolona"><span>{v.p}</span></p>
@@ -30,12 +33,14 @@ const passi = [
         </li>
       ))}
     </ol>
-    <div class="wrap seq-testo"><p>Unisco la pratica all'anatomia, alle neuroscienze e all'ayurveda, per capire come sentiamo, come rispondiamo e dove lasciare andare la tensione che non serve.</p></div>
+    </div>
+    <div class="wrap seq-testo"><div class="indice" data-indice>{passi.map((v, i) => <button type="button" aria-label={`Vai a ${v.p}`} aria-current={i === 0 ? 'true' : undefined}><i></i></button>)}</div><p>Unisco la pratica all'anatomia, alle neuroscienze e all'ayurveda, per capire come sentiamo, come rispondiamo e dove lasciare andare la tensione che non serve.</p></div>
   </div>
 </section>
 <style>
   .pin-seq { --corsa: 300svh; }
-  .seq { --uh: min(53svh, 34rem); --terra: 12.5rem; min-height: 35rem; background: linear-gradient(var(--luce), #ccd1c7 26%, #dfe2db 52%, #f0f1ed calc(100% - var(--terra) + 1rem), var(--luce)); }
+  /* --terra è lo spazio sotto ai piedi: indice, testo e, sul telefono, la barra con i due pulsanti. Le figure usano quello che resta */
+  .seq { --terra: 15.4rem; --uh: min(51svh, (max(100svh, 35rem) - var(--terra) - 1rem) / 1.24, 34rem); min-height: 35rem; touch-action: pan-y pinch-zoom; cursor: grab; background: linear-gradient(var(--luce), #ccd1c7 26%, #dfe2db 52%, #f0f1ed calc(100% - var(--terra) + 1rem), var(--luce)); }
   .fregio { position: absolute; left: 0; bottom: var(--terra); display: flex; align-items: flex-end; gap: clamp(2.5rem, 9vw, 8rem); width: max-content; padding-inline: 24vw; --x: calc(-100% + 100vw); }
   li { position: relative; display: grid; justify-items: center; align-items: end; flex: none; }
   li > * { grid-area: 1 / 1; }
@@ -44,19 +49,89 @@ const passi = [
   .figura { position: relative; height: calc(var(--uh) * var(--h)); }
   .figura :global(.rit), .figura :global(img) { height: 100%; width: auto; max-width: none; }
   .figura i { position: absolute; height: calc(var(--uh) * .075); translate: 0 52%; border-radius: 50%; background: radial-gradient(closest-side, rgb(27 32 22 / .5), rgb(27 32 22 / .17) 55%, transparent); }
-  .seq-testo { position: absolute; left: 0; right: 0; bottom: max(1.75rem, 4svh); }
+  .fregio { user-select: none; -webkit-user-select: none; } .fregio :global(img) { pointer-events: none; -webkit-user-drag: none; }
+  .tira { cursor: grabbing; }
+
+  /* cambio di direzione: mentre la scena sale il fregio scivola già di lato, e quando se ne va continua per un tratto. Dentro il blocco la curva fa il resto */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js) .fregio { animation-timing-function: linear; animation-timing-function: var(--curva); }
+    .deriva { position: absolute; inset: 0; --d: 42vw; }
+    @supports (animation-timeline: view()) {
+      /* scritte una per una: unite in "animation" il compressore del CSS ci fonde anche la timeline e il browser scarta tutto */
+      :global(.js) .deriva { animation-name: arriva, parte; animation-duration: auto; animation-timing-function: cubic-bezier(.333, 0, .667, .333), cubic-bezier(.333, .667, .667, 1); animation-fill-mode: backwards, forwards; animation-timeline: --pin; animation-range: entry 0% entry 100%, exit 0% exit 100%; }
+      @keyframes arriva { from { translate: var(--d) 0; } to { translate: 0 0; } }
+      @keyframes parte { from { translate: 0 0; } to { translate: calc(var(--d) * -1) 0; } }
+    }
+  }
+
+  /* indice: sei tratti, si riempiono mentre si avanza. Toccandone uno ci si va */
+  .indice { display: flex; gap: .3rem; margin: 0 0 .1rem -.15rem; will-change: transform; } /* un livello solo: i sei tratti restano sempre alla stessa altezza */
+  .indice button { flex: 0 0 auto; display: grid; align-items: center; width: 2.05rem; height: 1.9rem; padding: 0 .15rem; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .indice i { display: block; height: 3px; border-radius: 3px; background: linear-gradient(var(--ink), var(--ink)) 0 0 / calc(var(--q, 0) * 100%) 100% no-repeat, rgb(27 32 22 / .17); }
+  :global(html:not(.js)) .indice { display: none; }
+
+  .seq-testo { position: absolute; left: 0; right: 0; bottom: 5.4rem; pointer-events: none; } .seq-testo > * { pointer-events: auto; }
   .seq-testo p { margin: 0; max-width: 34em; font-size: clamp(1.0625rem, 1rem + .35vw, 1.3rem); line-height: 1.45; }
-  @media (min-width: 60rem) { .seq { --terra: 9.5rem; --uh: min(56svh, 36rem); } }
-  @media (max-height: 35rem) and (min-aspect-ratio: 1) { .seq { min-height: 0; --terra: 6.75rem; --uh: 53svh; } .seq-testo { bottom: .9rem; } .seq-testo p { max-width: none; font-size: 1rem; line-height: 1.4; } }
+  @media (min-width: 60rem) { .seq { --terra: 11rem; --uh: min(55svh, (max(100svh, 35rem) - var(--terra) - 1rem) / 1.24, 36rem); } .deriva { --d: 22vw !important; } .seq-testo { bottom: max(1.75rem, 4svh); } .indice button { width: 3rem; } }
+  @media (max-height: 35rem) and (min-aspect-ratio: 1) { .seq { min-height: 0; --terra: 7.6rem; --uh: 51svh; } .seq-testo { bottom: .75rem; } .seq-testo p { max-width: calc(100% - 20rem); font-size: .95rem; line-height: 1.35; } }
   /* senza scorrimento animato il fregio si sfoglia con il dito, il testo resta fermo in basso */
   @media (prefers-reduced-motion: reduce) {
-    .seq { display: flex; align-items: flex-end; overflow: auto clip; } .seq-testo { position: sticky; left: var(--gutter); flex: none; width: calc(100vw - 2 * var(--gutter)); margin: 0; padding-bottom: max(1.75rem, 4svh); }
+    .indice { display: none; } .deriva { display: contents; }
+    .seq { display: flex; align-items: flex-end; overflow: auto clip; touch-action: auto; cursor: auto; } .seq-testo { position: sticky; inset: auto auto auto var(--gutter); flex: none; width: calc(100vw - 2 * var(--gutter)); margin: 0; padding-bottom: max(1.75rem, 4svh); }
   }
   :global(html:not(.js)) .seq { overflow: auto clip; }
 </style>
 <script>
-  import { segui } from '../scripts/regia';
-  // la corsa della scena dipende da quanto è lungo il fregio: così un dito verso l'alto lo sposta sempre della stessa misura
-  const pin = document.querySelector<HTMLElement>('[data-seq]'), f = document.querySelector<HTMLElement>('[data-fregio]');
-  if (pin && f) { let w0 = 0; segui(() => {}, ({ vw, vh }) => { const w = Math.round(vh + Math.max(0, f.offsetWidth - vw) * (vw < 960 ? .82 : .72)); if (Math.abs(w - w0) > 30) { w0 = w; pin.style.setProperty('--corsa', w + 'px'); } }); }
+  import { chiudi, conTimeline, ridotto, segui } from '../scripts/regia';
+  import { curva, inversa } from '../scripts/curva';
+  const q = <T extends HTMLElement = HTMLElement>(x: string) => document.querySelector<T>(x);
+  const pin = q('[data-seq]'), scena = q('[data-scena]'), f = q('[data-fregio]'), deriva = q('[data-deriva]'), indice = q('[data-indice]');
+  if (pin && scena && f && deriva && indice) {
+    const tappe = [...indice.children] as HTMLElement[], voci = [...f.children] as HTMLElement[], ultima = voci.length - 1;
+    let su = 0, corsa = 1, striscia = 1, w0 = 0, qui = 0, centri: number[] = [], limiti: number[] = [];
+    // Quanto si scorre per vederlo tutto: poco meno di tre schermi sul telefono. L'altezza è quella della scena e non della finestra,
+    // che su iPhone cambia quando compaiono le barre di Safari: la pagina non deve allungarsi o accorciarsi mentre la si usa.
+    const metro = ({ vw, vh }: { vw: number; vh: number }) => {
+      striscia = Math.max(1, f.offsetWidth - vw);
+      const w = Math.round(scena.offsetHeight + striscia * (vw < 960 ? .6 : .56));
+      if (!ridotto && Math.abs(w - w0) > 30) { w0 = w; pin.style.setProperty('--corsa', w + 'px'); }
+      su = pin.getBoundingClientRect().top + scrollY; corsa = Math.max(1, pin.offsetHeight - vh);
+      centri = voci.map((v, i) => (i === 0 ? 0 : i === ultima ? 1 : chiudi((v.offsetLeft + v.offsetWidth / 2 - vw / 2) / striscia)));
+      limiti = centri.slice(1).map((c, i) => (c + centri[i]) / 2);
+    };
+    segui(({ y, vh }) => {
+      const p = chiudi((y - su) / corsa), k = curva(p);
+      if (y > su - vh && y < su + corsa + vh) {
+        tappe.forEach((t, i) => { const da = limiti[i - 1] ?? 0, a = limiti[i] ?? 1; t.style.setProperty('--q', chiudi((k - da) / (a - da)).toFixed(3)); });
+        const n = limiti.filter((x) => k >= x).length; if (n !== qui) { tappe[qui].removeAttribute('aria-current'); tappe[n].setAttribute('aria-current', 'true'); qui = n; }
+        // Safari prima della 26: la deriva all'ingresso e all'uscita si calcola qui
+        if (!conTimeline && !ridotto) { const e = chiudi((y - su + vh) / vh), u = chiudi((y - su - corsa) / vh); deriva.style.translate = `calc(var(--d) * ${(1 - e * e - (1 - (1 - u) ** 2)).toFixed(4)}) 0`; }
+      }
+      document.documentElement.classList.toggle('nel-fregio', y >= su - 1 && y <= su + corsa + 1);
+    }, metro);
+
+    const vai = (k: number, dolce = true) => scrollTo({ top: su + inversa(chiudi(k)) * corsa, behavior: dolce ? 'smooth' : 'instant' });
+    tappe.forEach((t, i) => t.addEventListener('click', () => vai(centri[i])));
+
+    // Chi vede muoversi le cose di lato prova a spostarle di lato: il dito (o il mouse) trascina il fregio uno a uno e al rilascio si ferma sulla posizione più vicina.
+    if (!ridotto) {
+      const fermo = () => scrollY >= su - 2 && scrollY <= su + corsa + 2;
+      let id = -1, x0 = 0, y0 = 0, k0 = 0, preso = false, ultimo = 0, quando = 0, vel = 0;
+      scena.addEventListener('pointerdown', (e) => { if (e.button || !fermo() || (e.target as Element).closest('.indice, p:not(.parolona)')) return; id = e.pointerId; x0 = ultimo = e.clientX; y0 = e.clientY; quando = e.timeStamp; vel = 0; preso = false; });
+      scena.addEventListener('pointermove', (e) => {
+        if (e.pointerId !== id) return; const dx = e.clientX - x0;
+        if (!preso) { if (Math.abs(dx) < 9 || Math.abs(dx) < Math.abs(e.clientY - y0) * 1.2) return; preso = true; x0 = e.clientX; k0 = curva(chiudi((scrollY - su) / corsa)); scena.setPointerCapture(id); scena.classList.add('tira'); return; }
+        const dt = e.timeStamp - quando; if (dt > 0) { vel = .6 * ((e.clientX - ultimo) / dt) + .4 * vel; ultimo = e.clientX; quando = e.timeStamp; }
+        vai(k0 - dx / striscia, false);
+      });
+      const lascia = (e: PointerEvent) => {
+        if (e.pointerId !== id) return; id = -1; scena.classList.remove('tira'); if (!preso) return; preso = false;
+        const k = curva(chiudi((scrollY - su) / corsa)) - (vel * 260) / striscia;
+        vai(centri.reduce((a, c) => (Math.abs(c - k) < Math.abs(a - k) ? c : a), centri[0]));
+      };
+      scena.addEventListener('pointerup', lascia); scena.addEventListener('pointercancel', lascia);
+      // trackpad: due dita di lato
+      scena.addEventListener('wheel', (e) => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && fermo()) scrollBy({ top: (e.deltaX * corsa) / striscia, behavior: 'instant' }); }, { passive: true });
+    }
+  }
 </script>

@@ -74,6 +74,7 @@ const offerte = [{ f: formule.abbonamento, breve: 'Tutte le lezioni, anche quell
   .dentro { position: relative; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; height: 100%; padding: 1.5rem .5rem .5rem; border-radius: var(--giro); background: linear-gradient(color-mix(in oklab, var(--c) 82%, #8d9384) 0, var(--c) 46%, color-mix(in oklab, var(--c) 72%, #fff) 100%); overflow: clip; transform-origin: 50% 0; }
   header { padding-inline: 1rem; }
   header h3 { font-size: clamp(2rem, 1.5rem + 2.2vw, 3.6rem); line-height: 1; letter-spacing: -.045em; }
+  @media (max-width: 24.3rem) { header h3 { font-size: 8vw; } } /* il titolo più lungo resta a sinistra del menu tondo */
   header p { margin: .6rem 0 0; max-width: 22em; line-height: 1.4; }
 
   /* scenetta: parola dietro, figura davanti */
@@ -111,13 +112,14 @@ const offerte = [{ f: formule.abbonamento, breve: 'Tutte le lezioni, anche quell
   .nota { margin: 0 .25rem; font-size: .95rem; line-height: 1.4; color: var(--grigio); } .nota a { color: var(--ink); font-weight: 600; white-space: nowrap; }
   .grande { margin: .25rem .25rem 0; font-size: 1.15rem; line-height: 1.35; font-weight: 500; letter-spacing: -.015em; }
 
-  @media (max-width: 59.99rem) and (min-height: 42rem) {
+  /* la soglia sta sotto all'altezza di Safari con le barre aperte: se cadesse tra barre aperte e chiuse le schede cambierebbero forma mentre si scorre */
+  @media (max-width: 59.99rem) and (min-height: 39.25rem) {
     .carta { position: sticky; top: calc(.6rem + var(--i) * .7rem); height: min(100svh - 4rem, 47rem); }
     .scenetta :global(.telefono) { --tel: min(38svh, 21rem); margin-bottom: -1rem; }
   }
-  @media (max-width: 59.99rem) and (max-height: 41.99rem) { .scenetta { height: 17rem; } .scenetta :global(.telefono) { --tel: 16.5rem; margin-bottom: -1rem; } }
+  @media (max-width: 59.99rem) and (max-height: 39.24rem) { .scenetta { height: 17rem; } .scenetta :global(.telefono) { --tel: 16.5rem; margin-bottom: -1rem; } }
   @media (min-width: 60rem) {
-    .carta { position: sticky; top: calc(1rem + var(--i) * .9rem); height: min(100svh - 5rem, 46rem); }
+    .carta { position: sticky; top: calc(4.6rem + var(--i) * .7rem); height: min(100svh - 6.9rem, 46rem); }
     .dentro { grid-template: "h f" auto "p f" 1fr / minmax(0, 27rem) minmax(0, 1fr); padding: 2.75rem .75rem .75rem; }
     header { grid-area: h; padding-inline: 2rem; } header p { font-size: 1.2rem; }
     .scenetta { grid-area: f; margin: 0; }

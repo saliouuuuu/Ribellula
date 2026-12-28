@@ -12,7 +12,7 @@ const parole = righe.map((r) => r.split(' ')), tot = parole.flat().length; let k
   @media (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: view()) {
       .inchiostro { view-timeline: --frase block; view-timeline-inset: 0px; }
-      :global(.js) .parola { animation-name: inchiostro; animation-duration: auto; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: --frase; animation-range: cover calc(16% + var(--k) * var(--passo-p)) cover calc(27% + var(--k) * var(--passo-p)); }
+      :global(.js) .parola { animation-name: inchiostro; animation-duration: auto; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: --frase; animation-range: cover calc(8% + var(--k) * var(--passo-p)) cover calc(19% + var(--k) * var(--passo-p)); }
       @keyframes inchiostro { from { opacity: .14; } to { opacity: 1; } }
     }
   }
