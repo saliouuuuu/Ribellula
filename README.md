@@ -22,7 +22,7 @@ Repository pubblico: qui non vanno foto, brief, prezzi o dati della cliente. Il 
 ## Com'è fatto
 Pagina chiara, una parola bianca enorme dietro a una figura ritagliata di Chiara, un pavimento di nebbia dove sta il testo.
 
-- **Home**: `Hero` → `Inchiostro` (la frase che prende colore) → `Sequenza` (il fregio delle posizioni) → `Mazzo` (Videoteca, Lezioni, Workshop) → `Respira` (la campana e tre respiri guidati dal quadrante) → `Io`
+- **Home**: `Hero` → `Inchiostro` (la frase che prende colore) → `Sequenza` (il fregio delle posizioni) → `Mazzo` (Videoteca, Lezioni, Workshop) → `Respira` (la campana e tre respiri guidati dalla parola: respira, inspira, espira. Il carattere `public/fonts/mona-respira.woff2` contiene solo quelle lettere) → `Io`
 - **Rilievo**: è scuro e in rilievo solo ciò che si preme o che è scelto, tutto il resto è chiaro e piatto. I materiali sono in `src/styles/token.css` (`--scuro`, `--chiaro`, `--tasto`, `--vetro`)
 - **Percorsi verso la prenotazione o l'acquisto**: `Guida` ("Aiutami a scegliere", si apre da ogni link con `data-guida`), `Selettore` (i giorni della settimana, comanda le schede che scorrono), `Barra` (in basso, solo su telefono, mai insieme a un altro pulsante; nelle lezioni è una pila che si gira con un tocco), `Tessera` (scheda scura con miniatura: lezione gratis, invito alla videoteca), `src/scripts/prossima.ts` (il calendario delle prossime lezioni). Ogni messaggio WhatsApp comincia con "ti scrivo dal sito", così Chiara riconosce chi arriva da qui
 - **Pagine interne**: stessa testata (`PaginaTesta`); la scheda della home diventa la testata della pagina

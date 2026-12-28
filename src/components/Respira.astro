@@ -1,6 +1,7 @@
 ---
 // La parola respira davvero: il carattere si allarga in 4 secondi e si stringe in 6. Toccando la campana suona.
-// Il quadrante guida tre respiri con lo stesso ritmo (rintocco all'inizio e alla fine), poi invita a continuare nella videoteca.
+// Tre respiri: a guidare è la parola stessa. "spira" resta ferma e cambiano solo le prime lettere, inspira mentre si allarga, espira mentre si stringe.
+// Un rintocco all'inizio e uno alla fine, poi l'invito a continuare nella videoteca.
 import Bottone from './Bottone.astro';
 import Nebbia from './Nebbia.astro';
 import Ritaglio from './Ritaglio.astro';
@@ -8,7 +9,7 @@ import Ritaglio from './Ritaglio.astro';
 <section id="respira" class="respira" aria-labelledby="t-resp" data-respira>
   <h2 id="t-resp" class="solo-sr">Respira</h2>
   <div class="r-scena">
-  <div class="r-parola scorre" aria-hidden="true"><p class="parolona"><span>respira</span></p></div>
+  <div class="r-parola scorre" aria-hidden="true"><p class="parolona"><span class="pre"><i class="i-re">re</i><i class="i-in" data-giro>in</i><i class="i-es">e</i></span><span class="fissa">spira</span></p></div>
   <div class="r-campana scorre">
     <div class="onde" aria-hidden="true"><i></i><i></i><i></i></div>
     <Ritaglio nome="campana" sizes="(min-width: 60rem) 80rem, 150vw" />
@@ -17,53 +18,45 @@ import Ritaglio from './Ritaglio.astro';
   <div class="pavimento"><Nebbia durata={42} rovescia /></div>
   </div>
   <div class="wrap r-piede">
-    <div class="quadrante">
-      <div class="arco" aria-hidden="true"><i></i></div>
-      <i class="ago" aria-hidden="true"></i>
-      <button class="via" type="button" data-inizia aria-label="Tre respiri con la campana: inspira per quattro secondi, espira per sei" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="s-via" d="M7.2 4.6v10.8l8.6-5.4z" /><path class="s-ferma" d="M6 6h8v8H6z" /></svg></button>
-    </div>
-    <p class="dico"><span class="d-prima">Tre respiri con me.</span><span class="d-in" aria-hidden="true">Inspira</span><span class="d-es" aria-hidden="true">Espira</span><span class="d-dopo">Vuoi continuare?</span></p>
+    <button class="suona" type="button" data-inizia aria-pressed="false" aria-label="Tre respiri con la campana: inspira per quattro secondi, espira per sei">
+      <i aria-hidden="true"><svg viewBox="0 0 20 20"><path class="s-via" d="M7 4.8v10.4l8.2-5.2z" /><path class="s-ferma" d="M6.4 6.4h7.2v7.2H6.4z" /></svg></i><span class="et"><span>Tre respiri con me</span><span>Segui la parola</span></span>
+    </button>
     <div class="poi"><p class="p-prima">Mezzo minuto, al suono della campana.</p><p class="p-ora" aria-hidden="true"><i></i><i></i><i></i></p><div class="p-dopo"><Bottone href="/videoteca">Continua nella videoteca</Bottone></div></div>
   </div>
 </section>
 <style>
   @font-face { font-family: 'Mona Respira'; src: url(/fonts/mona-respira.woff2) format('woff2'); font-weight: 200 900; font-stretch: 75% 125%; font-display: block; }
   .respira { position: relative; isolation: isolate; }
-  /* la scena finisce nella nebbia, il quadrante comincia dal bianco */
+  /* la scena finisce nella nebbia, il pulsante ci sta sopra */
   .r-scena { position: relative; overflow: clip; --pav: 5rem; padding-block: clamp(7rem, 14vw, 11rem) 3.15rem; background: radial-gradient(60% 40% at 96% 42%, rgb(244 224 205 / .9), rgb(244 224 205 / 0) 72%), linear-gradient(var(--luce), #c6cbc1 38%, #d9dcd4 62%, var(--luce) 88%); }
   .r-parola { --da: 5rem; --a: -3rem; contain: layout style; }
   .parolona { font-family: 'Mona Respira', var(--font); font-size: min(25.4vw, 24rem); font-variation-settings: 'wdth' 96, 'wght' 700; }
   .r-campana { position: relative; width: 158%; margin: -13vw 0 0 -29%; --da: 2.5rem; --a: -1rem; }
   .r-campana :global(img) { width: 100%; height: auto; -webkit-mask-image: linear-gradient(#000 72%, transparent 99%); mask-image: linear-gradient(#000 72%, transparent 99%); }
   @media (min-width: 48rem) { .r-campana { --wc: max(100vw, 88rem); width: var(--wc); margin: clamp(-11rem, -8vw, -5rem) 0 0 calc(50% - var(--wc) / 2); } .r-scena { --pav: 7rem; padding-top: 7.5rem; } .parolona { font-size: min(25.4vw, 44svh, 24rem); } }
-  .r-piede { position: relative; display: grid; justify-items: center; padding-bottom: clamp(3rem, 6vw, 5rem); margin-top: -2.75rem; text-align: center; }
+  .r-piede { position: relative; display: grid; justify-items: center; margin-top: -6.4rem; padding-bottom: clamp(2rem, 4vw, 3.5rem); text-align: center; }
+  .suona { display: inline-flex; align-items: center; gap: .9rem; min-height: 3.4rem; padding: .35rem 1.6rem .35rem .4rem; border: 0; border-radius: 99px; background: var(--chiaro); box-shadow: var(--chiaro-o); font-weight: 600; font-size: 1.0625rem; letter-spacing: -.015em; cursor: pointer; transition: scale .5s var(--ease); -webkit-tap-highlight-color: transparent; }
+  .suona:active { scale: .97; }
+  .suona i { display: grid; place-items: center; width: 2.65rem; height: 2.65rem; border-radius: 50%; background: var(--scuro); box-shadow: var(--scuro-p); color: #fff; }
+  .suona svg { width: 1.15rem; height: 1.15rem; fill: currentColor; } .s-ferma, .respira-ora .s-via { display: none; } .respira-ora .s-ferma { display: block; }
 
-  /* quadrante: mezzo anello che si riempie girando dentro una finestra (solo transform, quindi sempre fluido) */
-  .quadrante { --l: clamp(15.5rem, 68vw, 21.5rem); --t: 4.4rem; position: relative; width: var(--l); height: calc(var(--l) / 2 + var(--t) / 2); }
-  .arco { position: relative; height: calc(var(--l) / 2); overflow: clip; }
-  .arco::before, .arco i { content: ''; position: absolute; inset: 0 0 auto; height: var(--l); border-radius: 50%; }
-  .arco::before { background: radial-gradient(closest-side, transparent 69.5%, #dfe2da 70%, #e9ebe5 85%, #dfe2da 99.3%, transparent 100%); }
-  .arco i { clip-path: inset(0 0 50%); transform: rotate(-168deg); background: radial-gradient(closest-side, transparent 69.5%, var(--a1) 70.2%, var(--a2) 78%, var(--a3) 89%, var(--a2) 96%, var(--a1) 99.3%, transparent 100%); }
-  .quadrante { --a1: #6b4a1e; --a2: #ad7d3a; --a3: #e6c283; }
-  .ago { position: absolute; left: 50%; bottom: calc(var(--t) / 2); width: .72rem; height: calc(var(--l) * .405); margin-left: -.36rem; transform-origin: 50% 100%; transform: rotate(-78deg); clip-path: polygon(50% 0, 100% 100%, 0 100%); background: linear-gradient(90deg, #56604a, #14180f 70%); }
-  .via { position: absolute; left: 50%; bottom: 0; display: grid; place-items: center; width: var(--t); height: var(--t); margin-left: calc(var(--t) / -2); padding: 0; border: 0; border-radius: 50%; background: var(--scuro); box-shadow: var(--scuro-o); color: #fff; cursor: pointer; transition: scale .5s var(--ease), box-shadow .3s var(--ease); -webkit-tap-highlight-color: transparent; }
-  .via:active { scale: .95; box-shadow: var(--premuto); }
-  .via svg { width: 1.6rem; height: 1.6rem; fill: currentColor; } .s-ferma, .respira-ora .s-via { display: none; } .respira-ora .s-ferma { display: block; }
-
-  .dico { display: grid; margin: 1.1rem 0 0; font-weight: 620; font-size: clamp(2rem, 1.6rem + 1.9vw, 3.2rem); line-height: 1; letter-spacing: -.048em; }
-  .dico span, .poi > * { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity .45s var(--ease), visibility 0s .45s; }
-  .poi { display: grid; place-items: center; min-height: 3.6rem; margin-top: .9rem; } .poi p { margin: 0; color: var(--grigio); }
-  .respira:not(.respira-ora, .finito) :is(.d-prima, .p-prima), .respira-ora .p-ora, .finito:not(.respira-ora) :is(.d-dopo, .p-dopo) { opacity: 1; visibility: visible; transition: opacity .6s var(--ease) .15s, visibility 0s; }
+  /* testi che si danno il cambio nello stesso posto: niente si sposta */
+  .et, .poi { display: grid; } .et { justify-items: start; } .et > *, .poi > * { grid-area: 1 / 1; }
+  .et > span { transition: opacity .4s var(--ease); } .et > span:last-child, .respira-ora .et > span:first-child { opacity: 0; } .respira-ora .et > span:last-child { opacity: 1; }
+  .poi { place-items: center; min-height: 3.6rem; margin-top: .75rem; } .poi p { margin: 0; color: var(--grigio); }
+  .poi > * { opacity: 0; visibility: hidden; transition: opacity .45s var(--ease), visibility 0s .45s; }
+  .respira:not(.respira-ora, .finito) .p-prima, .respira-ora .p-ora, .finito:not(.respira-ora) .p-dopo { opacity: 1; visibility: visible; transition: opacity .6s var(--ease) .15s, visibility 0s; }
   .p-ora { display: flex; gap: .55rem; } .p-ora i { width: .6rem; height: .6rem; border-radius: 50%; background: #d3d7cd; transition: background .8s; }
   .p-ora i:nth-child(1), .respira[data-fatti="1"] .p-ora i:nth-child(2), .respira[data-fatti="2"] .p-ora i { background: var(--ink); }
 
-  .respira-ora .arco i { animation: q-arco 10s 3 both; } .respira-ora .ago { animation: q-ago 10s 3 both; }
-  .respira-ora .d-in { animation: q-in 10s 3 both; } .respira-ora .d-es { animation: q-es 10s 3 both; }
-  @keyframes q-arco { 0%, 100% { transform: rotate(-168deg); animation-timing-function: cubic-bezier(.4, 0, .4, 1); } 40%, 46% { transform: rotate(-12deg); animation-timing-function: cubic-bezier(.4, 0, .4, 1); } }
-  @keyframes q-ago { 0%, 100% { transform: rotate(-78deg); animation-timing-function: cubic-bezier(.4, 0, .4, 1); } 40%, 46% { transform: rotate(78deg); animation-timing-function: cubic-bezier(.4, 0, .4, 1); } }
-  @keyframes q-in { 0%, 42% { opacity: 1; visibility: visible; } 46%, 96% { opacity: 0; visibility: hidden; } 100% { opacity: 1; visibility: visible; } }
-  @keyframes q-es { 0%, 42% { opacity: 0; visibility: hidden; } 46%, 96% { opacity: 1; visibility: visible; } 100% { opacity: 0; visibility: hidden; } }
-  @media (prefers-reduced-motion: reduce) { .respira-ora .arco i, .respira-ora .ago { animation: none; } }
+  /* la parola: prefisso e "spira" sono due pezzi accostati, stesso disegno di ogni parola gigante (base.css) */
+  .r-parola .pre { --sp: .1em; display: inline-grid; justify-items: end; padding: 0; background: none; } .r-parola .fissa { margin-left: -.09em; }
+  .pre i { grid-area: 1 / 1; padding: .08em .06em .26em .03em; font-style: normal; color: transparent; background: linear-gradient(#fff 46%, rgb(255 255 255 / .04) 88%); -webkit-background-clip: text; background-clip: text; transition: opacity .5s var(--ease), translate .7s var(--ease); }
+  .i-in, .i-es, .respira-ora .i-re { opacity: 0; }
+  .respira-ora .i-in { animation: q-in 10s 3 both; } .respira-ora .i-es { animation: q-es 10s 3 both; }
+  @keyframes q-in { 0%, 42% { opacity: 1; translate: 0 0; } 47% { opacity: 0; translate: 0 calc(var(--sp) * -1); } 47.1%, 95% { opacity: 0; translate: 0 var(--sp); } 100% { opacity: 1; translate: 0 0; } }
+  @keyframes q-es { 0%, 42% { opacity: 0; translate: 0 var(--sp); } 47%, 95% { opacity: 1; translate: 0 0; } 100% { opacity: 0; translate: 0 calc(var(--sp) * -1); } }
+  @media (prefers-reduced-motion: reduce) { .r-parola .pre { --sp: 0em; } }
   /* tutta la campana è toccabile */
   .tocca { position: absolute; left: 29%; top: 0; width: 43%; height: 72%; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
   /* onde: partono dal bordo della campana quando suona */
@@ -96,16 +89,16 @@ import Ritaglio from './Ritaglio.astro';
     const rintocco = () => { if (ultima) { ultima.currentTime = 0; ultima.play().catch(() => {}); } onde(); };
     sez.querySelectorAll('[data-suona]').forEach((b) => b.addEventListener('click', suona));
 
-    // Tre respiri. Il ritmo lo tengono le animazioni CSS; qui si contano i giri e si suona alla fine.
-    const via = sez.querySelector<HTMLElement>('[data-inizia]')!, arco = sez.querySelector<HTMLElement>('.d-in')!;
+    // Tre respiri. Il ritmo lo tengono le animazioni CSS della parola; qui si contano i giri e si suona alla fine.
+    const via = sez.querySelector<HTMLElement>('[data-inizia]')!, parola = sez.querySelector<HTMLElement>('[data-giro]')!;
     const ferma = (finito = false) => { sez.classList.remove('respira-ora'); sez.classList.toggle('finito', finito); via.setAttribute('aria-pressed', 'false'); };
     via.addEventListener('click', () => {
       if (sez.classList.contains('respira-ora')) return ferma();
       suona(); sez.dataset.fatti = '0'; sez.classList.remove('finito', 'a-schermo'); void sez.offsetWidth;
-      sez.classList.add('respira-ora', 'a-schermo'); via.setAttribute('aria-pressed', 'true'); // la parola riparte insieme al quadrante
+      sez.classList.add('respira-ora', 'a-schermo'); via.setAttribute('aria-pressed', 'true'); // la larghezza della parola e le sue lettere ripartono insieme
     });
-    arco.addEventListener('animationiteration', (e) => { if (e.animationName.startsWith('q-in')) sez.dataset.fatti = String(+sez.dataset.fatti! + 1); });
-    arco.addEventListener('animationend', (e) => { if (!e.animationName.startsWith('q-in')) return; rintocco(); ferma(true); });
+    parola.addEventListener('animationiteration', (e) => { if (e.animationName.startsWith('q-in')) sez.dataset.fatti = String(+sez.dataset.fatti! + 1); });
+    parola.addEventListener('animationend', (e) => { if (!e.animationName.startsWith('q-in')) return; rintocco(); ferma(true); });
     new IntersectionObserver(([e]) => { if (!e.isIntersecting && sez.classList.contains('respira-ora')) ferma(); }).observe(sez);
   }
 </script>
