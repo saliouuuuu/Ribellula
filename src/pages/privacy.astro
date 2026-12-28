@@ -2,9 +2,14 @@
 import Base from '../layouts/Base.astro';
 import PaginaTesta from '../components/PaginaTesta.astro';
 import { conPayhip } from '../config/payhip';
+import { contatti } from '../config/contatti';
 import { legale } from '../config/legale';
-const manca = (cosa: string) => `<span class="da-cliente">[DA CLIENTE: ${cosa}]</span>`;
-const nome = legale.nome || manca('nome e cognome o ragione sociale'), indirizzo = legale.indirizzo || manca('indirizzo completo'), email = legale.email ? `<a href="mailto:${legale.email}">${legale.email}</a>` : manca('email per la privacy');
+// Finché manca un dato la pagina dice quello che si sa già. Il commento nascosto resta nell'HTML: è quello che ferma la pubblicazione su Google (scripts/postbuild.mjs).
+const bozza = import.meta.env.PUBLIC_BOZZA === '1';
+const manca = (cosa: string, intanto: string) => (bozza ? `<span class="da-cliente">[DA CLIENTE: ${cosa}]</span>` : `${intanto}<!-- DA CLIENTE: ${cosa} -->`);
+const nome = legale.nome || manca('nome e cognome o ragione sociale', 'Chiara Cortese'), indirizzo = legale.indirizzo || manca('indirizzo completo', 'Alba (CN)');
+const posta = legale.email && `<a href="mailto:${legale.email}">${legale.email}</a>`;
+const scrivi = posta ? `scrivi a ${posta}` : manca('email per la privacy', `scrivimi su <a href="${contatti.whatsapp.url}" rel="noopener">WhatsApp</a>, al ${contatti.whatsapp.testo}`);
 ---
 <Base titolo="Privacy" descrizione="Come Ribellula tratta i tuoi dati.">
   <PaginaTesta titolo="Privacy." />
@@ -12,7 +17,7 @@ const nome = legale.nome || manca('nome e cognome o ragione sociale'), indirizzo
     <p class="grande">In breve: il sito non usa cookie e non ti segue. I tuoi dati mi arrivano solo se mi scrivi o se acquisti le lezioni, e li uso solo per risponderti e farti praticare.</p>
 
     <h2>Chi tratta i tuoi dati</h2>
-    <p>Il titolare del trattamento è <Fragment set:html={nome} />, <Fragment set:html={indirizzo} />{legale.piva && `, partita IVA ${legale.piva}`}. Per qualsiasi richiesta scrivi a <Fragment set:html={email} />.</p>
+    <p>Il titolare del trattamento è <Fragment set:html={nome} />, <Fragment set:html={indirizzo} />{legale.piva && `, partita IVA ${legale.piva}`}. Per qualsiasi richiesta <Fragment set:html={scrivi} />.</p>
 
     <h2>Quali dati, e perché</h2>
     <h3>Quando visiti il sito</h3>
@@ -29,7 +34,7 @@ const nome = legale.nome || manca('nome e cognome o ragione sociale'), indirizzo
     <p>Solo i servizi che servono a far funzionare tutto: Cloudflare per il sito, Meta per WhatsApp e Instagram{conPayhip && ', Payhip e i suoi servizi di pagamento per gli acquisti'}, e chi segue la mia contabilità. Alcuni di questi servizi hanno sede o server fuori dall'Unione europea: in quel caso il trasferimento avviene con le garanzie previste dal GDPR. Non vendo e non cedo i tuoi dati a nessuno.</p>
 
     <h2>I tuoi diritti</h2>
-    <p>Puoi chiedermi in ogni momento di vedere, correggere o cancellare i tuoi dati, di limitarne l'uso, di riceverne una copia o di opporti al trattamento. Basta scrivere a <Fragment set:html={email} />. Se pensi che qualcosa non vada puoi anche rivolgerti al Garante per la protezione dei dati personali (<a href="https://www.garanteprivacy.it" target="_blank" rel="noopener">garanteprivacy.it</a>).</p>
+    <p>Puoi chiedermi in ogni momento di vedere, correggere o cancellare i tuoi dati, di limitarne l'uso, di riceverne una copia o di opporti al trattamento. Basta scrivermi{posta && <> a <Fragment set:html={posta} /></>}. Se pensi che qualcosa non vada puoi anche rivolgerti al Garante per la protezione dei dati personali (<a href="https://www.garanteprivacy.it" target="_blank" rel="noopener">garanteprivacy.it</a>).</p>
     {legale.aggiornata && <p class="data">Aggiornata il {legale.aggiornata}.</p>}
   </section>
 </Base>

@@ -43,6 +43,13 @@ export const formule: Record<'abbonamento' | 'pacchetto', Formula> = {
     etichetta: payhip.pacchetto ? 'Prendi il pacchetto' : 'Scrivi per averlo', nota: '',
   },
 };
+// Il piano annuale sta nella stessa scheda dell'abbonamento e si sceglie con il selettore. Il risparmio è calcolato dai prezzi veri: se non c'è, non si scrive.
+const numero = (p: string) => Number(p.replace(/[^\d,]/g, '').replace(',', '.')) || 0;
+const euro = (n: number) => `€ ${n.toLocaleString('it-IT', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 })}`;
+const risparmio = Math.round((numero(P.abbonamento) * 12 - numero(P.annuale)) * 100) / 100;
+export const annuale = payhip.abbonamento && payhip.annuale
+  ? { prezzo: P.annuale, periodo: 'all\'anno', href: payhip.annuale, etichetta: 'Abbonati per un anno', nota: usaCampione ? 'Risparmi € 00 rispetto a dodici mesi.' : numero(P.annuale) && risparmio >= 1 ? `Risparmi ${euro(risparmio)} rispetto a dodici mesi.` : '' }
+  : null;
 // il pulsante che porta alla videoteca da tutto il resto del sito
 export const invitoVideoteca = conPayhip && g ? `Provala ${g} giorni gratis` : 'Entra nella videoteca';
 

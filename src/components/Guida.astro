@@ -2,11 +2,9 @@
 // "Aiutami a scegliere": due o tre domande, un consiglio e il messaggio già scritto per Chiara (o il pulsante per abbonarsi).
 // Si apre da qualsiasi link con data-guida; data-guida="alba" o "casa" parte già da lì. Senza JavaScript quei link portano ai contatti.
 import { conPayhip, formule, payhip } from '../config/payhip';
-import { lezioni } from '../config/lezioni';
+import { aspetto, lezioni } from '../config/lezioni';
 import Ritaglio from './Ritaglio.astro';
 import Telefono from './Telefono.astro';
-const pose: Record<string, 'corvo' | 'laterale' | 'verticale'> = { 'Ashtanga': 'corvo', 'Yoga 360': 'laterale', 'Aerial yoga': 'verticale' };
-const alte: Record<string, number> = { corvo: .66, laterale: .92, verticale: 1 };
 const voglia: Record<string, string> = { 'Ashtanga': 'Forza, ritmo e concentrazione', 'Yoga 360': 'Una pratica completa, con il respiro', 'Aerial yoga': 'Alleggerire la schiena e stare sottosopra' };
 const giorni = lezioni.map((l) => l.giorno.toLowerCase()), elenco = `${giorni.slice(0, -1).join(', ')} e ${giorni.at(-1)}`;
 const A = formule.abbonamento, B = formule.pacchetto, prova = payhip.giorniGratis;
@@ -58,9 +56,9 @@ const casa = [
     </ul>
   </section>
 
-  {lezioni.map((l) => { const n = pose[l.nome] ?? 'laterale'; return (
+  {lezioni.map((l) => { const { figura, alta } = aspetto(l); return (
     <section class="g-esito" data-esito={l.nome} hidden>
-      <div class="g-scena" aria-hidden="true"><p class="parolona"><span>{l.giorno.slice(0, 3)}</span></p><div class="g-fig" style={`--h:${alte[n]}`}><i></i><Ritaglio nome={n} sizes="(min-width: 60rem) 22rem, 60vw" /></div></div>
+      <div class="g-scena" aria-hidden="true"><p class="parolona"><span>{l.giorno.slice(0, 3)}</span></p><div class="g-fig" style={`--h:${alta}`}><i></i><Ritaglio nome={figura} sizes="(min-width: 60rem) 22rem, 60vw" /></div></div>
       <div class="g-testo">
         <h2 tabindex="-1">Per te, {l.nome}.</h2>
         <p>{l.descrizione} {l.giorno}{l.orario && `, ${l.orario}`}, da Lyra.</p>
@@ -100,7 +98,7 @@ const casa = [
   :global(html:has(dialog[open])) { overflow: hidden; }
 
   .g-alto { position: absolute; z-index: 3; inset: 0 0 auto; display: flex; align-items: center; gap: .9rem; padding: .75rem; }
-  .g-alto button { flex: none; display: grid; place-items: center; width: 2.9rem; height: 2.9rem; border: 0; border-radius: 50%; background: rgb(255 255 255 / .75); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .g-alto button { flex: none; display: grid; place-items: center; width: 2.9rem; height: 2.9rem; border: 0; border-radius: 50%; background: var(--chiaro); box-shadow: var(--chiaro-o); cursor: pointer; -webkit-tap-highlight-color: transparent; }
   .g-alto [data-indietro].via { visibility: hidden; }
   .g-alto svg { width: 1.2rem; height: 1.2rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .g-corsa { flex: 1; height: 3px; border-radius: 3px; background: rgb(255 255 255 / .55); overflow: clip; }
@@ -113,7 +111,7 @@ const casa = [
   .g-domanda h2 { padding-inline: .6rem; font-size: clamp(2.7rem, 12vw, 4.4rem); line-height: .95; letter-spacing: -.055em; max-width: 7em; }
   .g-domanda ul { display: grid; gap: .5rem; }
   .g-domanda li button { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; min-height: 4.4rem; padding: .9rem 1.25rem; border: 0; border-radius: 1.5rem; background: #fff; color: var(--grigio); text-align: left; line-height: 1.3; cursor: pointer; transition: background .35s var(--ease), color .35s var(--ease), transform .4s var(--ease); -webkit-tap-highlight-color: transparent; }
-  .g-domanda li button:active { transform: scale(.985); background: var(--ink); color: rgb(255 255 255 / .75); } .g-domanda li button:active b { color: #fff; }
+  .g-domanda li button:active { transform: scale(.985); background: var(--scuro); box-shadow: var(--scuro-p); color: rgb(255 255 255 / .75); } .g-domanda li button:active :is(b, i) { color: #fff; }
   .g-domanda b { display: block; color: var(--ink); font-weight: 620; font-size: 1.2rem; letter-spacing: -.025em; line-height: 1.2; }
   .g-domanda i { font-style: normal; font-size: 1.25rem; color: var(--ink); transition: transform .5s var(--ease); }
   @media (hover: hover) { .g-domanda li button:hover i { transform: translateX(.3rem); } }
@@ -131,9 +129,9 @@ const casa = [
   .g-testo { position: relative; z-index: 2; display: grid; justify-items: start; gap: .7rem; padding: .75rem var(--gp) max(var(--gp), env(safe-area-inset-bottom)); }
   .g-testo h2 { font-size: clamp(2.1rem, 9vw, 3.2rem); letter-spacing: -.05em; }
   .g-testo p { margin: 0; line-height: 1.42; font-size: 1.1rem; } .g-testo .g-prima, .g-testo .g-nota { font-size: 1rem; color: var(--grigio); }
-  .btn-g { display: grid; place-items: center; width: 100%; min-height: 3.5rem; margin-top: .35rem; padding-inline: 1.5rem; border-radius: 99px; background: var(--ink); color: #fff; font-weight: 600; font-size: 1.0625rem; text-decoration: none; transition: background .4s var(--ease), transform .5s var(--ease); }
-  .btn-g:active { transform: scale(.98); }
-  @media (hover: hover) { .btn-g:hover { background: #2b3322; } }
+  .btn-g { display: grid; place-items: center; width: 100%; min-height: 3.5rem; margin-top: .35rem; padding-inline: 1.5rem; border-radius: 99px; background: var(--scuro); box-shadow: var(--scuro-o); color: #fff; font-weight: 600; font-size: 1.0625rem; text-decoration: none; transition: filter .4s var(--ease), box-shadow .3s var(--ease), transform .5s var(--ease); }
+  .btn-g:active { transform: scale(.98); box-shadow: var(--premuto); }
+  @media (hover: hover) { .btn-g:hover { filter: brightness(1.16); } }
 
   @media (min-width: 60rem) {
     .guida { inset: 0; width: min(100% - 4rem, 60rem); height: min(100dvh - 5rem, 38rem); margin: auto; border-radius: var(--giro); }

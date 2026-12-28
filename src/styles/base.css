@@ -32,6 +32,10 @@ button { font: inherit; color: inherit; }
 .due > h2 { font-size: var(--t-1); letter-spacing: -.05em; }
 @media (min-width: 60rem) { .due { grid-template-columns: 1fr 1.35fr; align-items: start; } .due > h2 { position: sticky; top: 6rem; } }
 
+/* pannello di vetro sopra una foto. Dove la sfocatura non c'è diventa quasi pieno, così il testo si legge sempre */
+.vetro { background: rgb(248 248 244 / .93); box-shadow: var(--vetro-o); }
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) { .vetro { background: var(--vetro); -webkit-backdrop-filter: blur(1.5rem) saturate(1.35); backdrop-filter: blur(1.5rem) saturate(1.35); } }
+
 /* PAVIMENTO: un banco di nebbia che in basso diventa bianco pieno. Copre la base delle scene, sopra ci sta il testo.
    Perché il bianco sia pieno prima del bordo, --pav deve essere almeno il 22% di --hf */
 .pavimento { --hf: 17rem; --wf: max(140vw, 60rem); position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--pav, 0rem) + var(--hf) * .74); pointer-events: none; }

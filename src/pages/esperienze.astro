@@ -9,7 +9,7 @@ import { dataLunga, invitoEvento, passati, prossimo } from '../config/eventi';
 ---
 <Base titolo="Esperienze" descrizione="Workshop ed esperienze dal vivo con Chiara Cortese ad Alba."
   chiusura={{ titolo: 'Vuoi esserci alla prossima?', primo: { ...invitoEvento, esterno: true }, secondo: { testo: 'Intanto vieni a lezione', href: '/lezioni' } }}>
-  <PaginaTesta parola="Insieme" tinta="argilla" scena="esperienze" alto altezza="clamp(21.5rem, min(68svh, 100svh - 12.75rem), 40rem)" su="calc(var(--hc) - 1.5rem - min(118vw, 34rem, (var(--hc) - 5.75rem - 10.5vw) / .59) * .59 - 10.5vw)" titolo="Workshop ed eventi ad Alba." intro="Esperienze dal vivo di yoga, movimento e somatica, con Chiara.">
+  <PaginaTesta parola="Insieme" tinta="argilla" scena="esperienze" alto altezza="clamp(20rem, min(68svh, 100svh - 14rem), 40rem)" su="calc(var(--hc) - 1.5rem - min(118vw, 34rem, (var(--hc) - 5.75rem - 10.5vw) / .59) * .59 - 10.5vw)" titolo="Workshop ed eventi ad Alba." intro="Esperienze dal vivo di yoga, movimento e somatica, con Chiara.">
     <div slot="figura" class="arco"><Ritaglio nome="arco" subito alt="Chiara in un inarcamento profondo, con le braccia incrociate" sizes="(min-width: 60rem) 54rem, 112vw" /></div>
     <Bottone href={invitoEvento.href} esterno>{prossimo ? invitoEvento.testo : 'Avvisami del prossimo'}</Bottone>
   </PaginaTesta>
