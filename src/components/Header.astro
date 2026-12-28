@@ -19,47 +19,67 @@ const qui = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
     <ul>{voci.map((v, i) => <li style={`--n:${i}`}><a href={v.href} aria-current={qui === v.href || qui.startsWith(v.href + '/') ? 'page' : undefined}>{v.testo}</a></li>)}</ul>
     <p class="menu-piede"><a href={waLezioni} rel="noopener">WhatsApp</a><a href={contatti.instagram.url} rel="noopener">Instagram</a></p>
   </nav>
-  {qui === '/videoteca' ? <a class="prenota" href="#formule">Scegli la formula</a> : <a class="prenota" href={waLezioni} target="_blank" rel="noopener">Prenota</a>}
-  <button class="apri" type="button" aria-expanded="false" aria-controls="menu" data-apri>Menu</button>
+  {qui === '/videoteca' ? <a class="prenota larga" href="#formule">Scegli la formula</a> : <a class="prenota" href={waLezioni} target="_blank" rel="noopener">Prenota</a>}
+  <button class="apri" type="button" aria-expanded="false" aria-controls="menu" data-apri><span>Menu</span><i aria-hidden="true"></i></button>
 </header>
 <script is:inline>
   (function () {
     var h = document.documentElement, t = document.querySelector('[data-testata]'), b = document.querySelector('[data-apri]'); if (!t || !b) return;
-    function apri(o) { b.setAttribute('aria-expanded', o); b.textContent = o ? 'Chiudi' : 'Menu'; h.classList.toggle('menu-aperto', o); }
+    function apri(o) { b.setAttribute('aria-expanded', o); b.firstChild.textContent = o ? 'Chiudi' : 'Menu'; h.classList.toggle('menu-aperto', o); if (o) giu(false); }
     b.addEventListener('click', function () { apri(b.getAttribute('aria-expanded') !== 'true'); });
     addEventListener('keydown', function (e) { if (e.key === 'Escape' && h.classList.contains('menu-aperto')) { apri(false); b.focus(); } });
     t.addEventListener('click', function (e) { if (e.target.closest('nav a')) apri(false); });
     matchMedia('(min-width: 60rem)').addEventListener('change', function () { apri(false); });
-    // scende: la barra si toglie di mezzo. sale: torna, su un fondo bianco
-    var y0 = scrollY, tick = false, via = false, st = false;
+    // La navigazione non sparisce mai. Su computer, appena si scende, la barra si stringe e resta. Sul telefono scendendo si riduce al solo menu,
+    // salendo si riapre intera. Per cambiare serve un movimento deciso, così non sfarfalla a ogni tremolio del dito.
+    var y0 = scrollY, conto = 0, tick = false, g = false, st = false;
+    function giu(v) { if (v !== g) { g = v; t.classList.toggle('giu', v); } }
     function sc() {
-      tick = false; var y = Math.max(0, scrollY), d = y - y0; if (Math.abs(d) < 6 && y > 40) return; y0 = y;
-      var v = d > 0 && y > 120 && !h.classList.contains('menu-aperto'), s = y > 40;
-      if (v !== via) { via = v; t.classList.toggle('via', v); } if (s !== st) { st = s; t.classList.toggle('staccata', s); }
+      tick = false; var y = Math.max(0, scrollY), d = y - y0, s = y > 40; y0 = y;
+      if (s !== st) { st = s; t.classList.toggle('staccata', s); }
+      conto = d * conto > 0 ? conto + d : d;
+      if (!s) giu(false); else if (h.classList.contains('menu-aperto')) return; else if (conto > 10 || (d >= 0 && y < 200)) giu(true); else if (conto < -36) giu(false);
     }
     addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(sc); } }, { passive: true });
-    t.addEventListener('focusin', function () { via = false; t.classList.remove('via'); }); sc();
+    t.addEventListener('focusin', function (e) { if (e.target.matches(':focus-visible')) giu(false); }); sc();
   })();
 </script>
 <style is:global>
-  .testata { position: fixed; z-index: 60; top: .75rem; left: .75rem; right: .75rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; max-width: 83rem; margin-inline: auto; padding: .4rem .4rem .4rem .85rem; border-radius: 99px; transition: translate .6s var(--ease), background .5s var(--ease), box-shadow .5s var(--ease); }
-  .testata.staccata { background: rgb(252 252 250 / .94); box-shadow: 0 .8rem 2.2rem -1.2rem rgb(27 32 22 / .45), 0 0 0 1px rgb(27 32 22 / .04); }
-  .testata.via { translate: 0 -160%; }
+  .testata { position: fixed; z-index: 60; top: .75rem; left: .75rem; right: .75rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; max-width: 83rem; margin-inline: auto; padding: .4rem .4rem .4rem .85rem; border-radius: 99px; transition: max-width .7s var(--ease), padding .5s var(--ease); }
+  /* il fondo bianco è un pezzo a parte: sul telefono si stringe attorno al menu */
+  .testata::before { content: ''; position: absolute; inset: 0; border-radius: 99px; background: rgb(252 252 250 / .95); box-shadow: 0 .8rem 2.2rem -1.2rem rgb(27 32 22 / .45), 0 0 0 1px rgb(27 32 22 / .04); opacity: 0; transition: opacity .4s var(--ease), left .55s var(--ease); }
+  .testata.staccata::before { opacity: 1; }
+  .logo > span { max-width: 7rem; white-space: nowrap; transition: max-width .7s var(--ease), opacity .4s var(--ease); }
+  /* computer: si stringe attorno a pagine e pulsante, il nome si raccoglie nella libellula */
+  @media (min-width: 60rem) { .testata { contain: layout style; } .testata.staccata { max-width: calc(43.6rem + var(--cta, 0rem) + var(--voce, 0rem)); } .staccata .logo > span { max-width: 0; opacity: 0; } }
   .logo { position: relative; z-index: 2; display: inline-flex; align-items: center; gap: .3rem; min-height: 2.75rem; color: var(--ink); font-weight: 700; font-size: 1.25rem; letter-spacing: -.045em; text-decoration: none; }
   .logo .marchio { width: 2.5rem; height: 2.5rem; margin: -.1rem -.1rem 0 -.35rem; }
   .menu ul { display: flex; }
-  .menu li a { display: block; padding: .7rem 1rem; border-radius: 99px; font-weight: 520; font-size: 1rem; text-decoration: none; transition: background .35s var(--ease); }
+  .menu li a { display: block; padding: .7rem 1rem; border-radius: 99px; font-weight: 520; font-size: 1rem; text-decoration: none; white-space: nowrap; transition: background .35s var(--ease); }
   .menu li a:hover, .menu li a[aria-current] { background: rgb(27 32 22 / .07); }
-  .menu { margin-left: auto; }
-  .prenota { display: grid; place-items: center; min-height: 2.75rem; padding-inline: 1.35rem; border-radius: 99px; background: var(--scuro); box-shadow: var(--scuro-o); color: #fff; font-weight: 600; font-size: 1rem; text-decoration: none; transition: filter .4s var(--ease), box-shadow .3s var(--ease); }
+  .menu { position: relative; margin-left: auto; }
+  .prenota { position: relative; display: grid; place-items: center; min-height: 2.75rem; padding-inline: 1.35rem; border-radius: 99px; background: var(--scuro); box-shadow: var(--scuro-o); color: #fff; font-weight: 600; font-size: 1rem; text-decoration: none; transition: filter .4s var(--ease), box-shadow .3s var(--ease); }
+  /* larghezza naturale della barra raccolta: di più dove il pulsante ha un testo più lungo e quando c'è la voce Appunti */
+  .testata:has(.larga) { --cta: 4.2rem; } .testata:has(nav li:nth-child(6)) { --voce: 5.9rem; }
   .prenota:hover { filter: brightness(1.16); } .prenota:active { box-shadow: var(--premuto); }
   .menu-piede, .apri { display: none; }
   @media (max-width: 59.99rem) {
     .prenota { display: none; }
-    .js .apri { position: relative; z-index: 2; display: block; min-height: 2.75rem; padding: 0 1.15rem; border: 0; border-radius: 99px; background: var(--chiaro); box-shadow: var(--chiaro-o); font-weight: 600; font-size: 1rem; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-    .js .staccata .apri { background: var(--scuro); box-shadow: var(--scuro-o); color: #fff; }
-    .js .apri:active { box-shadow: var(--premuto); }
-    .js.menu-aperto .testata { background: none; box-shadow: none; }
+    .testata::before { left: calc(100% - 3.55rem); }
+    .testata.staccata:not(.giu)::before { left: 0; }
+    .js .apri { --l: 5.05rem; position: relative; z-index: 2; isolation: isolate; display: grid; place-items: center; width: var(--l); height: 2.75rem; padding: 0; border: 0; border-radius: 99px; background: var(--chiaro); box-shadow: var(--chiaro-o); font-weight: 600; font-size: 1rem; cursor: pointer; transition: width .55s var(--ease), color .3s var(--ease); -webkit-tap-highlight-color: transparent; }
+    .apri > * { grid-area: 1 / 1; transition: opacity .3s var(--ease), scale .45s var(--ease); }
+    .apri i { width: 1.15rem; height: .5rem; border-block: 2px solid; opacity: 0; scale: .5 1; }
+    /* lo stato scuro è uno strato sopra a quello chiaro: si dissolve invece di scattare */
+    .apri::before { content: ''; position: absolute; z-index: -1; inset: 0; border-radius: inherit; background: var(--scuro); box-shadow: var(--scuro-o); opacity: 0; transition: opacity .4s var(--ease); }
+    .js .staccata .apri { color: #fff; } .staccata .apri::before { opacity: 1; }
+    .js .apri:active::before { box-shadow: var(--premuto); }
+    /* scendendo resta solo il menu, tondo, nell'angolo; il resto dello spazio torna alla pagina e lascia passare i tocchi */
+    .js .giu { pointer-events: none; } .js .giu .apri { --l: 2.75rem; pointer-events: auto; }
+    .giu .apri span { opacity: 0; scale: .8; } .giu .apri i { opacity: 1; scale: 1; }
+    .logo { transition: opacity .35s var(--ease), translate .55s var(--ease), visibility 0s; }
+    .js .giu .logo { opacity: 0; translate: -.75rem 0; visibility: hidden; transition: opacity .25s var(--ease), translate .55s var(--ease), visibility 0s .3s; }
+    .js.menu-aperto .testata::before { opacity: 0; } .js.menu-aperto .apri { --l: 5.4rem; color: var(--ink); } .js.menu-aperto .apri::before { opacity: 0; }
     .js .menu { position: fixed; z-index: 1; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 2rem; padding: 6rem var(--gutter) max(2rem, env(safe-area-inset-bottom)); background: linear-gradient(var(--cielo), var(--luce) 70%); opacity: 0; visibility: hidden; transition: opacity .45s var(--ease), visibility 0s .45s; overflow-y: auto; }
     .js.menu-aperto .menu { opacity: 1; visibility: visible; transition: opacity .45s var(--ease); }
     .js.menu-aperto body { overflow: hidden; }

@@ -1,5 +1,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 5.5rem; background: var(--luce); }
+/* mentre si sfoglia il fregio di lato, il trackpad non deve tornare alla pagina prima */
+html.nel-fregio { overscroll-behavior-x: none; }
 body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--luce); color: var(--ink); font: 420 var(--t-testo)/1.55 var(--font); letter-spacing: -.006em; overflow-wrap: break-word; -webkit-font-smoothing: antialiased; }
 main { flex: 1; }
 img, svg { display: block; max-width: 100%; }

@@ -34,10 +34,10 @@ import Bottone from './Bottone.astro';
   </section>
 </div>
 <style>
-  .pin-hero { --corsa: 165svh; }
+  .pin-hero { --corsa: var(--hero); }
   .hero { --u: min(100vw, 52svh); --pav: 11.25rem; min-height: 35rem;
     background: radial-gradient(75% 38% at 0% 34%, rgb(244 222 202 / .95), rgb(244 222 202 / 0) 72%), radial-gradient(80% 40% at 92% 16%, rgb(236 239 233 / .9), rgb(236 239 233 / 0) 70%), linear-gradient(#bfc5bb, #d0d4cb 38%, #e6e8e2 66%, var(--luce) 86%); }
-  @media (min-aspect-ratio: 1) { .hero { --u: min(100vw, 168svh); --pav: 9.5rem; } .pin-hero { --corsa: 175svh; } }
+  @media (min-aspect-ratio: 1) { .hero { --u: min(100vw, 168svh); --pav: 9.5rem; } }
   .hero > div { position: absolute; }
   .m { translate: calc(var(--mx, 0) * var(--f) * -14px) calc(var(--my, 0) * var(--f) * -8px); }
 
@@ -50,7 +50,7 @@ import Bottone from './Bottone.astro';
   .l-crinale { left: 50%; width: calc(var(--u) * 2.75); margin-left: calc(var(--u) * -1.38); bottom: calc(var(--pav) - var(--u) * .41); --y: -17svh; --k: 1.1; transform-origin: 50% 40%; }
   .l-velo { inset: 26svh 0 auto; --y: -14svh; --o: .2; }
   .l-velo :global(.nebbia) { left: -40%; width: 190%; }
-  /* la nebbia davanti sale di uno schermo intero e copre la scena */
+  /* la nebbia davanti sale di uno schermo intero e copre la scena, poco più in fretta della pagina: la frase le sta subito sotto e non resta mai uno schermo vuoto */
   .l-banco { inset: 0; --y: -112svh; }
   /* sotto alla nebbia c'è sempre bianco pieno: sia quando sale con lo scroll, sia nell'apertura */
   .l-banco::after, .e-banco::after { content: ''; position: absolute; left: 0; right: 0; top: calc(100% - 1px); height: 125svh; background: var(--luce); }
@@ -58,7 +58,7 @@ import Bottone from './Bottone.astro';
 
   .l-testo { inset: auto 0 0; }
   :global(.js) .l-testo { animation-name: via-testo; }
-  @keyframes via-testo { 0% { opacity: 1; transform: none; visibility: visible; } 22% { opacity: 0; transform: translate3d(0, -2.5rem, 0); visibility: visible; } 23%, 100% { opacity: 0; transform: translate3d(0, -2.5rem, 0); visibility: hidden; } }
+  @keyframes via-testo { 0% { opacity: 1; transform: none; visibility: visible; } 12% { opacity: 0; transform: translate3d(0, -2.5rem, 0); visibility: visible; } 12.5%, 100% { opacity: 0; transform: translate3d(0, -2.5rem, 0); visibility: hidden; } }
   .hero-testo { display: grid; gap: 1.15rem; padding-bottom: max(1.5rem, 3.2svh); }
   h1 { font-size: clamp(1.7rem, 1.25rem + 1.75vw, 2.9rem); line-height: 1.04; max-width: 13.5em; }
   .azioni { display: flex; align-items: center; gap: .75rem; }

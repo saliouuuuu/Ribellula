@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Barra from '../components/Barra.astro';
 import Hero from '../components/Hero.astro';
 import Inchiostro from '../components/Inchiostro.astro';
 import Io from '../components/Io.astro';
@@ -20,10 +21,12 @@ import Sequenza from '../components/Sequenza.astro';
   <Mazzo />
   <Respira />
   <Io />
+  <Barra strade />
 </Base>
 <style>
   .manifesto { padding-block: clamp(3rem, 14svh, 9rem) clamp(4rem, 12svh, 8rem); }
-  /* comincia mentre la nebbia della scena sopra sta ancora sfilando: niente schermo vuoto */
-  @media (prefers-reduced-motion: no-preference) { :global(.js) .manifesto { position: relative; margin-top: -64svh; } }
+  /* la frase entra appena il testo della hero se n'è andato e sale insieme alla nebbia; in fondo si appoggia sul cielo del fregio,
+     così mentre lei esce verso l'alto le figure hanno già cominciato a muoversi di lato. La sezione è solo testo: i tocchi passano a chi sta sotto */
+  @media (prefers-reduced-motion: no-preference) { :global(.js) .manifesto { position: relative; z-index: 1; margin-block: calc(100svh - var(--hero) - clamp(3rem, 14svh, 9rem)) -16svh; pointer-events: none; } }
   p { margin: clamp(2rem, 5vw, 3.5rem) 0 0; max-width: 25em; font-size: clamp(1.15rem, 1rem + .7vw, 1.6rem); line-height: 1.4; }
 </style>

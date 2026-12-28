@@ -1,14 +1,15 @@
 ---
-// Barra in basso, solo su telefono e solo dove si decide (lezioni, videoteca).
+// Barra in basso, solo su telefono e solo dove si decide (home, lezioni, videoteca).
 // Compare quando nessun altro pulsante importante è a schermo e sparisce appena ce n'è uno: non copre mai una scelta.
+// Con "strade" sono i due pulsanti della hero: quando lei scorre via restano qui, finché la pagina non mostra i suoi.
 // Con "lezione" è una pila: toccandola si passa alla lezione dopo, il pulsante prenota quella che si vede (src/scripts/prossima.ts).
 import { aspetto, inizio, lezioni } from '../config/lezioni';
 import Ritaglio from './Ritaglio.astro';
-interface Props { href: string; etichetta: string; titolo?: string; testo?: string; esterno?: boolean; lezione?: boolean }
-const { titolo, testo, href, etichetta, esterno = false, lezione = false } = Astro.props;
+interface Props { href?: string; etichetta?: string; titolo?: string; testo?: string; esterno?: boolean; lezione?: boolean; strade?: boolean }
+const { titolo, testo, href, etichetta, esterno = false, lezione = false, strade = false } = Astro.props;
 const fuori = esterno ? { target: '_blank', rel: 'noopener' } : {};
 ---
-<div class:list={['barra', { pila: lezione }]} data-barra data-pila={lezione ? '' : undefined} inert>
+<div class:list={['barra', { pila: lezione, strade }]} data-barra={strade ? 'strade' : ''} data-pila={lezione ? '' : undefined} inert>
   <div class="dentro">
     {lezione ? (
       <button type="button" class="gira" data-gira aria-label="Cambia lezione">
@@ -20,12 +21,12 @@ const fuori = esterno ? { target: '_blank', rel: 'noopener' } : {};
         ); })}
         <svg class="frecce" viewBox="0 0 14 26" aria-hidden="true"><path d="m7 1.5 4.6 6H2.4zM7 24.5l4.6-6H2.4z" /></svg>
       </button>
-    ) : <p class="t"><b>{titolo}</b>{testo && <small>{testo}</small>}</p>}
-    <a href={href} data-vai {...fuori}>{etichetta}</a>
+    ) : titolo && <p class="t"><b>{titolo}</b>{testo && <small>{testo}</small>}</p>}
+    {strade ? <><a href="/videoteca">Pratica online</a><a class="piano" href="/lezioni">Vieni ad Alba</a></> : <a href={href} data-vai {...fuori}>{etichetta}</a>}
   </div>
 </div>
 <style>
-  .barra { position: fixed; z-index: 50; left: .75rem; right: .75rem; bottom: max(.75rem, env(safe-area-inset-bottom)); translate: 0 190%; transition: translate .6s var(--ease); }
+  .barra { position: fixed; z-index: 50; left: .75rem; right: .75rem; bottom: max(.75rem, env(safe-area-inset-bottom)); translate: 0 190%; transition: translate .5s var(--ease); }
   .barra.su { translate: 0 0; }
   .dentro { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .4rem; border-radius: 1.65rem; background: #fdfdfb; box-shadow: 0 .9rem 2.2rem -1rem rgb(27 32 22 / .55), 0 0 0 1px rgb(27 32 22 / .04); }
   p { margin: 0 0 0 1rem; }
@@ -33,6 +34,9 @@ const fuori = esterno ? { target: '_blank', rel: 'noopener' } : {};
   b { font-weight: 640; letter-spacing: -.02em; white-space: nowrap; } small { font-size: .95rem; color: var(--grigio); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   a { flex: none; display: grid; place-items: center; min-height: 3.1rem; padding-inline: 1.4rem; border-radius: 1.3rem; background: var(--scuro); box-shadow: var(--scuro-o); color: #fff; font-weight: 600; text-decoration: none; transition: scale .4s var(--ease), box-shadow .3s var(--ease); -webkit-tap-highlight-color: transparent; }
   a:active { scale: .97; box-shadow: var(--premuto); }
+
+  .strade { max-width: 25rem; margin-inline: auto; } .strade .dentro { gap: .4rem; } .strade a { flex: 1.15; padding-inline: .5rem; white-space: nowrap; } .strade .piano { flex: 1; background: var(--tasto); box-shadow: none; color: var(--ink); }
+  @media (max-height: 30rem) and (min-aspect-ratio: 1) { .strade { left: auto; width: 20rem; } }
 
   /* la pila: due fogli che spuntano sotto dicono che ce ne sono altri */
   .pila { padding-bottom: .65rem; }
@@ -54,9 +58,11 @@ const fuori = esterno ? { target: '_blank', rel: 'noopener' } : {};
   const b = document.querySelector<HTMLElement>('[data-barra]');
   if (b && 'IntersectionObserver' in window) {
     const visti = new Set<Element>(); let su = false;
-    const cambia = () => { const v = visti.size === 0 && scrollY > 200; if (v !== su) { su = v; b.classList.toggle('su', v); b.inert = !v; } };
+    // sulla home compare mentre i pulsanti della hero sfumano, così le azioni non mancano mai
+    const strade = b.dataset.barra === 'strade' && !matchMedia('(prefers-reduced-motion: reduce)').matches, soglia = () => (strade ? innerHeight * .07 : 200);
+    const cambia = () => { const v = visti.size === 0 && scrollY > soglia(); if (v !== su) { su = v; b.classList.toggle('su', v); b.inert = !v; } };
     const io = new IntersectionObserver((en) => { en.forEach((x) => (x.isIntersecting ? visti.add(x.target) : visti.delete(x.target))); cambia(); });
-    document.querySelectorAll('main .btn, [data-fine]').forEach((x) => io.observe(x));
+    document.querySelectorAll('main .btn, [data-fine]').forEach((x) => { if (!strade || !x.closest('[data-hero]')) io.observe(x); });
     addEventListener('scroll', cambia, { passive: true });
   }
 </script>
